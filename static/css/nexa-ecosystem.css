@@ -1,0 +1,447 @@
+/* ==========================================================================
+   NEXA CORPORATE REAL ESTATE ECOSYSTEM LAYER v1.0
+   Sotheby's × Knight Frank × CBRE Institutional Portfolio Architecture
+   ========================================================================== */
+
+/* ── 1. Institutional Ecosystem Telemetry Strip ── */
+.nx-eco-kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(201, 164, 92, 0.22);
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 0 auto 22px auto;
+  max-width: 1180px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.nx-eco-kpi-cell {
+  background: linear-gradient(160deg, rgba(11, 19, 35, 0.96), rgba(6, 10, 19, 0.98));
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  transition: background 0.25s ease;
+}
+
+.nx-eco-kpi-cell:hover {
+  background: linear-gradient(160deg, rgba(17, 29, 52, 0.98), rgba(8, 14, 26, 0.98));
+}
+
+.nx-eco-kpi-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.nx-eco-kpi-eyebrow i {
+  color: #c9a45c;
+  font-size: 11px;
+}
+
+.nx-eco-kpi-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.nx-eco-kpi-val .nx-eco-accent {
+  color: #ead7ad;
+}
+
+.nx-eco-kpi-meta {
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.nx-eco-kpi-meta.verified {
+  color: #34d399;
+}
+
+/* ── 2. Ecosystem Command Bar (Search · Sort · View Switch) ── */
+.nx-eco-command-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 1180px;
+  margin: 0 auto 20px auto;
+  padding: 10px 14px;
+  background: rgba(8, 14, 26, 0.88);
+  border: 1px solid rgba(201, 164, 92, 0.24);
+  border-radius: 16px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.nx-eco-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+}
+
+.nx-eco-search-wrap i.fa-search {
+  position: absolute;
+  left: 14px;
+  color: #c9a45c;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.nx-eco-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 38px;
+  border-radius: 11px;
+  background: rgba(4, 8, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.nx-eco-search-input::placeholder {
+  color: #64748b !important;
+}
+
+.nx-eco-search-input:focus {
+  outline: none;
+  border-color: #c9a45c;
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.16);
+}
+
+.nx-eco-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 11px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.nx-eco-search-clear.visible {
+  display: inline-flex;
+}
+
+.nx-eco-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nx-eco-select {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: rgba(4, 8, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0 !important;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nx-eco-select:focus {
+  outline: none;
+  border-color: #c9a45c;
+}
+
+.nx-eco-select option {
+  background: #0a1222;
+  color: #f8fafc;
+}
+
+.nx-eco-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(4, 8, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.nx-eco-view-btn {
+  height: 32px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.nx-eco-view-btn.active {
+  background: rgba(201, 164, 92, 0.2);
+  color: #ead7ad;
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.45);
+}
+
+.nx-eco-view-btn:hover:not(.active) {
+  color: #f8fafc;
+}
+
+.nx-eco-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.nx-eco-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+}
+
+/* ── 3. Institutional Grid Mode (Vitrin ↔ Grid Toggle) ── */
+.carousel-track.nx-eco-grid-mode {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+  gap: 22px !important;
+  overflow-x: visible !important;
+  scroll-snap-type: none !important;
+  padding-bottom: 8px !important;
+}
+
+.carousel-track.nx-eco-grid-mode > .nxc-card,
+.carousel-track.nx-eco-grid-mode > .project-card {
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.carousel-track > .nx-eco-hidden {
+  display: none !important;
+}
+
+.nx-eco-grid-mode-active .carousel-nav-buttons,
+.nx-eco-grid-mode-active .carousel-progress-track {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Subtle empty search state */
+.nx-eco-empty-search {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 46px 24px;
+  border-radius: 18px;
+  background: rgba(10, 17, 32, 0.72);
+  border: 1px dashed rgba(201, 164, 92, 0.32);
+  text-align: center;
+  color: #cbd5e1;
+}
+
+/* ── 4. Institutional Card Polish (Quiet Luxury Precision) ── */
+.project-card,
+.nxc-card {
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, #0c1425 0%, #070d19 100%) !important;
+  border: 1px solid rgba(201, 164, 92, 0.22) !important;
+}
+
+.project-card .card-corp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.project-card .nxc-price {
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* ── 5. 4-Stage Institutional Advisory Ecosystem Process Band ── */
+.nx-eco-journey {
+  margin-top: 52px;
+  padding: 30px 28px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(11, 19, 36, 0.94), rgba(6, 10, 19, 0.98));
+  border: 1px solid rgba(201, 164, 92, 0.26);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.nx-eco-journey-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nx-eco-journey-eyebrow {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9a45c;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.nx-eco-journey-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(20px, 2.2vw, 26px);
+  color: #f8fafc;
+  margin: 0;
+  font-weight: 700;
+}
+
+.nx-eco-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.nx-eco-step {
+  padding: 18px 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.nx-eco-step:hover {
+  border-color: rgba(201, 164, 92, 0.48);
+  transform: translateY(-3px);
+}
+
+.nx-eco-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.nx-eco-step-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ead7ad;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(201, 164, 92, 0.14);
+  border: 1px solid rgba(201, 164, 92, 0.32);
+}
+
+.nx-eco-step-icon {
+  color: #c9a45c;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.nx-eco-step h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 16.5px;
+  color: #f8fafc;
+  margin: 0;
+  font-weight: 700;
+}
+
+.nx-eco-step p {
+  font-size: 13px;
+  line-height: 1.62;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .nx-eco-kpi-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nx-eco-journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .nx-eco-kpi-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 14px;
+  }
+  .nx-eco-kpi-cell {
+    padding: 13px 14px;
+  }
+  .nx-eco-command-bar {
+    padding: 10px;
+  }
+  .nx-eco-controls-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .nx-eco-select {
+    flex: 1 1 auto;
+  }
+  .nx-eco-journey {
+    padding: 22px 18px;
+  }
+  .nx-eco-journey-grid {
+    grid-template-columns: 1fr;
+  }
+  .carousel-track.nx-eco-grid-mode {
+    grid-template-columns: 1fr !important;
+  }
+}

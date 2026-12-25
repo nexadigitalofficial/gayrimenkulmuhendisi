@@ -10302,6 +10302,7 @@
   </style>
   <link rel="stylesheet" href="/static/css/nexa-design-system.css?v=5" />
   <link rel="stylesheet" href="/static/css/nexa-nextgen.css?v=1" />
+  <link rel="stylesheet" href="/static/css/nexa-ecosystem.css?v=1" />
 
   <!-- Progress Bar -->
   <div class="progress-bar" id="progressBar"></div>
@@ -10970,6 +10971,52 @@
           </div>
         </div>
 
+        <!-- Kurumsal Gayrimenkul Ekosistemi Canlı Özet Paneli -->
+        <div class="nx-eco-kpi-bar" aria-label="Ekosistem Özeti">
+          <div class="nx-eco-kpi-cell">
+            <span class="nx-eco-kpi-eyebrow"><i class="fas fa-city"></i> Aktif Lansman</span>
+            <span class="nx-eco-kpi-val"><span id="ecoKpiProjects" class="js-project-count">31</span> <span class="nx-eco-accent">Proje</span></span>
+            <span class="nx-eco-kpi-meta">Doğrudan geliştirici fiyat listesi</span>
+          </div>
+          <div class="nx-eco-kpi-cell">
+            <span class="nx-eco-kpi-eyebrow"><i class="fas fa-building"></i> Seçkin Portföy</span>
+            <span class="nx-eco-kpi-val"><span id="ecoKpiListings">45+</span> <span class="nx-eco-accent">İlan</span></span>
+            <span class="nx-eco-kpi-meta">Coldwell Banker CB VIP onaylı</span>
+          </div>
+          <div class="nx-eco-kpi-cell">
+            <span class="nx-eco-kpi-eyebrow"><i class="fas fa-shield-halved"></i> Kurumsal Doğrulama</span>
+            <span class="nx-eco-kpi-val">%100</span>
+            <span class="nx-eco-kpi-meta verified"><i class="fas fa-check-circle"></i> Yetki Belgesi: 0602339</span>
+          </div>
+          <div class="nx-eco-kpi-cell">
+            <span class="nx-eco-kpi-eyebrow"><i class="fas fa-chart-line"></i> Amortisman Hedefi</span>
+            <span class="nx-eco-kpi-val">13.8 <span class="nx-eco-accent">Yıl</span></span>
+            <span class="nx-eco-kpi-meta">Ankara prestij aksı ortalaması</span>
+          </div>
+        </div>
+
+        <!-- Kurumsal Komut Merkezi: Canlı Arama · Sıralama · Vitrin/Grid -->
+        <div class="nx-eco-command-bar" role="region" aria-label="Portföy ve Proje Kontrol Merkezi">
+          <div class="nx-eco-search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="ecoQuickSearch" class="nx-eco-search-input" placeholder="Proje adı, semt veya oda tipi ara... (Örn: Beytepe, 2+1, İncek)" autocomplete="off" oninput="window.nxEcoApplySearch()">
+            <button type="button" id="ecoSearchClear" class="nx-eco-search-clear" aria-label="Aramayı Temizle" onclick="window.nxEcoClearSearch()"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="nx-eco-controls-right">
+            <span class="nx-eco-live-status" id="ecoResultStatus"><span class="nx-eco-live-dot"></span>Canlı Ekosistem</span>
+            <select id="ecoSortSelect" class="nx-eco-select" aria-label="Sıralama" onchange="window.nxEcoApplySort()">
+              <option value="default">Önerilen Sıra</option>
+              <option value="price_asc">Fiyat: Artan</option>
+              <option value="price_desc">Fiyat: Azalan</option>
+              <option value="title_asc">İsim: A – Z</option>
+            </select>
+            <div class="nx-eco-view-toggle" role="group" aria-label="Görünüm Modu">
+              <button type="button" class="nx-eco-view-btn active" data-view="carousel" onclick="window.nxEcoSetView('carousel')" title="Yatay Vitrin"><i class="fas fa-grip-horizontal"></i><span>Vitrin</span></button>
+              <button type="button" class="nx-eco-view-btn" data-view="grid" onclick="window.nxEcoSetView('grid')" title="Kurumsal Grid"><i class="fas fa-th-large"></i><span>Grid</span></button>
+            </div>
+          </div>
+        </div>
+
         <!-- Etkileşimli Hızlı Bölge & Kategori Çipleri (Quick-Chips) -->
         <div class="showcase-chips-bar" id="showcaseQuickChips">
           <button class="showcase-chip active" data-filter="all" onclick="filterShowcaseProjects('all', this)">
@@ -11116,6 +11163,54 @@
             <i class="fas fa-th-list"></i>
             <span>Tüm Portföy İlanlarını Sayfada Gör →</span>
           </a>
+        </div>
+      </div>
+
+      <!-- Kurumsal Gayrimenkul Ekosistemi: 4 Aşamalı Danışmanlık Yolculuğu -->
+      <div class="nx-eco-journey" aria-label="Kurumsal Danışmanlık Ekosistemi Süreci">
+        <div class="nx-eco-journey-head">
+          <div>
+            <span class="nx-eco-journey-eyebrow">Uçtan Uca Kurumsal Yatırım Ekosistemi</span>
+            <h3 class="nx-eco-journey-title">Keşiften Tapuya, Şeffaf &amp; Veriye Dayalı Süreç</h3>
+          </div>
+          <a href="#contact" class="btn btn-primary btn-sm" style="padding:10px 18px;border-radius:999px;">
+            <span>Ücretsiz Strateji Görüşmesi</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="nx-eco-journey-grid">
+          <div class="nx-eco-step">
+            <div class="nx-eco-step-top">
+              <span class="nx-eco-step-num">ADIM 01</span>
+              <i class="fas fa-chart-pie nx-eco-step-icon"></i>
+            </div>
+            <h4>Veri &amp; Emsal Analitiği</h4>
+            <p>Mikro-bölge m² endeksi, kira çarpanı ve 5 yıllık prim simülasyonuyla yatırım kararınızı veriye dayandırıyoruz.</p>
+          </div>
+          <div class="nx-eco-step">
+            <div class="nx-eco-step-top">
+              <span class="nx-eco-step-num">ADIM 02</span>
+              <i class="fas fa-layer-group nx-eco-step-icon"></i>
+            </div>
+            <h4>Portföy &amp; Proje Eşleştirmesi</h4>
+            <p>Bütçe, getiri hedefi ve yaşam standardınıza uygun seçkin lansman projelerini ve özel portföyleri karşılaştırmalı sunuyoruz.</p>
+          </div>
+          <div class="nx-eco-step">
+            <div class="nx-eco-step-top">
+              <span class="nx-eco-step-num">ADIM 03</span>
+              <i class="fas fa-file-shield nx-eco-step-icon"></i>
+            </div>
+            <h4>Hukuki &amp; Tapu Güvencesi</h4>
+            <p>Yetki belgesi, ruhsat, iskan ve şerh kontrollerini kurumsal Coldwell Banker CB VIP standartlarında eksiksiz yönetiyoruz.</p>
+          </div>
+          <div class="nx-eco-step">
+            <div class="nx-eco-step-top">
+              <span class="nx-eco-step-num">ADIM 04</span>
+              <i class="fas fa-handshake nx-eco-step-icon"></i>
+            </div>
+            <h4>Satış Sonrası Varlık Yönetimi</h4>
+            <p>Tapu devri sonrasında kurumsal kiracı eşleştirme, periyodik değer takibi ve portföy büyütme desteğiyle yanınızdayız.</p>
+          </div>
         </div>
       </div>
 
@@ -21269,5 +21364,6 @@ ${src.length ? `
   </script>
 
   <script src="/static/js/nexa-nextgen.js?v=1" defer></script>
+  <script src="/static/js/nexa-ecosystem.js?v=1" defer></script>
 </body>
 </html>

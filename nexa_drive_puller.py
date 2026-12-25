@@ -10,6 +10,7 @@ Klasör linki örnek: https://drive.google.com/drive/folders/1AbCdEfGhIjKlmNo
 import os
 import re
 import sys
+import html as _html
 import json
 import time
 import shutil
@@ -152,10 +153,10 @@ def list_folder(fid, depth=0, seen=None):
         if not m_id or not m_title:
             continue
         kind = "folder" if 'aria-label="Folder"' in block or "drive-sprite-folder" in block else "file"
-        files.append({"name": m_title.group(1).strip(), "id": m_id.group(1), "kind": kind})
+        files.append({"name": _html.unescape(m_title.group(1).strip()), "id": m_id.group(1), "kind": kind})
     if not files:
         for m in re.finditer(r'href="https://drive\.google\.com/file/d/([\w-]{15,})/view[^"]*"[^>]*>\s*<span[^>]*>\s*([^<]+?)\s*</span>', html):
-            files.append({"name": m.group(2), "id": m.group(1), "kind": "file"})
+            files.append({"name": _html.unescape(m.group(2).strip()), "id": m.group(1), "kind": "file"})
     for f in list(files):
         if f["kind"] == "folder":
             f["children"] = list_folder(f["id"], depth + 1, seen)
@@ -232,9 +233,13 @@ def pull_once():
                 logger.warning("indirme hatasi %s: %s", name, e)
     if downloaded:
         STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
-        _trigger_ingest()
-        _refresh_drive_previews()
-    return downloaded
+        # Only spawn background watchdog locally (not in ephemeral GitHub Actions)
+        if not os.environ.get("GITHUB_ACTIONS"):
+            _trigger_ingest()
+    # Always reconcile projects_map.json so any new Drive folder (e.g. NOA ANKARA)
+    # gets added even if state already recorded its files previously.
+    synced = _refresh_drive_previews(live_entries=entries)
+    return downloaded + synced
 
 
 def _trigger_ingest():
@@ -250,57 +255,184 @@ def _trigger_ingest():
         pass
 
 
-def _refresh_drive_previews():
-    """Drive'da bulunan video/pdf ID'lerini kartlara isler (dogrudan /preview
-    URL'leri yazar). Boylece Drive'a yeni dosya eklendiginde site otomatik
-    Drive onizlemesi kullanmaya baslar — hosting icin sifir depolama."""
+def _refresh_drive_previews(live_entries=None):
+    """Drive'da bulunan video/pdf/gorsel ID'lerini mevcut kartlara isler VE
+    projects_map.json'da henuz olmayan YENI klasorler (orn. NOA ANKARA) icin
+    otomatik olarak yeni lansman proje karti olusturup en uste ekler."""
     try:
         import json as _json
-        map_path = SITE_DIR / "static" / "data" / "projects_map.json" if (SITE_DIR / "static" / "data" / "projects_map.json").exists() else SITE_DIR / "projects_map.json"
+        map_path = (
+            SITE_DIR / "static" / "data" / "projects_map.json"
+            if (SITE_DIR / "static" / "data" / "projects_map.json").exists()
+            else SITE_DIR / "projects_map.json"
+        )
         cards = _json.loads(map_path.read_text(encoding="utf-8"))
         state = _json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
-        vid_pri = ['tanitim', 'lansman', 'animasyon', 'render', 'muteahhit', 'kisa', 'promo']
-        pdf_pri = ['sunum', 'tanitim', 'proje', 'fiyat', 'odeme']
+        vid_pri = ['tanitim', 'lansman', 'animasyon', 'render', 'muteahhit', 'kisa', 'promo', 'slideshow']
+        pdf_pri = ['sunum', 'tanitim', 'katalog', 'brosur', 'proje', 'fiyat', 'odeme']
+        img_pri = ['kapak', 'cover', 'banner', 'render', 'dis', '01', '1']
 
         def fold(s):
             for a, b in (('İ','i'),('I','i'),('ı','i'),('Ş','s'),('ş','s'),('Ğ','g'),('ğ','g'),
                          ('Ç','c'),('ç','c'),('Ö','o'),('ö','o'),('Ü','u'),('ü','u')):
                 s = s.replace(a, b)
-            return s.lower()
+            return re.sub(r'\s+', ' ', s).strip().lower()
+
+        def norm_key(s):
+            k = fold(s or '')
+            k = re.sub(r'^\d+[\s_\-]+', '', k)
+            return re.sub(r'[^a-z0-9]+', ' ', k).strip()
 
         groups = {}
+        folder_ids = {}
+
+        def add_file(folder, name, fid):
+            low = name.lower()
+            g = groups.setdefault(folder, {'pdf': [], 'mp4': [], 'img': []})
+            if low.endswith('.pdf'):
+                if all(x[1] != fid for x in g['pdf']):
+                    g['pdf'].append((name, fid))
+            elif low.endswith(('.mp4', '.mov', '.webm')):
+                if all(x[1] != fid for x in g['mp4']):
+                    g['mp4'].append((name, fid))
+            elif low.endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                if all(x[1] != fid for x in g['img']):
+                    g['img'].append((name, fid))
+
+        # 1) State dosyasindaki kayitlar
         for key, fid in state.items():
+            if '/' not in key:
+                continue
             folder, name = key.split('/', 1)
-            if name.lower().endswith(('.pdf', '.mp4')):
-                groups.setdefault(folder, {'pdf': [], 'mp4': []})
-                groups[folder]['pdf' if name.lower().endswith('.pdf') else 'mp4'].append((name, fid))
+            add_file(folder, name, fid)
+
+        # 2) Canli Drive listesi (alt klasorler dahil, dosya indirilmemis olsa bile)
+        def walk_folder(folder_name, items):
+            for it in items or []:
+                if it.get('kind') == 'folder':
+                    walk_folder(folder_name, it.get('children', []))
+                elif it.get('kind') == 'file':
+                    add_file(folder_name, it.get('name', ''), it.get('id', ''))
+
+        for top in (live_entries or []):
+            if top.get('kind') != 'folder':
+                continue
+            fname = top.get('name', '').strip()
+            if not fname:
+                continue
+            folder_ids[fname] = top.get('id', '')
+            groups.setdefault(fname, {'pdf': [], 'mp4': [], 'img': []})
+            walk_folder(fname, top.get('children', []))
 
         def pick(items, pri):
             items = sorted(items, key=lambda x: next((i for i, k in enumerate(pri) if k in fold(x[0])), len(pri)))
-            return items[0][1] if items else ''
+            return items[0] if items else ('', '')
+
+        # Index existing cards by normalized key
+        by_key = {}
+        max_prj_num = 0
+        max_db_id = 0
+        for c in cards:
+            for raw in (c.get('folder_name'), c.get('title'), c.get('name')):
+                if raw:
+                    by_key[norm_key(raw)] = c
+            m_num = re.search(r'cbvip-prj-(\d+)', str(c.get('id', '')))
+            if m_num:
+                max_prj_num = max(max_prj_num, int(m_num.group(1)))
+            try:
+                max_db_id = max(max_db_id, int(c.get('db_id') or 0))
+            except (TypeError, ValueError):
+                pass
 
         changed = 0
-        for c in cards:
-            m = groups.get(c.get('folder_name'))
-            if not m:
+        added = 0
+
+        for folder, m in groups.items():
+            f_key = norm_key(folder)
+            if not f_key:
                 continue
-            vid = pick(m['mp4'], vid_pri)
-            pdf = pick(m['pdf'], pdf_pri)
-            if vid and c.get('drive_video_preview') != f"https://drive.google.com/file/d/{vid}/preview":
-                c['drive_video_preview'] = f"https://drive.google.com/file/d/{vid}/preview"
-                changed += 1
-            if pdf and c.get('drive_pdf_preview') != f"https://drive.google.com/file/d/{pdf}/preview":
-                c['drive_pdf_preview'] = f"https://drive.google.com/file/d/{pdf}/preview"
-                changed += 1
-        if changed:
-            content_str = _json.dumps(cards, ensure_ascii=False, indent=1)
+            vid_name, vid = pick(m['mp4'], vid_pri)
+            pdf_name, pdf = pick(m['pdf'], pdf_pri)
+            img_name, img = pick(m['img'], img_pri)
+            thumb_id = img or vid
+            thumb_url = (
+                f"https://drive.google.com/thumbnail?id={thumb_id}&sz=w1000"
+                if thumb_id else "/static/images/hero_bg.jpg"
+            )
+
+            existing = by_key.get(f_key)
+            if existing:
+                if vid and existing.get('drive_video_preview') != f"https://drive.google.com/file/d/{vid}/preview":
+                    existing['drive_video_preview'] = f"https://drive.google.com/file/d/{vid}/preview"
+                    existing['drive_vid_id'] = vid
+                    existing['has_video'] = True
+                    changed += 1
+                if pdf and existing.get('drive_pdf_preview') != f"https://drive.google.com/file/d/{pdf}/preview":
+                    existing['drive_pdf_preview'] = f"https://drive.google.com/file/d/{pdf}/preview"
+                    existing['drive_pdf_id'] = pdf
+                    existing['has_presentation'] = True
+                    changed += 1
+                if thumb_id and not existing.get('drive_thumbnail'):
+                    existing['drive_thumbnail'] = thumb_url
+                    changed += 1
+                continue
+
+            # NEW Drive folder discovered (e.g. NOA ANKARA) -> create card automatically!
+            max_prj_num += 1
+            max_db_id += 1
+            pid = f"cbvip-prj-{max_prj_num}"
+            new_card = {
+                "id": pid,
+                "db_id": max_db_id,
+                "title": folder,
+                "name": folder,
+                "folder_name": folder,
+                "folder_path": f"projeler/{folder}",
+                "drive_folder_id": folder_ids.get(folder, ""),
+                "has_presentation": bool(pdf),
+                "has_video": bool(vid),
+                "media_mode": "cloud_preview",
+                "presentations": [{"filename": pdf_name, "url": f"/stream/pdf/{pid}", "drive_id": pdf}] if pdf else [],
+                "videos": [{"filename": vid_name, "url": f"/stream/video/{pid}", "drive_id": vid}] if vid else [],
+                "drive_pdf_preview": f"https://drive.google.com/file/d/{pdf}/preview" if pdf else "",
+                "drive_video_preview": f"https://drive.google.com/file/d/{vid}/preview" if vid else "",
+                "drive_pdf_id": pdf,
+                "drive_vid_id": vid,
+                "thumbnail": thumb_url,
+                "image": thumb_url,
+                "drive_thumbnail": thumb_url,
+                "tanitim_cloud_url": f"/stream/video/{pid}" if vid else "",
+                "price_display": "Fiyat Sorunuz",
+                "price": "Fiyat Sorunuz",
+                "price_numeric": 0,
+                "down_payment": "",
+                "location": "Ankara",
+                "location_full": "Ankara",
+                "il": "Ankara",
+                "ilce": "",
+                "mahalle": "",
+                "room_info": "Lansman Projesi",
+                "category": "Markalı Konut & Yatırım Projesi",
+                "description": f"{folder} — Coldwell Banker CB VIP Ankara yetkili proje portföyü. Güncel fiyat listesi ve özel lansman koşulları için iletişime geçiniz.",
+                "sales_highlights": "Google Drive'dan otomatik senkronize edildi. Güncel sunum ve tanıtım medyası aktif.",
+                "is_launch": True,
+            }
+            cards.insert(0, new_card)
+            by_key[f_key] = new_card
+            added += 1
+            logger.info("YENI Drive projesi eklendi: %s -> %s (PDF=%s, VIDEO=%s)", pid, folder, bool(pdf), bool(vid))
+
+        if changed or added:
+            content_str = _json.dumps(cards, ensure_ascii=False, indent=2)
             map_path.write_text(content_str, encoding="utf-8")
             alt_path = SITE_DIR / "projects_map.json"
-            if alt_path != map_path:
+            if alt_path != map_path and alt_path.exists():
                 alt_path.write_text(content_str, encoding="utf-8")
-            logger.info("kart Drive onizlemeleri guncellendi: %s alan", changed)
+            logger.info("projects_map.json guncellendi: %s yeni proje, %s alan guncelleme", added, changed)
+        return added + changed
     except Exception as e:
         logger.warning("drive preview yenileme hatasi: %s", e)
+        return 0
 
 
 def drive_loop(interval=DEFAULT_INTERVAL):
