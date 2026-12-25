@@ -10303,6 +10303,7 @@
   <link rel="stylesheet" href="/static/css/nexa-design-system.css?v=5" />
   <link rel="stylesheet" href="/static/css/nexa-nextgen.css?v=1" />
   <link rel="stylesheet" href="/static/css/nexa-ecosystem.css?v=1" />
+  <link rel="stylesheet" href="/static/css/nexa-mobile.css?v=3" />
 
   <!-- Progress Bar -->
   <div class="progress-bar" id="progressBar"></div>
@@ -13050,17 +13051,16 @@
         }
       }
 
-      // CartoDB Dark Matter (Quiet Luxury Default) & Light Voyager Toggle
-      const darkTile = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '© OpenStreetMap © CARTO',
-        subdomains: 'abcd',
+      // Watermark-free OpenStreetMap Tiles (Quiet Luxury Dark CSS filter default & Clean Light toggle)
+      const darkTile = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
         maxZoom: 19
       });
-      const lightTile = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '© OpenStreetMap © CARTO',
-        subdomains: 'abcd',
+      const lightTile = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
         maxZoom: 19
       });
+      map.getContainer().classList.add('nexa-osm-dark');
       darkTile.addTo(map);
       let isDarkMap = true;
 
@@ -13103,11 +13103,13 @@
           if (isDarkMap) {
             map.removeLayer(lightTile);
             darkTile.addTo(map);
+            map.getContainer().classList.add('nexa-osm-dark');
             themeBtn.classList.add('active');
             themeBtn.innerHTML = '<i class="fas fa-moon"></i> Koyu Harita';
           } else {
             map.removeLayer(darkTile);
             lightTile.addTo(map);
+            map.getContainer().classList.remove('nexa-osm-dark');
             themeBtn.classList.remove('active');
             themeBtn.innerHTML = '<i class="fas fa-sun"></i> Açık Harita';
           }
