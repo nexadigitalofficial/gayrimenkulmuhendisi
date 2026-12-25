@@ -3,30 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Yiğit Narin | Lansman & VIP Gayrimenkul Projeleri Sunumu</title>
-    <meta name="description" content="Yiğit Narin - Gayrimenkul Mühendisi & Prestijli Proje Danışmanı. Hayalinizdeki ev, seçkin projeler ve yatırım fırsatları.">
+    <title>Yiğit Narin | Ankara Prestij &amp; Lansman Projeleri | Coldwell Banker CB VIP</title>
+    <meta name="description" content="Ankara'nın Çankaya, Beytepe, İncek, Çayyolu ve Saray akslarındaki devam eden prestij ve lansman gayrimenkul projeleri. Yiğit Narin — Coldwell Banker CB VIP.">
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Coldwell Banker CB VIP Ankara | Prestijli Lansman Projeleri">
-    <meta property="og:description" content="Yiğit Narin - Gayrimenkul Mühendisi & Prestijli Proje Danışmanı. Hayalinizdeki ev, seçkin projeler ve yatırım fırsatları.">
-    <meta property="og:image" content="https://i.imgur.com/ugA4k8H.png">
-    <meta property="og:url" content="/site">
+    <meta property="og:description" content="Yiğit Narin — Ankara'nın en seçkin konut, villa ve ticari proje lansmanları.">
+    <meta property="og:image" content="https://yigitnarin.com/static/yigit_narin_portrait.png">
+    <meta property="og:url" content="https://yigitnarin.com/projeler">
     <meta property="og:locale" content="tr_TR">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Coldwell Banker CB VIP Ankara | Prestijli Lansman Projeleri">
-    <meta name="twitter:description" content="Yiğit Narin - Gayrimenkul Mühendisi & Prestijli Proje Danışmanı.">
-    <meta name="twitter:image" content="https://i.imgur.com/ugA4k8H.png">
+    <meta name="twitter:description" content="Yiğit Narin — Ankara seçkin gayrimenkul projeleri.">
+    <meta name="twitter:image" content="https://yigitnarin.com/static/yigit_narin_portrait.png">
     <!-- SEO -->
-    <link rel="canonical" href="/site">
-    <link rel="icon" type="image/png" href="https://i.imgur.com/ugA4k8H.png">
+    <link rel="canonical" href="https://yigitnarin.com/projeler">
+    <link rel="icon" type="image/png" href="/static/icons/icon-192.png">
+    <meta name="theme-color" content="#060A13">
     <meta name="robots" content="index, follow">
     
     <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
     
     <!-- GSAP Animations & ScrollTrigger -->
@@ -34,24 +35,99 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
     <style>
+        /* Quiet Luxury Obsidian Default (Unified with yigitnarin.com) */
         :root {
+            --white: #0D1526;
+            --bg: #060A13;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent: #C9A45C;
+            --accent-hover: #E5C88B;
+            --card-bg: #0D1526;
+            --card-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+            --card-shadow-hover: 0 20px 54px rgba(0, 0, 0, 0.62);
+            --border: rgba(201, 164, 92, 0.18);
+            --glass: rgba(10, 16, 29, 0.86);
+            --glass-border: rgba(201, 164, 92, 0.22);
+            --radius: 24px;
+            --radius-sm: 14px;
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html[data-theme="light"] {
             --white: #FFFFFF;
             --bg: #F5F5F7;
             --text-primary: #1D1D1F;
             --text-secondary: #6E6E73;
-            --accent: #0071E3;
-            --accent-hover: #0A84FF;
+            --accent: #B08A3C;
+            --accent-hover: #8C6A22;
             --card-bg: #FFFFFF;
             --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
-            --card-shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.08);
-            --border: rgba(0, 0, 0, 0.06);
-            --glass: rgba(255, 255, 255, 0.78);
-            --glass-border: rgba(255, 255, 255, 0.6);
-            --radius: 24px;
-            --radius-sm: 14px;
-            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --card-shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.10);
+            --border: rgba(0, 0, 0, 0.08);
+            --glass: rgba(255, 255, 255, 0.86);
+            --glass-border: rgba(0, 0, 0, 0.08);
+        }
+
+        /* Instant LCP: Disable blocking splash screen */
+        #splashScreen { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+
+        /* Dark Mode Surface Refinements */
+        html:not([data-theme="light"]) input,
+        html:not([data-theme="light"]) textarea,
+        html:not([data-theme="light"]) select {
+            color: #F8FAFC;
+            background-color: #09101E;
+            border-color: rgba(255,255,255,0.14);
+        }
+        html:not([data-theme="light"]) .btn-primary {
+            background: linear-gradient(135deg, #C9A45C, #9E7B34) !important;
+            color: #060A13 !important;
+            border-color: transparent !important;
+        }
+        html:not([data-theme="light"]) .card,
+        html:not([data-theme="light"]) .hero-profile-card,
+        html:not([data-theme="light"]) .filter-box,
+        html:not([data-theme="light"]) .filter-step-card,
+        html:not([data-theme="light"]) .contact-form-card,
+        html:not([data-theme="light"]) .contact-info-card,
+        html:not([data-theme="light"]) .about-compact-card,
+        html:not([data-theme="light"]) .modal-content,
+        html:not([data-theme="light"]) .modal-container {
+            background: #0D1526 !important;
+            border-color: rgba(201, 164, 92, 0.2) !important;
+            color: #F8FAFC !important;
+        }
+        html:not([data-theme="light"]) .budget-btn,
+        html:not([data-theme="light"]) .chip {
+            background: rgba(255,255,255,0.04);
+            color: #E2E8F0;
+            border-color: rgba(255,255,255,0.12);
+        }
+        html:not([data-theme="light"]) .budget-btn.active,
+        html:not([data-theme="light"]) .chip.active {
+            background: rgba(201, 164, 92, 0.2);
+            color: #E5C88B;
+            border-color: #C9A45C;
+        }
+        .nxa-theme-toggle {
+            background: rgba(201, 164, 92, 0.12);
+            border: 1px solid rgba(201, 164, 92, 0.35);
+            color: var(--accent);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .nxa-theme-toggle:hover {
+            background: rgba(201, 164, 92, 0.24);
         }
 
         * {
@@ -3182,15 +3258,34 @@
       "@type": "RealEstateAgent",
       "name": "Yiğit Narin - Coldwell Banker CB VIP Ankara",
       "description": "Gayrimenkul Mühendisi & Lansman Projeleri Danışmanı",
-      "url": "/site",
+      "url": "https://yigitnarin.com/projeler",
       "telephone": "+905324514008",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Ankara",
+        "addressLocality": "Çankaya",
+        "addressRegion": "Ankara",
         "addressCountry": "TR"
       },
-      "image": "https://i.imgur.com/ugA4k8H.png"
+      "image": "https://yigitnarin.com/static/yigit_narin_portrait.png"
     }
+    </script>
+    <script>
+      (function(){
+        const saved = localStorage.getItem('nexa_projeler_theme');
+        if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      })();
+      function toggleProjelerTheme() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('nexa_projeler_theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          localStorage.setItem('nexa_projeler_theme', 'light');
+        }
+        const btn = document.getElementById('projelerThemeBtn');
+        if (btn) btn.innerHTML = isLight ? '<i class="fa-solid fa-sun"></i> Açık' : '<i class="fa-solid fa-moon"></i> Koyu';
+      }
     </script>
 </head>
 <body>
@@ -3236,7 +3331,7 @@
             <span class="logo-dot"></span>
         </a>
         <div class="nav-links" id="mobileNavLinks">
-            <a href="#about" class="nav-link">Hakkımda</a>
+            <a href="/" class="nav-link">Ana Sayfa</a>
             <a href="#showcase" onclick="switchShowcaseTab('projects'); scrollToSection('showcase');" class="nav-link">Projeler</a>
             <a href="#showcase" onclick="switchShowcaseTab('portfolio'); scrollToSection('showcase');" class="nav-link">Portföy</a>
             <a href="#search" class="nav-link">Arama</a>
@@ -3244,6 +3339,9 @@
             <a href="/admin" target="_blank" class="nav-link" style="color:var(--accent); font-weight:700;"><i class="fa-solid fa-sliders"></i> Yönetim</a>
         </div>
         <div class="nav-social-actions">
+            <button type="button" id="projelerThemeBtn" class="nxa-theme-toggle" onclick="toggleProjelerTheme()" title="Tema Değiştir">
+                <i class="fa-solid fa-sun"></i> Açık
+            </button>
             <a href="https://wa.me/905324514008?text=Merhaba%20Yiğit%20Bey,%20gayrimenkul%20dan%C4%B1%C5%9Fmanl%C4%B1%C4%9F%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="nav-social-btn whatsapp-btn" title="WhatsApp">
                 <i class="fa-brands fa-whatsapp"></i>
             </a>
@@ -3300,8 +3398,8 @@
                 <!-- Sağ Kolon: Yiğit Bey Görseli & Hakkımda Profil Kartı -->
                 <div class="hero-right-card">
                     <div class="hero-profile-card">
-                        <div class="hero-portrait-frame-sm" style="overflow:hidden; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,0.12);">
-                            <img src="https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png" alt="Yiğit Narin" width="800" height="1000" loading="eager" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;" onerror="this.src='https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png'">
+                        <div class="hero-portrait-frame-sm" style="overflow:hidden; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,0.3);">
+                            <img src="/static/yigit_narin_portrait.png" alt="Yiğit Narin" width="800" height="1000" loading="eager" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;">
                         </div>
                         <span class="section-badge" style="margin-bottom:4px; font-size:11px;">GAYRİMENKUL DANIŞMANI</span>
                         <h3 style="font-size:20px; font-weight:800; color:var(--text-primary); margin-bottom:2px;">Yiğit Narin</h3>

@@ -6082,5 +6082,201 @@
       ],
       "advisory_honesty_note": "NEXA Portföy Etik İlkesi: Bir gayrimenkulün kimler için uygun olduğu kadar, kimler için uygun olmadığını açıkça ifade etmek hem alıcının hem satıcının zamanını korur."
     }
+  },
+  "https://www.cb.com.tr/ankara-cankaya-mutlukent-kiralik/daire/382595": {
+    "ok": true,
+    "listing_ref": {
+      "title": "Ümitköy Girişi Metro yakını Melis Sitesinde 3+1 Kiralık Daire - 382595",
+      "price": "₺65.500 / ay",
+      "loc": "ÇANKAYA, ÇAY YOLU",
+      "type": "Kiralık",
+      "property_type": "Daire",
+      "rooms": "3+1",
+      "area": "155 m2(brüt)",
+      "link": "https://www.cb.com.tr/ankara-cankaya-mutlukent-kiralik/daire/382595",
+      "img": "https://media.cb.com.tr/StockMediaFiles/5729/Luxury-facade-transformation-sky-e6460907_5IQQVWA0TX.jpg"
+    },
+    "theme": {
+      "mode": "emerald",
+      "accent_color": "#10b981",
+      "badge_text": "Kiralık",
+      "title": "Kiralık Portföy Analizi"
+    },
+    "swarm_metadata": {
+      "engine": "NEXA AI Persona Swarm 2.0",
+      "agents_count": 4,
+      "active_agents": [
+        "DemographicScoutAgent",
+        "FinancialYieldAgent",
+        "LocationDynamicsAgent",
+        "HonestAdvisoryAuditorAgent"
+      ],
+      "confidence_score": 0.96
+    },
+    "executive_summary": "NEXA AI Swarm değerlendirmesine göre bu daire portföyü; özellikle 'Çocuklu Çekirdek & Geniş Aileler' profili için %97 uyumluluk skoru vermektedir. Diplomatik & Prestij Aksı (Protokol Koridoru) avantajı ve Kiralama & Nakit Akış Rasyoneli odağıyla öne çıkmaktadır.",
+    "top_personas": [
+      {
+        "title": "Çocuklu Çekirdek & Geniş Aileler",
+        "score": 97,
+        "icon": "fa-users",
+        "badge": "İdeal Aile Evi",
+        "suitability": "Çift balkon, geniş ebeveyn yatak odası, çocuk çalışma odaları ve ferah salon yerleşimi."
+      },
+      {
+        "title": "Konum ve Ulaşım Odaklı Kamu & Özel Sektör Çalışanı",
+        "score": 93,
+        "icon": "fa-briefcase",
+        "badge": "Lojistik Avantaj",
+        "suitability": "Okullara, sağlık merkezlerine ve toplu taşıma akslarına yürüme mesafesinde günlük konfor."
+      },
+      {
+        "title": "Düzenli Kira Getirisi Arayan Gayrimenkul Yatırımcısı",
+        "score": 89,
+        "icon": "fa-hand-holding-usd",
+        "badge": "Yüksek Talep",
+        "suitability": "Bölgede 3+1 / 4+1 kiralık aile konutlarına olan sürekli ve yüksek talep derinliği."
+      }
+    ],
+    "primary_category": "Geniş Aile & Konforlu Konut Yaşamı",
+    "ideal_scale": "3 - 6 Kişilik Çekirdek / Geniş Aile",
+    "capacity_detail": "Kullanışlı kat planı, optimize edilmiş metrekare verimliliği ve aile odaklı yaşam standartları.",
+    "financial_analysis": {
+      "transaction_focus": "Kiralama & Nakit Akış Rasyoneli",
+      "financial_metrics": [
+        {
+          "label": "Gider Gösterilebilirlik",
+          "value": "%100 Vergisel Avantaj",
+          "desc": "Tüzel kişi veya serbest meslek erbabı kiralamalarında kira bedeli kurumlar/gelir vergisinden doğrudan düşülebilir."
+        },
+        {
+          "label": "Stopaj / KDV Dengesi",
+          "value": "Optimum Maliyet",
+          "desc": "Şirket merkezleri için faturalı veya stopajlı kiralama sayesinde net işletme maliyetini optimize eder."
+        },
+        {
+          "label": "Giriş Sermaye Yükü",
+          "value": "Minimum Sabit Maliyet",
+          "desc": "Büyük satın alma sermayesi bağlamadan ana arterde temsil kabiliyeti ve nakit esnekliği sağlar."
+        }
+      ],
+      "investor_verdict": "Bu gayrimenkul kiralama modelinde; sermayeyi ana operasyonel işlerde değerlendirirken, şirket veya bireysel bütçeye öngörülebilir aylık maliyet ve yüksek vergisel amortisman faydası sunmaktadır."
+    },
+    "location_analysis": {
+      "region_badge": "Diplomatik & Prestij Aksı (Protokol Koridoru)",
+      "prestige_level": "Ultra Prime (A++)",
+      "commute_score": 98,
+      "walkability": "Tüm Elçilik, Bakanlık ve Kızılay/Tunalı aksına dakikalar mesafesinde",
+      "zoning_notes": "Yüksek tabela görünürlüğü, prestijli kurumsal komşuluk, elit müşteri algısı."
+    },
+    "auditor_analysis": {
+      "key_usps": [
+        "Fonksiyonel kat planı ve ferah yaşam alanları",
+        "Aile yaşamına uygun güvenli ve nezih komşuluk çevresi",
+        "Eğitim kurumları ve sosyal olanaklara kesintisiz erişim"
+      ],
+      "anti_personas": [
+        "Ağır ticari müşteri trafiği yaratacak perakende mağaza işletmecileri",
+        "Yalnızca 1 kişilik minimal mikro-stüdyo arayan öğrenciler"
+      ],
+      "advisory_honesty_note": "NEXA Portföy Etik İlkesi: Bir gayrimenkulün kimler için uygun olduğu kadar, kimler için uygun olmadığını açıkça ifade etmek hem alıcının hem satıcının zamanını korur."
+    }
+  },
+  "https://www.cb.com.tr/ankara-cankaya-prof-dr-ahmet-taner-kislali-kiralik/villa/387336": {
+    "ok": true,
+    "listing_ref": {
+      "title": "DOLUNEVLER SİTESİ KİRALIK VİLLA - 387336",
+      "price": "₺120.000 / ay",
+      "loc": "ÇANKAYA, ÇAY YOLU-1 M",
+      "type": "Kiralık",
+      "property_type": "Villa",
+      "rooms": "",
+      "area": "455 m2(brüt)",
+      "link": "https://www.cb.com.tr/ankara-cankaya-prof-dr-ahmet-taner-kislali-kiralik/villa/387336",
+      "img": "https://media.cb.com.tr/StockMediaFiles/5795/WhatsApp-Image-2026-12-22-at-17-04-34_1O1ZAQZ3S2.jpeg"
+    },
+    "theme": {
+      "mode": "emerald",
+      "accent_color": "#10b981",
+      "badge_text": "Kiralık",
+      "title": "Kiralık Portföy Analizi"
+    },
+    "swarm_metadata": {
+      "engine": "NEXA AI Persona Swarm 2.0",
+      "agents_count": 4,
+      "active_agents": [
+        "DemographicScoutAgent",
+        "FinancialYieldAgent",
+        "LocationDynamicsAgent",
+        "HonestAdvisoryAuditorAgent"
+      ],
+      "confidence_score": 0.96
+    },
+    "executive_summary": "NEXA AI Swarm değerlendirmesine göre bu villa portföyü; özellikle 'Huzur & Doğa Odaklı Üst Düzey Yönetici / Emekli' profili için %98 uyumluluk skoru vermektedir. Diplomatik & Prestij Aksı (Protokol Koridoru) avantajı ve Kiralama & Nakit Akış Rasyoneli odağıyla öne çıkmaktadır.",
+    "top_personas": [
+      {
+        "title": "Huzur & Doğa Odaklı Üst Düzey Yönetici / Emekli",
+        "score": 98,
+        "icon": "fa-tree",
+        "badge": "Maksimum Huzur",
+        "suitability": "Şehir gürültüsünden arındırılmış, özel taş mimarili, temiz hava ve yüksek yaşam kalitesi."
+      },
+      {
+        "title": "Geniş Bahçeli Müstakil Yaşam Tercih Eden Aile",
+        "score": 94,
+        "icon": "fa-home",
+        "badge": "Aile Yaşamı",
+        "suitability": "Çocuklar ve evcil hayvanlar için güvenli, bağımsız bahçe ve geniş sosyal alan."
+      },
+      {
+        "title": "Hafta Sonu & Sezonluk Özel Kaçış Konutu",
+        "score": 90,
+        "icon": "fa-mountain",
+        "badge": "İkinci Konut",
+        "suitability": "Dört mevsim şömine keyfi, barbekü ve dinlenme için hazır donanımlı butik kaçış noktası."
+      }
+    ],
+    "primary_category": "Müstakil Lüks & Prestij Yaşam",
+    "ideal_scale": "Mahremiyet ve Doğal Konfor Arayan Aileler",
+    "capacity_detail": "Doğal taş işçiliği ve bağımsız bahçe nizamı ile kalıcı mahremiyet ve dinginlik.",
+    "financial_analysis": {
+      "transaction_focus": "Kiralama & Nakit Akış Rasyoneli",
+      "financial_metrics": [
+        {
+          "label": "Gider Gösterilebilirlik",
+          "value": "%100 Vergisel Avantaj",
+          "desc": "Tüzel kişi veya serbest meslek erbabı kiralamalarında kira bedeli kurumlar/gelir vergisinden doğrudan düşülebilir."
+        },
+        {
+          "label": "Stopaj / KDV Dengesi",
+          "value": "Optimum Maliyet",
+          "desc": "Şirket merkezleri için faturalı veya stopajlı kiralama sayesinde net işletme maliyetini optimize eder."
+        },
+        {
+          "label": "Giriş Sermaye Yükü",
+          "value": "Minimum Sabit Maliyet",
+          "desc": "Büyük satın alma sermayesi bağlamadan ana arterde temsil kabiliyeti ve nakit esnekliği sağlar."
+        }
+      ],
+      "investor_verdict": "Bu gayrimenkul kiralama modelinde; sermayeyi ana operasyonel işlerde değerlendirirken, şirket veya bireysel bütçeye öngörülebilir aylık maliyet ve yüksek vergisel amortisman faydası sunmaktadır."
+    },
+    "location_analysis": {
+      "region_badge": "Diplomatik & Prestij Aksı (Protokol Koridoru)",
+      "prestige_level": "Ultra Prime (A++)",
+      "commute_score": 98,
+      "walkability": "Tüm Elçilik, Bakanlık ve Kızılay/Tunalı aksına dakikalar mesafesinde",
+      "zoning_notes": "Yüksek tabela görünürlüğü, prestijli kurumsal komşuluk, elit müşteri algısı."
+    },
+    "auditor_analysis": {
+      "key_usps": [
+        "Müstakil bahçe ve tam mahremiyet alanı",
+        "Özel doğal taş mimarisi ve yüksek tavan ferahlığı",
+        "Şehir gürültüsü ve hava kirliliğinden arınmış dingin ortam"
+      ],
+      "anti_personas": [
+        "Metro kapısında ya da merkezi AVM içinde yaşamayı olmazsa olmaz görenler",
+        "Bahçe bakımı ve müstakil ev sorumluluğunu üstlenmek istemeyenler"
+      ],
+      "advisory_honesty_note": "NEXA Portföy Etik İlkesi: Bir gayrimenkulün kimler için uygun olduğu kadar, kimler için uygun olmadığını açıkça ifade etmek hem alıcının hem satıcının zamanını korur."
+    }
   }
 }

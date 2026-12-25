@@ -11471,11 +11471,305 @@ def projeler():
         return f"projeler.html bulunamadı: {e}", 404
 
 # ================================================================
+# SEO & GEO LAYER — ANKARA BÖLGE REHBERLERİ, SITEMAP, ROBOTS & LLMS.TXT
+# ================================================================
+
+from flask import Response as _FlaskResponse, render_template as _flask_render_template
+
+_SEO_ANKARA_DISTRICTS = {
+    "cankaya": {
+        "name": "Çankaya",
+        "seo_title": "Çankaya Gayrimenkul, Lüks Konut & Yatırım Rehberi 2026",
+        "seo_desc": "Ankara Çankaya güncel m² fiyatları (₺82.000/m²), amortisman süresi (13.5 yıl), satılık lüks rezidanslar ve VIP danışmanlık.",
+        "headline": "Çankaya & Cinnah Aksı Gayrimenkul Yatırım Rehberi",
+        "summary": "Başkentin diplomatik ve bürokratik kalbi Çankaya; elçilikler, bakanlıklar ve yüksek likiditeli kurumsal kiralama talebiyle Ankara'nın en güvenli gayrimenkul havzasıdır.",
+        "deep_analysis": "Cinnah, Gaziosmanpaşa, Kavaklıdere, Oran ve Dikmen Vadisi hattında yüksek kira çarpanı ve döviz bazlı değer koruma performansı öne çıkar. Nitelikli yeni projeler ve kentsel dönüşüm fırsatları, yatırımcılara hem istikrarlı kira geliri hem de yüksek likidite sağlar.",
+        "avg_m2": "₺82.000 / m²",
+        "annual_growth": "+%44.8",
+        "roi_years": "13.5 Yıl",
+        "score": "9.9 / 10",
+        "hero_img": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=80",
+        "keywords": ["çankaya", "cankaya", "oran", "cinnah", "gop", "dikmen", "mustafa kemal", "söğütözü"],
+        "highlights": [
+            {"icon": "fa-landmark", "title": "Diplomasi & Kurumsal Merkez", "text": "Büyükelçilikler, TBMM, bakanlıklar ve üst düzey kurumsal şirket genel merkezlerine yakınlık."},
+            {"icon": "fa-chart-line", "title": "En Yüksek Likidite", "text": "Ankara'nın en hızlı alım-satım ve kiralama devir hızına sahip oturmuş prestij aksı."},
+            {"icon": "fa-tree", "title": "Sosyal & Yeşil Yaşam", "text": "Atakule, Seğmenler Parkı, Kuğulu Park ve Arjantin-Filistin gastronomi kültürü."}
+        ]
+    },
+    "beytepe": {
+        "name": "Beytepe",
+        "seo_title": "Beytepe Satılık Villa, Lüks Konut & Proje Rehberi 2026",
+        "seo_desc": "Ankara Beytepe m² fiyatları (₺95.000/m²), müstakil villa ve lüks rezidans projeleri, Bilkent aksı yatırım analizi.",
+        "headline": "Beytepe & Bilkent Vadisi Lüks Konut ve Villa Rehberi",
+        "summary": "Ankara'nın en prestijli yaşam aksı Beytepe; modern villa siteleri, geniş peyzajlı rezidanslar ve Bilkent-Hacettepe akademi koridoruyla sermaye koruma ve değer artışında liderdir.",
+        "deep_analysis": "Kanuni Sultan Süleyman Bulvarı ve İncek bağlantısıyla kentin batı ve güney eksenlerini birleştiren Beytepe, düşük yoğunluklu imar planı ve yüksek metrekareli aile yaşamı konseptiyle üst segment alıcıların ilk tercihidir.",
+        "avg_m2": "₺95.000 / m²",
+        "annual_growth": "+%48.4",
+        "roi_years": "14.2 Yıl",
+        "score": "9.8 / 10",
+        "hero_img": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+        "keywords": ["beytepe", "bilkent", "angora"],
+        "highlights": [
+            {"icon": "fa-crown", "title": "Ultra Lüks Villa & Rezidans", "text": "Akıllı ev altyapısı, kapalı otopark ve 7/24 güvenlikli butik site mimarisi."},
+            {"icon": "fa-graduation-cap", "title": "Akademi & Kolej Koridoru", "text": "Bilkent Üniversitesi, Hacettepe Beytepe Kampüsü ve uluslararası IB okullarına 5 dakika."},
+            {"icon": "fa-shield-halved", "title": "Üst Segment Değer Koruması", "text": "Sınırlı arsa arzı sayesinde uzun vadede enflasyon üstü reel değer artışı."}
+        ]
+    },
+    "incek": {
+        "name": "İncek",
+        "seo_title": "İncek Satılık Villa, Lansman Projeleri & Yatırım Analizi 2026",
+        "seo_desc": "Ankara İncek güncel m² fiyatları (₺72.000/m²), yıllık %54.2 değer artışı, TED Koleji çevresi villa ve lansman projeleri.",
+        "headline": "İncek & Tulumtaş Yeni Nesil Villa ve Proje Aksı",
+        "summary": "Ankara'nın en hızlı değer kazanan gelişim koridoru İncek; müstakil bahçeli villalar, yüksek tavanlı loft projeler ve TED Ankara Koleji ekseniyle öne çıkar.",
+        "deep_analysis": "Şehrin temiz hava koridorunda konumlanan İncek, hem orta-uzun vadeli arsa/lansman yatırımcıları hem de müstakil yaşam arayan aileler için Ankara'nın en güçlü büyüme potansiyeline sahip bölgelerinden biridir.",
+        "avg_m2": "₺72.000 / m²",
+        "annual_growth": "+%54.2",
+        "roi_years": "15.4 Yıl",
+        "score": "9.5 / 10",
+        "hero_img": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80",
+        "keywords": ["incek", "tulumtaş", "kızılcaşar", "taşpınar", "ahlatlıbel"],
+        "highlights": [
+            {"icon": "fa-seedling", "title": "Yüksek Prim Potansiyeli", "text": "Yeni bulvar bağlantıları ve gelişen sosyal donatılarla Ankara'da en güçlü büyüme ivmesi."},
+            {"icon": "fa-school", "title": "Eğitim Kampüsleri", "text": "TED Ankara Koleji, Ufuk Üniversitesi, Atılım Üniversitesi ve LÖSANTE sağlık kampüsü."},
+            {"icon": "fa-home", "title": "Müstakil Bahçeli Yaşam", "text": "Şehir gürültüsünden uzak, geniş parselli modern villa ve az katlı site seçenekleri."}
+        ]
+    },
+    "cayyolu": {
+        "name": "Çayyolu & Yaşamkent",
+        "seo_title": "Çayyolu & Yaşamkent Gayrimenkul, Konut & Proje Rehberi 2026",
+        "seo_desc": "Çayyolu, Ümitköy, Alacaatlı ve Yaşamkent güncel m² fiyatları (₺76.000/m²), metro erişimli konut ve ticari fırsatlar.",
+        "headline": "Çayyolu, Alacaatlı & Yaşamkent Modern Yaşam Aksı",
+        "summary": "Eskişehir Yolu metro hattı, gastronomi caddeleri ve planlı şehircilik yapısıyla Çayyolu ve Yaşamkent; aile yaşamı ile yüksek kiralama talebini birleştirir.",
+        "deep_analysis": "M2 Koru Metro hattı, Arcadium, Gordion ve Park Caddesi sosyal hayatı ile desteklenen bölge, hem nitelikli oturumcular hem de 13.8 yıl civarındaki dengeli amortismanıyla yatırımcılar için caziptir.",
+        "avg_m2": "₺76.000 / m²",
+        "annual_growth": "+%46.1",
+        "roi_years": "13.8 Yıl",
+        "score": "9.4 / 10",
+        "hero_img": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80",
+        "keywords": ["çayyolu", "cayyolu", "yaşamkent", "yasamkent", "alacaatlı", "ümitköy", "konutkent", "koru"],
+        "highlights": [
+            {"icon": "fa-subway", "title": "M2 Metro & Bulvar Erişimi", "text": "Eskişehir Yolu ana arterine ve Koru/Çayyolu metro istasyonlarına kesintisiz bağlantı."},
+            {"icon": "fa-coffee", "title": "Canlı Sosyal Ekosistem", "text": "Park Caddesi, Yaşamkent bulvarları, butik kafeler, spor kulüpleri ve AVM'ler."},
+            {"icon": "fa-building", "title": "Planlı Modern Projeler", "text": "Deprem yönetmeliğine tam uyumlu yeni nesil aile siteleri ve ticari karma projeler."}
+        ]
+    },
+    "golbasi": {
+        "name": "Gölbaşı",
+        "seo_title": "Gölbaşı Göl Manzaralı Villa, Arsa & Yatırım Rehberi 2026",
+        "seo_desc": "Ankara Gölbaşı ve Mogan Gölü çevresi villa, arsa ve doğa içi proje fiyatları, amortisman ve yatırım potansiyeli.",
+        "headline": "Gölbaşı & Mogan Aksı Doğa ve Villa Yatırım Rehberi",
+        "summary": "Mogan ve Eymir göllerinin ekolojik koridorunda yer alan Gölbaşı; göl manzaralı müstakil villalar ve orta-uzun vadeli arsa yatırımlarıyla dikkat çeker.",
+        "deep_analysis": "Konya Yolu ve çevre yolu bağlantılarıyla Çankaya'ya 15-20 dakika mesafede bulunan Gölbaşı, düşük katlı villa imarı ve hafta sonu/tam zamanlı doğa yaşamı arayan yatırımcılar için güçlü alternatifler sunar.",
+        "avg_m2": "₺64.000 / m²",
+        "annual_growth": "+%47.5",
+        "roi_years": "15.8 Yıl",
+        "score": "9.1 / 10",
+        "hero_img": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80",
+        "keywords": ["gölbaşı", "golbasi", "mogan", "eymir", "hacılar", "karşıyaka", "bahçelievler gölbaşı"],
+        "highlights": [
+            {"icon": "fa-water", "title": "Göl & Doğa Manzarası", "text": "Mogan Tabiat Parkı ve Eymir Gölü çevresinde korunaklı doğal yaşam ekosistemi."},
+            {"icon": "fa-house-chimney", "title": "Geniş Parselli Villalar", "text": "Özel havuzlu, geniş bahçeli müstakil konut ve arsa geliştirme fırsatları."},
+            {"icon": "fa-road", "title": "Hızlı Şehir Bağlantısı", "text": "Konya Yolu ve Çevre Yolu üzerinden Çankaya merkezine kesintisiz ulaşım."}
+        ]
+    },
+    "saray": {
+        "name": "Kazan / Saray (Ticari & Sanayi)",
+        "seo_title": "Kazan Saray Ticari, Sanayi, Depo & İşyeri Yatırım Rehberi 2026",
+        "seo_desc": "Ankara Kahramankazan-Saray aksında yüksek kira getirili sanayi dükkanları, lojistik projeleri (Ankaport, S Point) ve 11.4 yıl amortisman analizi.",
+        "headline": "Kazan & Saray Sanayi, Lojistik ve Ticari Yatırım Üssü",
+        "summary": "Ankara'nın üretim, savunma sanayi ve lojistik kalbi Kazan-Saray koridoru; 11.4 yıl gibi hızlı amortisman süresi ve kurumsal kiracı güvencesiyle ticari yatırımcıların gözdesidir.",
+        "deep_analysis": "İstanbul Yolu, HAB (Uzay ve Havacılık İhtisas OSB), TUSAŞ ve Keresteciler Sanayi ekseninde yükselen yeni nesil ticari-sanayi projeleri, konut yatırımlarına kıyasla çok daha yüksek kira çarpanı (Cap Rate %8.7+) üretir.",
+        "avg_m2": "₺48.000 / m²",
+        "annual_growth": "+%51.6",
+        "roi_years": "11.4 Yıl",
+        "score": "9.6 / 10",
+        "hero_img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
+        "keywords": ["saray", "kazan", "kahramankazan", "ankaport", "s point", "sanayi", "ticari", "lojistik"],
+        "highlights": [
+            {"icon": "fa-industry", "title": "Savunma & Üretim Koridoru", "text": "TUSAŞ, HAB OSB ve başkent lojistik arterlerinin kesişiminde kesintisiz ticari talep."},
+            {"icon": "fa-percent", "title": "En Hızlı Amortisman (11.4 Yıl)", "text": "Konut ortalamasının çok üzerinde ticari kira getirisi ve kurumsal kiracı profili."},
+            {"icon": "fa-truck-fast", "title": "Yeni Nesil Ticari Projeler", "text": "Tır girişine uygun yüksek tavanlı modern sanayi-ticaret komplekslerinde lansman avantajları."}
+        ]
+    }
+}
+
+
+@app.route("/bolge/<slug>")
+def bolge_rehberi(slug):
+    """SEO-crawlable Ankara district landing pages."""
+    key = (slug or "").strip().lower()
+    district = _SEO_ANKARA_DISTRICTS.get(key)
+    if not district:
+        return f"Bölge rehberi bulunamadı: {slug}", 404
+    base_url = "https://yigitnarin.com"
+    return _flask_render_template(
+        "bolge.html",
+        slug=key,
+        district=district,
+        all_districts=_SEO_ANKARA_DISTRICTS,
+        canonical_url=f"{base_url}/bolge/{key}"
+    )
+
+
+@app.route("/robots.txt")
+def robots_txt():
+    """Search Engine & AI Crawler robots.txt"""
+    base_url = "https://yigitnarin.com"
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /dashboard",
+        "Disallow: /crm",
+        "Disallow: /admin",
+        "Disallow: /api/",
+        "",
+        "User-agent: GPTBot",
+        "Allow: /",
+        "Allow: /llms.txt",
+        "Allow: /llms-full.txt",
+        "",
+        "User-agent: Google-Extended",
+        "Allow: /",
+        "",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "",
+        "User-agent: ClaudeBot",
+        "Allow: /",
+        "",
+        f"Sitemap: {base_url}/sitemap.xml",
+    ]
+    return _FlaskResponse("\n".join(lines) + "\n", mimetype="text/plain; charset=utf-8")
+
+
+@app.route("/sitemap.xml")
+def sitemap_xml():
+    """Dynamic XML Sitemap for Google, Bing & AI crawlers."""
+    base_url = "https://yigitnarin.com"
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    urls = [
+        (f"{base_url}/", "daily", "1.0"),
+        (f"{base_url}/projeler", "daily", "0.9"),
+        (f"{base_url}/haberler", "daily", "0.85"),
+        (f"{base_url}/ygt", "daily", "0.8"),
+        (f"{base_url}/ilanlar", "daily", "0.8"),
+    ]
+    for slug in _SEO_ANKARA_DISTRICTS:
+        urls.append((f"{base_url}/bolge/{slug}", "weekly", "0.85"))
+
+    # Add published intelligence articles if available in DB/cache
+    try:
+        conn = sqlite3.connect(str(BASE_DIR / "nexa_crm.db"))
+        cur = conn.cursor()
+        cur.execute("SELECT slug FROM intelligence_articles WHERE slug IS NOT NULL LIMIT 100")
+        for (art_slug,) in cur.fetchall():
+            if art_slug:
+                urls.append((f"{base_url}/intelligence/{art_slug}", "weekly", "0.7"))
+        conn.close()
+    except Exception:
+        pass
+
+    xml_items = []
+    for loc, freq, prio in urls:
+        xml_items.append(
+            f"  <url>\n"
+            f"    <loc>{loc}</loc>\n"
+            f"    <lastmod>{today}</lastmod>\n"
+            f"    <changefreq>{freq}</changefreq>\n"
+            f"    <priority>{prio}</priority>\n"
+            f"  </url>"
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(xml_items)
+        + "\n</urlset>\n"
+    )
+    return _FlaskResponse(xml, mimetype="application/xml; charset=utf-8")
+
+
+@app.route("/llms.txt")
+def llms_txt():
+    """GEO (Generative Engine Optimization) concise index for AI assistants."""
+    base_url = "https://yigitnarin.com"
+    project_count = 31
+    try:
+        if _NEXA_PROJECTS_MAP.exists():
+            pdata = json.loads(_NEXA_PROJECTS_MAP.read_text(encoding="utf-8"))
+            if isinstance(pdata, list) and pdata:
+                project_count = len(pdata)
+    except Exception:
+        pass
+
+    content = f"""# Yiğit Narin — Coldwell Banker CB VIP Ankara (Gayrimenkul Mühendisi)
+
+> Ankara'da veri ve teknoloji odaklı lüks konut, villa, ticari ve prestij proje danışmanlığı. T.C. Ticaret Bakanlığı Taşınmaz Ticareti Yetki Belgesi No: 0602339.
+
+## Kurumsal Bilgiler
+- Danışman: Yiğit Narin (Gayrimenkul Mühendisi & PropTech Danışmanı)
+- Kurum: Coldwell Banker CB VIP Ankara
+- Yetki Belgesi No: 0602339
+- Telefon / WhatsApp: +90 532 451 40 08
+- Hizmet Bölgesi: Çankaya, Beytepe, İncek, Çayyolu, Yaşamkent, Gölbaşı, Kahramankazan / Saray (Ankara)
+
+## Ana Sayfalar
+- [Ana Sayfa & Canlı Harita]({base_url}/): Ankara lüks portföy vitrini, canlı harita ve ücretsiz AI destekli emsal değerleme.
+- [Ankara Prestij & Lansman Projeleri ({project_count} Proje)]({base_url}/projeler): Sıfır komisyon lansman projeleri, PDF sunumlar ve tanıtım filmleri.
+- [Ankara Gayrimenkul İstihbarat Merkezi]({base_url}/haberler): TCMB, TÜİK ve saha verileriyle doğrulanmış piyasa raporları.
+- [Portföy Vitrini]({base_url}/ygt): Aktif satılık ve kiralık Coldwell Banker VIP ilanları.
+
+## Ankara Bölge Rehberleri (2026 Güncel Veriler)
+- [Çankaya Rehberi]({base_url}/bolge/cankaya): Ort. ₺82.000/m² | Amortisman: 13.5 Yıl | Yıllık Prim: +%44.8
+- [Beytepe Rehberi]({base_url}/bolge/beytepe): Ort. ₺95.000/m² | Amortisman: 14.2 Yıl | Yıllık Prim: +%48.4
+- [İncek Rehberi]({base_url}/bolge/incek): Ort. ₺72.000/m² | Amortisman: 15.4 Yıl | Yıllık Prim: +%54.2
+- [Çayyolu & Yaşamkent Rehberi]({base_url}/bolge/cayyolu): Ort. ₺76.000/m² | Amortisman: 13.8 Yıl | Yıllık Prim: +%46.1
+- [Gölbaşı Rehberi]({base_url}/bolge/golbasi): Ort. ₺64.000/m² | Amortisman: 15.8 Yıl | Yıllık Prim: +%47.5
+- [Kazan / Saray Ticari Rehberi]({base_url}/bolge/saray): Ort. ₺48.000/m² | Amortisman: 11.4 Yıl | Yıllık Prim: +%51.6
+
+## Detaylı Veri Dosyası
+- [Tam Yapılandırılmış Katalog]({base_url}/llms-full.txt)
+"""
+    return _FlaskResponse(content, mimetype="text/plain; charset=utf-8")
+
+
+@app.route("/llms-full.txt")
+def llms_full_txt():
+    """GEO extended structured catalog including active Ankara prestige projects."""
+    base_url = "https://yigitnarin.com"
+    lines = [
+        "# Yiğit Narin — Coldwell Banker CB VIP Ankara | Tam Bilgi ve Proje Kataloğu",
+        "",
+        "Yetki Belgesi No: 0602339 | Tel: +90 532 451 40 08 | Web: https://yigitnarin.com",
+        "",
+        "## 1. Ankara Bölge m² ve ROI Karşılaştırma Tablosu (2026)",
+        "| Bölge | Ort. m² Fiyatı | Yıllık Değer Artışı | Ort. Amortisman | Yatırım Skoru | Rehber |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for slug, d in _SEO_ANKARA_DISTRICTS.items():
+        lines.append(
+            f"| {d['name']} | {d['avg_m2']} | {d['annual_growth']} | {d['roi_years']} | {d['score']} | {base_url}/bolge/{slug} |"
+        )
+
+    lines.extend(["", "## 2. Öne Çıkan Ankara Prestij ve Lansman Projeleri", ""])
+    try:
+        if _NEXA_PROJECTS_MAP.exists():
+            pdata = json.loads(_NEXA_PROJECTS_MAP.read_text(encoding="utf-8"))
+            if isinstance(pdata, list):
+                for idx, p in enumerate(pdata, 1):
+                    title = p.get("title") or p.get("name") or f"Proje {idx}"
+                    loc = p.get("location") or p.get("ilce") or "Ankara"
+                    price = p.get("price_display") or "Fiyat Sorunuz"
+                    rooms = p.get("room_info") or ""
+                    lines.append(f"- **{title}** — Lokasyon: {loc} | Fiyat: {price}" + (f" | Tip: {rooms}" if rooms else ""))
+    except Exception:
+        lines.append("- Güncel proje listesi https://yigitnarin.com/projeler adresinde canlı yayınlanmaktadır.")
+
+    return _FlaskResponse("\n".join(lines) + "\n", mimetype="text/plain; charset=utf-8")
+
+# ================================================================
 # PROJELER SAYFASI — NEXA AI / CB VIP PORTFÖY API ENTEGRASYONU
 # (3/ klasöründeki Suzanne sistemi, Yiğit Narin projeler bölümüne taşındı)
 # ================================================================
-
-from flask import Response as _FlaskResponse
 
 try:
     from nexa_ai_engine import process_nexa_query, extract_keywords_and_projects

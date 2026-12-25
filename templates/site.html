@@ -3,10 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Yiğit Narin | Ankara Gayrimenkul | Coldwell Banker CB VIP</title>
-  <meta name="description" content="Ankara'da teknoloji odaklı gayrimenkul danışmanlığı. AI destekli değerleme, analitik fiyatlama ve premium sunum. Coldwell Banker CB VIP Ankara." />
+  <title>Yiğit Narin | Ankara Gayrimenkul &amp; VIP Portföy Danışmanlığı | Coldwell Banker CB VIP</title>
+  <meta name="description" content="Ankara'da veri odaklı gayrimenkul danışmanlığı. Çankaya, Beytepe, İncek ve Çayyolu'nda lüks konut, villa, ticari portföy ve AI destekli emsal değerleme. Coldwell Banker CB VIP." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://yigitnarin.com/" />
 
-  <!-- NEXA Preloader Session Controller -->
+  <!-- Open Graph & Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="Yiğit Narin — Coldwell Banker CB VIP Ankara" />
+  <meta property="og:title" content="Yiğit Narin | Ankara Gayrimenkul &amp; VIP Portföy Danışmanlığı" />
+  <meta property="og:description" content="Çankaya, Beytepe, İncek ve Çayyolu'nda seçkin konut &amp; ticari projeler, canlı harita analitiği ve ücretsiz yapay zeka destekli mülk değerleme." />
+  <meta property="og:url" content="https://yigitnarin.com/" />
+  <meta property="og:image" content="https://yigitnarin.com/static/yigit_narin_portrait.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yiğit Narin | Ankara Gayrimenkul | Coldwell Banker CB VIP" />
+  <meta name="twitter:description" content="Ankara lüks gayrimenkul danışmanlığı, seçkin projeler ve AI destekli mülk değerleme." />
+  <meta name="twitter:image" content="https://yigitnarin.com/static/yigit_narin_portrait.png" />
+
+  <!-- Structured Data (JSON-LD: RealEstateAgent + WebSite + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://yigitnarin.com/#agent",
+        "name": "Yiğit Narin — Coldwell Banker CB VIP Ankara",
+        "url": "https://yigitnarin.com/",
+        "image": "https://yigitnarin.com/static/yigit_narin_portrait.png",
+        "telephone": "+90-532-451-40-08",
+        "priceRange": "₺₺₺₺",
+        "areaServed": ["Çankaya", "Beytepe", "İncek", "Çayyolu", "Gölbaşı", "Kahramankazan", "Ankara"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Çankaya",
+          "addressRegion": "Ankara",
+          "addressCountry": "TR"
+        },
+        "sameAs": [
+          "https://www.cb.com.tr/danismanlar/yigit-narin-23339",
+          "https://linkedin.com/in/yigitnarin"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://yigitnarin.com/#website",
+        "url": "https://yigitnarin.com/",
+        "name": "Yiğit Narin Gayrimenkul Mühendisi",
+        "inLanguage": "tr-TR"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Ankara'da mülk değerleme raporu nasıl hazırlanır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Coldwell Banker CB VIP Ankara danışmanı Yiğit Narin tarafından bölge emsalleri, güncel m² birim fiyatları ve amortisman metrikleriyle ücretsiz analiz raporu 24 saat içinde hazırlanır."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hangi Ankara bölgelerinde VIP portföy hizmeti veriliyor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Başta Çankaya, Beytepe, İncek, Çayyolu, Yaşamkent, Gölbaşı ve Saray/Kahramankazan ticari-sanayi akslarında konut, villa, ofis ve proje danışmanlığı sunulmaktadır."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Taşınmaz Ticareti Yetki Belgesi numarası nedir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "T.C. Ticaret Bakanlığı Taşınmaz Ticareti Yetki Belgesi No: 0602339 ile Coldwell Banker CB VIP Ankara güvencesiyle hizmet verilmektedir."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- NEXA Fast-Pass Helper -->
   <script>
     window.escapeHtml = function(str) {
       if (!str) return '';
@@ -15,31 +95,19 @@
       return div.innerHTML;
     };
     var escapeHtml = window.escapeHtml;
-
-    (function() {
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var forceIntro = params.get('intro') === 'full';
-        var forceSkip = params.get('intro') === 'skip';
-        var isSessionSeen = sessionStorage.getItem('nexa_preloader_seen');
-
-        if (!forceIntro && (forceSkip || isSessionSeen)) {
-          document.documentElement.classList.add('nexa-fast-pass');
-        }
-      } catch(e) {}
-    })();
+    document.documentElement.classList.add('nexa-fast-pass');
   </script>
   
   <!-- Native Mobile Web App & PWA Settings -->
-  <meta name="theme-color" content="#070d18" />
+  <meta name="theme-color" content="#060A13" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Yiğit Narin" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" href="https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png" />
-  <link rel="apple-touch-icon" href="https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png" />
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +115,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
 
   <style>
     :root{
@@ -9324,7 +9393,7 @@
     color:#6e7681; margin-bottom:12px; display:flex; align-items:center; gap:8px;
   }
   .val-section-title::after {
-    content:; flex:1; height:1px; background:#21262d;
+    content: ""; flex:1; height:1px; background:#21262d;
   }
   .val-price-card {
     background:#161b22; border:1px solid #21262d; border-radius:12px;
@@ -9382,8 +9451,8 @@
   .val-list-card.cons .list-title { color:#f0624c; }
   .val-list-card ul { margin:0; padding:0; list-style:none; }
   .val-list-card li { font-size:.83rem; color:#c9d1d9; padding:3px 0; display:flex; gap:8px; }
-  .val-list-card.pros li::before { content:✓; color:#3fb950; flex-shrink:0; }
-  .val-list-card.cons li::before { content:✕; color:#f0624c; flex-shrink:0; }
+  .val-list-card.pros li::before { content: "✓"; color:#3fb950; flex-shrink:0; }
+  .val-list-card.cons li::before { content: "✕"; color:#f0624c; flex-shrink:0; }
   .val-factors { display:flex; flex-direction:column; gap:8px; }
   .val-factor {
     display:flex; align-items:flex-start; gap:12px;
@@ -9418,7 +9487,7 @@
     font-size:.83rem; color:#c9d1d9; line-height:1.5;
   }
   .val-tip::before {
-    content:→; color:#ff6b2b; flex-shrink:0; font-weight:700;
+    content: "→"; color:#ff6b2b; flex-shrink:0; font-weight:700;
   }
   @media(max-width:600px){
     .val-price-card { grid-template-columns:1fr 1fr; }
@@ -10231,6 +10300,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/static/css/nexa-design-system.css?v=5" />
+  <link rel="stylesheet" href="/static/css/nexa-nextgen.css?v=1" />
 
   <!-- Progress Bar -->
   <div class="progress-bar" id="progressBar"></div>
@@ -10255,7 +10326,7 @@
         <div class="preloader-outer-ring" aria-hidden="true"></div>
         <div class="preloader-inner-ring" aria-hidden="true"></div>
         <div class="preloader-avatar-box">
-          <img src="https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png" alt="Yiğit Narin - Coldwell Banker CB VIP" class="preloader-avatar" loading="eager" decoding="sync">
+          <img src="/static/yigit_narin_portrait.png" alt="Yiğit Narin - Coldwell Banker CB VIP" class="preloader-avatar" loading="lazy">
           <div class="preloader-avatar-status" title="Aktif Komut Merkezi">
             <span class="preloader-status-ping"></span>
             <span class="preloader-status-core"></span>
@@ -10345,23 +10416,28 @@
           Yiğit <span style="color:var(--gold);">Narin</span>
         </a>
 
-        <!-- Desktop Horizontal Nav Links (Pixel-perfect to user's uploaded image) -->
+        <!-- Desktop Horizontal Nav Links (Architectural Streamlined Hierarchy) -->
         <div class="nxa-desktop-nav-links">
-          <a href="#home" class="nxa-nav-item">Ana Sayfa</a>
-          <a href="#portfolio" class="nxa-nav-item">Portföy</a>
+          <a href="#portfolio" class="nxa-nav-item"><i class="fas fa-crown" style="color:var(--gold);"></i>Portföy &amp; Projeler</a>
           <a href="#harita" class="nxa-nav-item"><i class="fas fa-map-marker-alt"></i>Harita</a>
-          <a href="/ilanlar" class="nxa-nav-item"><i class="fas fa-th-list"></i>İlanlar</a>
-          <a href="/ai-analysis" class="nxa-nav-item"><i class="fas fa-robot"></i>AI Analiz</a>
-          <a href="/intelligence" class="nxa-nav-item"><i class="fas fa-chart-line"></i>Piyasa Zekası</a>
-          <a href="/sunum" class="nxa-nav-item"><i class="fas fa-folder-open"></i>Projeler</a>
+          <a href="#marketDashboardSection" class="nxa-nav-item"><i class="fas fa-chart-line"></i>Endeks</a>
           <a href="#services" class="nxa-nav-item">Hizmetler</a>
-          <a href="#odullerimiz" class="nxa-nav-item"><i class="fas fa-award"></i>Ödüller</a>
           <a href="#testimonials" class="nxa-nav-item">Referanslar</a>
-          <a href="#contact" class="nxa-nav-item">İletişim</a>
+          <a href="/ilanlar" class="nxa-nav-item"><i class="fas fa-th-list"></i>Tüm İlanlar</a>
+          <a href="/sunum" class="nxa-nav-item"><i class="fas fa-folder-open"></i>31 Proje</a>
+          <a href="/intelligence" class="nxa-nav-item">İstihbarat</a>
         </div>
 
         <!-- Desktop Right Action -->
-        <div class="nxa-expanded-action">
+        <div class="nxa-expanded-action" style="display:flex;align-items:center;gap:8px;">
+          <div class="nxa-currency-switcher" role="group" aria-label="Para Birimi Seçimi">
+            <button type="button" class="nxa-curr-btn active" data-currency="TRY" onclick="setSiteCurrency('TRY')">₺</button>
+            <button type="button" class="nxa-curr-btn" data-currency="USD" onclick="setSiteCurrency('USD')">$</button>
+            <button type="button" class="nxa-curr-btn" data-currency="EUR" onclick="setSiteCurrency('EUR')">€</button>
+          </div>
+          <a href="#contact" class="nxa-nav-cta-gold" title="60 Saniyede Ücretsiz Emsal & Değerleme">
+            <i class="fas fa-calculator"></i>Ücretsiz Değerleme
+          </a>
           <a href="/dashboard" class="nxa-nav-terminal-btn" title="NEXA.OS Komuta Paneli">
             <i class="fas fa-terminal"></i>NEXA.OS
           </a>
@@ -10393,6 +10469,14 @@
       <a href="#odullerimiz"><i class="fas fa-award" style="margin-right:10px;color:var(--gold);width:16px;"></i>Ödüller</a>
       <a href="#testimonials"><i class="fas fa-comment-alt" style="margin-right:10px;color:var(--gold);width:16px;"></i>Referanslar</a>
       <a href="#contact"><i class="fas fa-envelope" style="margin-right:10px;color:var(--gold);width:16px;"></i>İletişim</a>
+      <div style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.08); margin-top:8px;">
+        <span style="font-size:12px;color:#94A3B8;font-weight:600;">Para Birimi</span>
+        <div class="nxa-currency-switcher" role="group" aria-label="Mobil Para Birimi">
+          <button type="button" class="nxa-curr-btn active" data-currency="TRY" onclick="setSiteCurrency('TRY')">₺</button>
+          <button type="button" class="nxa-curr-btn" data-currency="USD" onclick="setSiteCurrency('USD')">$</button>
+          <button type="button" class="nxa-curr-btn" data-currency="EUR" onclick="setSiteCurrency('EUR')">€</button>
+        </div>
+      </div>
       <a href="/dashboard" class="nxa-drawer-nexa-btn"><i class="fas fa-terminal" style="margin-right:8px;"></i>>_ NEXA.OS</a>
     </div>
 
@@ -10406,7 +10490,7 @@
       <span class="ticker-sep">◈</span>
       <span class="ticker-item"><i class="fas fa-gem" style="color:var(--gold);"></i> <strong>İncek Müstakil Villa Talebi:</strong> Son 6 Ayın En Yüksek Seviyesinde</span>
       <span class="ticker-sep">◈</span>
-      <span class="ticker-item"><i class="fas fa-building" style="color:var(--gold);"></i> <strong>31 Devam Eden Prestij Projesi:</strong> Lansman Fiyat Avantajları Canlı</span>
+      <span class="ticker-item"><i class="fas fa-building" style="color:var(--gold);"></i> <strong><span class="js-project-count">31</span> Devam Eden Prestij Projesi:</strong> Lansman Fiyat Avantajları Canlı</span>
       <span class="ticker-sep">◈</span>
       <span class="ticker-item"><i class="fas fa-robot" style="color:var(--gold);"></i> <strong>Yapay Zeka Değerleme:</strong> 10 Saniyede Anlık Emsal Analizi</span>
       <span class="ticker-sep">◈</span>
@@ -10416,9 +10500,10 @@
 
   <!-- Hero Section -->
   <section class="hero" id="home">
-    <video autoplay loop muted playsinline poster="/static/images/hero_bg.jpg" class="hero-video" id="heroVideoElement">
+    <video autoplay loop muted playsinline preload="metadata" poster="/static/images/hero_bg.jpg" class="hero-video" id="heroVideoElement">
       <source id="heroVideoSource" src="/static/videos/hero/hero_day_0_ankaport.mp4" type="video/mp4">
     </video>
+    <div class="nx-hero-aurora" aria-hidden="true"></div>
 
     <!-- 7-Day Autonomous Rotating Showcase Badge (Draggable, Minimizable PiP & Dismissible) -->
     <div class="hero-showcase-badge" id="heroShowcaseBadge">
@@ -10472,8 +10557,8 @@
             <span class="sound-bars" id="heroSoundBars"><span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span></span>
             <span id="heroSoundLabel">Sesi Aç</span>
           </button>
-          <a href="#projeler" class="btn btn-sm" style="background:rgba(255,255,255,0.08); color:#fff; font-size:11px; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); display:inline-flex; align-items:center; gap:5px;">
-            <i class="fas fa-th-large"></i> 31 Proje
+          <a href="#portfolio" class="btn btn-sm" style="background:rgba(255,255,255,0.08); color:#fff; font-size:11px; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); display:inline-flex; align-items:center; gap:5px;">
+            <i class="fas fa-th-large"></i> <span class="js-project-count">31</span> Proje
           </a>
         </div>
       </div>
@@ -10519,48 +10604,42 @@
       <!-- Executive Advisor Presence Pill -->
       <div class="hero-advisor-pill" onclick="window.open('https://wa.me/905324514008?text=Merhaba%20Yi%C4%9Fit%20Bey,%20VIP%20portf%C3%B6y%20ve%20yat%C4%B1r%C4%B1m%20dan%C4%B1%C5%9Fmanl%C4%B1%C4%9F%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.', '_blank')" title="Yiğit Narin ile Canlı WhatsApp İletişimi">
         <div class="advisor-avatar-wrap">
-          <img src="/static/yigit_narin_portrait.png" alt="Yiğit Narin" class="advisor-avatar" onerror="this.src='https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png'">
+          <img src="/static/yigit_narin_portrait.png" alt="Yiğit Narin" class="advisor-avatar" onerror="this.onerror=null;this.style.opacity='0.85';">
           <span class="advisor-live-dot"></span>
         </div>
         <div class="advisor-info">
           <span class="advisor-name">Yiğit Narin <i class="fas fa-badge-check" style="color:var(--gold); font-size:12px;"></i></span>
-          <span class="advisor-meta">Coldwell Banker CB VIP • Çevrimiçi Danışman</span>
+          <span class="advisor-meta">Coldwell Banker CB VIP • Gayrimenkul Mühendisi</span>
         </div>
         <i class="fab fa-whatsapp advisor-arrow"></i>
       </div>
 
       <!-- High-Impact Editorial Title -->
-      <h1>Ankara'da <span class="gold-gradient-text">Akıllı Yatırım</span> &amp; VIP Portföy</h1>
+      <h1 class="nx-kinetic">Ankara'da <span class="gold-gradient-text nxa-serif-italic">Akıllı Yatırım</span> &amp; Seçkin Portföy</h1>
 
       <p class="hero-subtitle">
         <span id="typingText"></span>
       </p>
 
-      <!-- Spotlight Hero AI Smart Search Bar -->
-            <!-- POWERED BY NEXA Cyber HUD Badge (Tesla/SpaceX Style) -->
-      <div style="margin-bottom: 14px; display: flex; justify-content: center;">
-        <div class="nexa-cyber-badge" onclick="openNexaDiagnostics()" title="NEXA.OS Canlı Sistem Teşhisini Aç">
-          <span class="ncb-dot"></span>
-          <span class="ncb-brand">POWERED BY NEXA</span>
-          <span class="ncb-sub">COGNITIVE PROPTECH ENGINE</span>
-          <span class="ncb-chip"><i class="fas fa-brain"></i> RAG v4.2</span>
-          <span class="ncb-chip" style="color:#10b981; border-color:rgba(16,185,129,0.3);"><i class="fas fa-circle-check"></i> LIVE</span>
-        </div>
-      </div>
+      <!-- Spotlight Hero AI Concierge Search Bar -->
       <div class="hero-ai-search-box" id="heroAiSearchBox">
         <div class="ai-search-input-wrap">
           <i class="fas fa-sparkles ai-sparkle-icon"></i>
-          <input type="text" id="heroAiQueryInput" placeholder="Nereye veya hangi bütçeye yatırım arıyorsunuz? (Örn: 2M altı, Beytepe villa...)" autocomplete="off" onkeydown="if(event.key==='Enter') handleHeroAiSearch()">
+          <input type="text" id="heroAiQueryInput" placeholder="Semt, bütçe veya yatırım hedefi yazın... (Örn: Beytepe villa, 15 yıl altı amortisman)" aria-label="AI Yatırım ve Portföy Arama" autocomplete="off" oninput="var cb=document.getElementById('heroAiClearBtn');if(cb)cb.classList.toggle('visible', this.value.trim().length>0);" onkeydown="if(event.key==='Enter') handleHeroAiSearch()">
+          <button type="button" class="nxa-ai-clear-btn" id="heroAiClearBtn" aria-label="Aramayı Temizle" onclick="var inp=document.getElementById('heroAiQueryInput');if(inp){inp.value='';inp.focus();}this.classList.remove('visible');">
+            <i class="fas fa-times"></i>
+          </button>
+          <span class="nxa-ai-kbd-hint" aria-hidden="true">↵ Enter</span>
           <button type="button" class="ai-search-submit-btn" id="heroAiSearchBtn" onclick="handleHeroAiSearch()">
-            <span>Keşfet</span>
+            <span>Analiz Et</span>
             <i class="fas fa-arrow-right"></i>
           </button>
         </div>
         <div class="hero-quick-chips">
-          <button type="button" class="quick-chip" onclick="quickHeroAiSearch('2 milyon altında ne var?')">₺1.5M - ₺3M Fırsatlar</button>
-          <button type="button" class="quick-chip" onclick="quickHeroAiSearch('Beytepe ve Çayyolu projeleri')">Beytepe &amp; Çayyolu</button>
-          <button type="button" class="quick-chip" onclick="quickHeroAiSearch('Yüksek kira getirili ticari ofis ve sanayi')">Ticari / Sanayi</button>
-          <button type="button" class="quick-chip" onclick="quickHeroAiSearch('Hemen teslim villa projeleri')">Hemen Teslim Villa</button>
+          <button type="button" class="quick-chip" onclick="quickHeroAiSearch('Beytepe ve Çayyolu seçkin villa ve rezidans projeleri')"><i class="fas fa-crown" style="color:var(--gold);margin-right:5px;font-size:10px;"></i>Beytepe &amp; Çayyolu</button>
+          <button type="button" class="quick-chip" onclick="quickHeroAiSearch('İncek müstakil bahçeli hemen teslim villa projeleri')"><i class="fas fa-tree" style="color:#34d399;margin-right:5px;font-size:10px;"></i>İncek Müstakil Villa</button>
+          <button type="button" class="quick-chip" onclick="quickHeroAiSearch('Yüksek kira getirili ticari ofis ve Kazan Saray sanayi yatırımı')"><i class="fas fa-chart-line" style="color:#38bdf8;margin-right:5px;font-size:10px;"></i>Yüksek ROI Ticari</button>
+          <button type="button" class="quick-chip" onclick="quickHeroAiSearch('3 milyon altında lansman fiyatlı yatırım fırsatları')"><i class="fas fa-bolt" style="color:#fbbf24;margin-right:5px;font-size:10px;"></i>Lansman Fırsatları</button>
         </div>
       </div>
 
@@ -10571,16 +10650,16 @@
           <i class="fas fa-calculator"></i>
         </a>
         <a href="#portfolio" class="btn btn-secondary">
-          <span>36 Seçkin Proje</span>
+          <span><span class="js-project-count">31</span> Seçkin Proje</span>
           <i class="fas fa-th-large"></i>
         </a>
       </div>
 
       <!-- Social Proof Trust Strip -->
       <div class="hero-trust-strip">
-        <div class="trust-badge-item"><i class="fas fa-shield-halved"></i> <span>Yetki Belgesi: 0600470</span></div>
+        <div class="trust-badge-item"><i class="fas fa-shield-halved"></i> <span>Yetki Belgesi: 0602339</span></div>
         <div class="trust-sep">◈</div>
-        <div class="trust-badge-item"><i class="fas fa-building"></i> <span>36 Seçkin Proje</span></div>
+        <div class="trust-badge-item"><i class="fas fa-building"></i> <span><span class="js-project-count">31</span> Seçkin Proje</span></div>
         <div class="trust-sep">◈</div>
         <div class="trust-badge-item"><i class="fas fa-award"></i> <span>Coldwell Banker CB VIP Ankara</span></div>
       </div>
@@ -10591,12 +10670,38 @@
     </div>
   </section>
 
+  <!-- ── NEXT-GEN PRESTIGE MARQUEE (Infinite, pause-on-hover) ── -->
+  <div class="nx-marquee" aria-label="Ankara Prestij Koridorları">
+    <div class="nx-marquee-track">
+      <div class="nx-marquee-group">
+        <span class="nx-marquee-item"><i class="fas fa-landmark"></i>Çankaya &amp; Cinnah</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-crown"></i>Beytepe &amp; Bilkent</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-tree"></i>İncek Villa Aksı</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-city"></i>Çayyolu &amp; Yaşamkent</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-water"></i>Gölbaşı</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-industry"></i>Kazan-Saray Ticari</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-shield-halved"></i>Yetki Belgesi 0602339</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-award"></i>Coldwell Banker CB VIP</span><span class="nx-marquee-dot"></span>
+      </div>
+      <div class="nx-marquee-group" aria-hidden="true">
+        <span class="nx-marquee-item"><i class="fas fa-landmark"></i>Çankaya &amp; Cinnah</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-crown"></i>Beytepe &amp; Bilkent</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-tree"></i>İncek Villa Aksı</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-city"></i>Çayyolu &amp; Yaşamkent</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-water"></i>Gölbaşı</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-industry"></i>Kazan-Saray Ticari</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-shield-halved"></i>Yetki Belgesi 0602339</span><span class="nx-marquee-dot"></span>
+        <span class="nx-marquee-item"><i class="fas fa-award"></i>Coldwell Banker CB VIP</span><span class="nx-marquee-dot"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- ── MOBILE STICKY APP SECTION NAVIGATOR BAR (APP EXPERIENCE) ── -->
   <nav class="mobile-section-nav" id="mobileSectionNav" aria-label="Mobil Bölüm Navigasyonu">
     <div class="section-nav-track" id="sectionNavTrack">
-      <a href="#portfolio" class="sec-nav-pill active" data-target="portfolio"><i class="fas fa-crown"></i> <span>Projeler & Portföy</span></a>
+      <a href="#portfolio" class="sec-nav-pill active" data-target="portfolio"><i class="fas fa-crown"></i> <span>Projeler &amp; Portföy</span></a>
       <a href="#harita" class="sec-nav-pill" data-target="harita"><i class="fas fa-map-marked-alt"></i> <span>Harita</span></a>
-      <a href="#roiMatrixSection" class="sec-nav-pill" data-target="roiMatrixSection"><i class="fas fa-chart-line"></i> <span>ROI Analizi</span></a>
+      <a href="#executiveBento" class="sec-nav-pill" data-target="executiveBento" onclick="event.preventDefault(); document.getElementById('executiveBento').scrollIntoView({behavior:'smooth'}); setTimeout(function(){ var w=document.getElementById('roiInlineContainer'); if(w && (w.style.display==='none'||!w.style.display)) toggleModularInline('roi'); }, 320);"><i class="fas fa-chart-line"></i> <span>ROI Analizi</span></a>
       <a href="#services" class="sec-nav-pill" data-target="services"><i class="fas fa-compass"></i> <span>Hizmetler</span></a>
       <a href="#marketDashboardSection" class="sec-nav-pill" data-target="marketDashboardSection"><i class="fas fa-chart-bar"></i> <span>Canlı Endeks</span></a>
       <a href="#haberlerSection" class="sec-nav-pill" data-target="haberlerSection"><i class="fas fa-newspaper"></i> <span>İstihbarat</span></a>
@@ -10822,21 +10927,26 @@
         <span class="section-label">✦ SEÇKİN GAYRİMENKUL EKOSİSTEMİ</span>
         <h2 class="section-title" id="showcaseSectionTitle">Öne Çıkan Projeler &amp; Portföyler</h2>
         <p class="section-subtitle">
-          İster lansmana özel 31 prestij projesini, ister Coldwell Banker VIP onaylı seçkin portföy ilanlarını yatay akışta inceleyin.
+          İster lansmana özel <span class="js-project-count">31</span> prestij projesini, ister Coldwell Banker VIP onaylı seçkin portföy ilanlarını yatay akışta inceleyin.
         </p>
 
-        <!-- Segmented Control (Apple-style Sliding Pill with Gold Accent) -->
-        <div class="nxc-segmented-wrapper">
+        <!-- Segmented Control (Apple-style Sliding Pill with Gold Accent) + Inline Currency Switcher -->
+        <div class="nxc-segmented-wrapper" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
           <div class="nxc-segmented-control" role="tablist">
             <div class="nxc-segment-pill" id="segmentPill"></div>
             <button class="nxc-segment-btn active" id="tabBtnProjects" role="tab" aria-selected="true" onclick="switchShowcaseTab('projects')">
               <i class="fas fa-crown" style="color: var(--gold);"></i>
-              <span>Devam Eden Prestij Projeleri (31 Proje)</span>
+              <span>Devam Eden Prestij Projeleri (<span class="js-project-count">31</span> Proje)</span>
             </button>
             <button class="nxc-segment-btn" id="tabBtnPortfolio" role="tab" aria-selected="false" onclick="switchShowcaseTab('portfolio')">
               <i class="fas fa-home"></i>
               <span>Portföy İlanları</span>
             </button>
+          </div>
+          <div class="nxa-currency-switcher" role="group" aria-label="Vitrin Para Birimi" title="Fiyatları ₺, $ veya € cinsinden görüntüleyin">
+            <button type="button" class="nxa-curr-btn active" data-currency="TRY" onclick="setSiteCurrency('TRY')">₺ TRY</button>
+            <button type="button" class="nxa-curr-btn" data-currency="USD" onclick="setSiteCurrency('USD')">$ USD</button>
+            <button type="button" class="nxa-curr-btn" data-currency="EUR" onclick="setSiteCurrency('EUR')">€ EUR</button>
           </div>
         </div>
 
@@ -10844,7 +10954,7 @@
         <div class="showcase-trust-bar">
           <div class="showcase-trust-pill">
             <i class="fas fa-city" style="color:#f3ba2f;"></i>
-            <span>31 Devam Eden Prestij Projesi</span>
+            <span><span class="js-project-count">31</span> Devam Eden Prestij Projesi</span>
           </div>
           <div class="showcase-trust-pill">
             <i class="fas fa-shield-alt" style="color:#38bdf8;"></i>
@@ -10863,7 +10973,7 @@
         <!-- Etkileşimli Hızlı Bölge & Kategori Çipleri (Quick-Chips) -->
         <div class="showcase-chips-bar" id="showcaseQuickChips">
           <button class="showcase-chip active" data-filter="all" onclick="filterShowcaseProjects('all', this)">
-            <i class="fas fa-star" style="color:#facc15;"></i> <span>Tüm Projeler (31)</span>
+            <i class="fas fa-star" style="color:#facc15;"></i> <span>Tüm Projeler (<span class="js-project-count">31</span>)</span>
           </button>
           <button class="showcase-chip" data-filter="çankaya" onclick="filterShowcaseProjects('çankaya', this)">
             <i class="fas fa-map-marker-alt"></i> <span>Çankaya</span>
@@ -10893,7 +11003,7 @@
       <div class="showcase-tab-view active" id="projectsView">
         <div class="carousel-nav-header">
           <div class="carousel-header-info">
-            <span class="carousel-count-text" id="projectsCountText">Devam Eden & Teslime Hazır 31 Prestij Projesi</span>
+            <span class="carousel-count-text" id="projectsCountText">Devam Eden &amp; Teslime Hazır <span class="js-project-count">31</span> Prestij Projesi</span>
             <div class="carousel-progress-track">
               <div class="carousel-progress-bar" id="projectsProgressBar"></div>
             </div>
@@ -11043,16 +11153,16 @@
             </p>
             <div class="nxa-bento-kpis">
               <div class="nxa-bento-kpi-item">
-                <span class="kpi-val">₺92.500</span>
-                <span class="kpi-lbl">Ortalama m²</span>
+                <span class="kpi-val">₺82K – 95K</span>
+                <span class="kpi-lbl">Prestij Aks m²</span>
               </div>
               <div class="nxa-bento-kpi-item">
                 <span class="kpi-val">+%184</span>
                 <span class="kpi-lbl">5 Yıllık Prim</span>
               </div>
               <div class="nxa-bento-kpi-item">
-                <span class="kpi-val">14.2 Yıl</span>
-                <span class="kpi-lbl">Amortisman</span>
+                <span class="kpi-val">13.8 Yıl</span>
+                <span class="kpi-lbl">Ort. Amortisman</span>
               </div>
               <div class="nxa-bento-kpi-item">
                 <span class="kpi-val status-elite">A++</span>
@@ -11186,20 +11296,25 @@
   <!-- ============================================================ -->
   <section class="map-section" id="harita">
     <div class="map-section-header">
-      <div style="margin-bottom: 16px; display: flex; justify-content: center;">
-        <div class="nexa-cyber-badge" onclick="openNexaDiagnostics()" title="NEXA.OS Canlı Sistem Telemetrisi">
-          <span class="ncb-dot"></span>
-          <span class="ncb-brand">POWERED BY NEXA</span>
-          <span class="ncb-sub">NEURAL GEO-ENGINE v4.2</span>
-          <span class="ncb-chip"><i class="fas fa-satellite"></i> 16 SATELLITE NODES</span>
-          <span class="ncb-chip" style="color:#f59e0b; border-color:rgba(245,158,11,0.3);"><i class="fas fa-bolt"></i> 14ms</span>
-        </div>
-      </div>
-      <span class="section-label">Ankara Haritası</span>
+      <span class="section-label"><i class="fas fa-compass" style="color:var(--gold);"></i> Mekânsal Portföy Zekâsı</span>
       <h2 class="section-title">İlanları Harita'da Keşfedin</h2>
       <p class="section-subtitle">
-        Ankara'daki tüm portföyümüzü interaktif harita üzerinde inceleyin — markere tıklayın, detayları görün
+        Ankara'nın prestij koridorlarındaki seçkin portföyümüzü fiyat balonları, yoğunluk ısı katmanı ve kentsel yaşam noktalarıyla interaktif haritada inceleyin.
       </p>
+    </div>
+
+    <!-- 1-Click Ankara Prestige Corridor Fly-To Bar -->
+    <div class="nxa-map-fly-bar" id="nxaMapFlyBar" role="toolbar" aria-label="Ankara Hızlı Bölge Uçuş Barı">
+      <span class="nxa-map-fly-label"><i class="fas fa-location-arrow"></i> Hızlı Aks Geçişi:</span>
+      <div class="nxa-map-fly-pills">
+        <button type="button" class="nxa-fly-pill active" onclick="flyNexaMap(39.9208, 32.8541, 11, this)"><i class="fas fa-globe-europe"></i> Tüm Ankara</button>
+        <button type="button" class="nxa-fly-pill" onclick="flyNexaMap(39.8925, 32.8614, 14, this)"><i class="fas fa-landmark"></i> Çankaya &amp; Cinnah</button>
+        <button type="button" class="nxa-fly-pill" onclick="flyNexaMap(39.8682, 32.7325, 14, this)"><i class="fas fa-crown"></i> Beytepe &amp; Bilkent</button>
+        <button type="button" class="nxa-fly-pill" onclick="flyNexaMap(39.8188, 32.7165, 14, this)"><i class="fas fa-tree"></i> İncek Villa Aksı</button>
+        <button type="button" class="nxa-fly-pill" onclick="flyNexaMap(39.8785, 32.6750, 14, this)"><i class="fas fa-city"></i> Çayyolu &amp; Yaşamkent</button>
+        <button type="button" class="nxa-fly-pill" onclick="flyNexaMap(39.7940, 32.8060, 13, this)"><i class="fas fa-water"></i> Gölbaşı</button>
+        <button type="button" class="nxa-fly-pill" onclick="flyNexaMap(40.0680, 32.6360, 13, this)"><i class="fas fa-industry"></i> Kazan-Saray</button>
+      </div>
     </div>
 
     <!-- ============================================================
@@ -11209,15 +11324,15 @@
       <div class="poi-controls-header">
         <div class="poi-header-left">
           <div class="poi-header-icon-box">
-            <i class="fas fa-satellite"></i>
+            <i class="fas fa-layer-group"></i>
           </div>
           <div>
             <div class="poi-header-title">
               METROPOLİTAN ULAŞIM &amp; ÇEVRESEL YAŞAM KATMANLARI
-              <span class="poi-live-radar-badge"><span class="radar-dot"></span> CANLI CBS KATMANLARI</span>
+              <span class="poi-live-radar-badge"><span class="radar-dot"></span> DOĞRULANMIŞ KONUM AĞI</span>
             </div>
             <div class="poi-header-desc">
-              Haritada görüntülemek istediğiniz kentsel donatı ağını seçin. Noktalar Overpass &amp; OpenStreetMap CBS üzerinden anlık taranır.
+              Ankara prestij koridorlarındaki seçkin eğitim kurumları, raylı sistem istasyonları, sağlık merkezleri, AVM ve yeşil vadi noktalarını tek tıkla katman olarak açın.
             </div>
           </div>
         </div>
@@ -11287,7 +11402,7 @@
         <div class="map-sidebar-header">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
             <h3><i class="fas fa-list" style="color:var(--gold);margin-right:8px;"></i>Portföy Listesi</h3>
-            <span class="ncb-chip" onclick="openNexaDiagnostics()" style="cursor:pointer; font-size:9px; padding:2px 7px;" title="NEXA.OS Telemetri"><i class="fas fa-microchip"></i> NEXA.OS</span>
+            <span style="font-size:10.5px; color:var(--gold-light); background:rgba(201,164,92,0.14); border:1px solid rgba(201,164,92,0.3); padding:2px 8px; border-radius:999px; font-weight:700;">CB VIP</span>
           </div>
           <p id="mapSidebarCount">İlanlar yükleniyor...</p>
         </div>
@@ -11308,62 +11423,65 @@
   
 
 
-  <!-- Services Section -->
-  <section class="section" id="services">
+  <!-- Services Section (Quiet Luxury VIP Advisory Architecture) -->
+  <section class="section section-dark" id="services">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label">Hizmetlerimiz</span>
-        <h2 class="section-title">Teknoloji ile Güçlendirilmiş Danışmanlık</h2>
+      <div class="section-header text-center">
+        <span class="section-label"><i class="fas fa-concierge-bell" style="color:var(--gold);"></i> Özel Portföy &amp; Yatırım Mimarisi</span>
+        <h2 class="section-title">Veri ve Mühendislik Odaklı VIP Danışmanlık</h2>
         <p class="section-subtitle">
-          Yazılım mühendisliği ve gayrimenkul uzmanlığının kesişiminde, rakibinizin 10 katı hızda çalışan PropTech hizmetleri
+          Geleneksel ilan yönetiminin ötesinde; algoritmik fiyatlama, 4K mimari sinematografi ve nitelikli yatırımcı ağıyla mülkünüzü en yüksek değerle konumlandırıyoruz.
         </p>
       </div>
 
       <div class="cards-grid">
-        <div class="card">
+        <div class="card nxa-service-card">
           <div class="card-img">
-            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="AI Destekli Değerleme">
+            <span class="nxa-service-num">01 • FİYAT MÜHENDİSLİĞİ</span>
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Algoritmik Emsal ve Değerleme" loading="lazy">
           </div>
           <div class="card-body">
-            <h3 class="card-title">AI Destekli Değerleme</h3>
-            <p class="card-location"><i class="fas fa-robot"></i> Gemini Analiz Motoru</p>
-            <p style="color: var(--gray); line-height: 1.7; margin-bottom: 20px;">
-              Sahibinden.com ve piyasa verilerini anlık tarayan AI motorumuzla bilimsel, nesnel ve hızlı fiyat analizi
+            <h3 class="card-title">Algoritmik Emsal &amp; Değerleme</h3>
+            <p class="card-location"><i class="fas fa-chart-pie"></i> Bilimsel Fiyat Konumlandırma</p>
+            <p style="margin-bottom: 20px;">
+              Ankara mikro-lokasyon emsal havuzu, m² likidite hızı ve enflasyondan arındırılmış trend modelleriyle mülkünüzün gerçek piyasa değerini spekülasyonsuz belirliyoruz.
             </p>
-            <a href="/ai-analysis" class="card-link" style="color:var(--gold);">
-              AI Analiz Yap <i class="fas fa-robot"></i>
+            <a href="#contact" class="card-link">
+              Ücretsiz Emsal Raporu Al <i class="fas fa-arrow-right"></i>
             </a>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card nxa-service-card">
           <div class="card-img">
-            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Sinematik Mülk Sunumu">
+            <span class="nxa-service-num">02 • 4K MİMARİ SİNEMA</span>
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="4K Sinematik Mülk Prodüksiyonu" loading="lazy">
           </div>
           <div class="card-body">
-            <h3 class="card-title">Sinematik Mülk Sunumu</h3>
-            <p class="card-location"><i class="fas fa-film"></i> AI Video Prodüksiyon</p>
-            <p style="color: var(--gray); line-height: 1.7; margin-bottom: 20px;">
-              Teal-orange palet, chiaroscuro ışık ve non-linear kurgu ile ev değil yaşam tarzı satan sinematik içerik
+            <h3 class="card-title">4K Sinematik Mülk Prodüksiyonu</h3>
+            <p class="card-location"><i class="fas fa-film"></i> Mimari Hikâyeleştirme &amp; Drone</p>
+            <p style="margin-bottom: 20px;">
+              Seçkin konut, villa ve ticari mülkleri yalnızca metrekare olarak değil; mimari karakterini ve yaşam standardını öne çıkaran özel prodüksiyon filmlerle sunuyoruz.
             </p>
-            <a href="#contact" class="card-link">
-              Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+            <a href="#videoGallerySection" class="card-link">
+              Örnek Filmleri İzle <i class="fas fa-play-circle"></i>
             </a>
           </div>
         </div>
 
-        <div class="card">
+        <div class="card nxa-service-card">
           <div class="card-img">
-            <img src="https://images.unsplash.com/photo-1551135049-8a33b5883817?auto=format&fit=crop&w=800&q=80" alt="Sniper Hedefleme">
+            <span class="nxa-service-num">03 • NİTELİKLİ ALICI AĞI</span>
+            <img src="https://images.unsplash.com/photo-1551135049-8a33b5883817?auto=format&fit=crop&w=800&q=80" alt="Hedefli Yatırımcı Eşleştirmesi" loading="lazy">
           </div>
           <div class="card-body">
-            <h3 class="card-title">Hedefli Alıcı Pazarlaması</h3>
-            <p class="card-location"><i class="fas fa-crosshairs"></i> Sniper Strateji</p>
-            <p style="color: var(--gray); line-height: 1.7; margin-bottom: 20px;">
-              ASELSAN mühendisi, doktor grupları gibi nitelikli alıcı segmentlerine ROI tablosu ile yatırımcı dili konuşma
+            <h3 class="card-title">Nitelikli Yatırımcı Eşleştirmesi</h3>
+            <p class="card-location"><i class="fas fa-bullseye"></i> Kurumsal &amp; VIP Portföy Sunumu</p>
+            <p style="margin-bottom: 20px;">
+              Üst düzey yönetici, diplomat, hekim ve savunma sanayii profesyonellerinden oluşan doğrulanmış alıcı havuzuna Cap Rate ve 5 yıllık getiri projeksiyonuyla ulaşıyoruz.
             </p>
             <a href="#contact" class="card-link">
-              Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+              Portföyünüzü Konumlandırın <i class="fas fa-arrow-right"></i>
             </a>
           </div>
         </div>
@@ -11382,7 +11500,7 @@
         <!-- Sol: Görseller & Akreditasyonlar -->
         <div class="nxa-profile-media-col">
           <div class="nxa-profile-main-photo-wrap">
-            <img src="https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png" alt="Yiğit Narin" class="nxa-profile-main-photo">
+            <img src="/static/yigit_narin_portrait.png" alt="Yiğit Narin - Coldwell Banker CB VIP Ankara" class="nxa-profile-main-photo" loading="lazy">
             <div class="nxa-profile-photo-badge">
               <span class="badge-brand"><i class="fas fa-award"></i> Coldwell Banker CB VIP</span>
               <span class="badge-role">Gayrimenkul Mühendisi &amp; PropTech Danışmanı</span>
@@ -11390,11 +11508,11 @@
           </div>
           <div class="nxa-profile-sub-photos">
             <div class="nxa-profile-sub-item">
-              <img src="https://i.ibb.co/8g6920b8/WhatsApp-Image-2026-02-03-at-17-34-18.jpg" alt="Yiğit Narin Sahada">
-              <span class="sub-caption"><i class="fas fa-microchip"></i> Sahada Veri &amp; AI Analitiği</span>
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Veri Odaklı Gayrimenkul Analitiği" loading="lazy">
+              <span class="sub-caption"><i class="fas fa-chart-line"></i> Sahada Veri &amp; Emsal Analitiği</span>
             </div>
             <div class="nxa-profile-sub-item">
-              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Ankara Finans & Mimari">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Ankara Finans &amp; Mimari" loading="lazy">
               <span class="sub-caption"><i class="fas fa-landmark"></i> Başkent Elit Portföy Yönetimi</span>
             </div>
           </div>
@@ -11774,89 +11892,65 @@
 
   <!-- ============================================================ -->
 
-  <!-- Live Market Dashboard Section -->
+  <!-- Live Market Dashboard Section (Quiet Luxury Obsidian Edition) -->
   <section class="section" id="marketDashboardSection">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Piyasa Analitiği</span>
         <h2 class="section-title">Ankara Canlı Emlak Endeksi</h2>
         <p class="section-subtitle">
-          Semt bazında m² birim fiyat değişimleri ve son 6 aylık fiyat trend analizi.
+          Bölge bazında güncel m² birim fiyat değişimleri ve son 6 aylık canlı fiyat trend analizi.
         </p>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: center;">
-        
-        <!-- Sol: SVG Neon Fiyat Grafiği -->
-        <div style="background: var(--white); border-radius: 24px; padding: 30px; box-shadow: var(--shadow); border: 1px solid rgba(10,22,40,0.04); display: flex; flex-direction: column;">
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 20px;">Son 6 Aylık Fiyat Trendi (Ort. m² Fiyatı ₺)</h3>
-          
-          <div style="position: relative; width: 100%; height: 220px;">
-            <svg viewBox="0 0 500 200" style="width: 100%; height: 100%; overflow: visible;">
-              <defs>
-                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.25"/>
-                  <stop offset="100%" stop-color="var(--gold)" stop-opacity="0.0"/>
-                </linearGradient>
-              </defs>
-              <!-- Grid Lines -->
-              <line x1="0" y1="40" x2="500" y2="40" stroke="rgba(19, 34, 56, 0.05)" stroke-width="1"/>
-              <line x1="0" y1="90" x2="500" y2="90" stroke="rgba(19, 34, 56, 0.05)" stroke-width="1"/>
-              <line x1="0" y1="140" x2="500" y2="140" stroke="rgba(19, 34, 56, 0.05)" stroke-width="1"/>
-              
-              <!-- Area -->
-              <path d="M 0,150 L 100,140 L 200,115 L 300,105 L 400,80 L 500,55 L 500,180 L 0,180 Z" fill="url(#chartGradient)"/>
-              
-              <!-- Sparkline Line -->
-              <path d="M 0,150 L 100,140 L 200,115 L 300,105 L 400,80 L 500,55" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
-              
-              <!-- Glow shadow -->
-              <path d="M 0,150 L 100,140 L 200,115 L 300,105 L 400,80 L 500,55" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" opacity="0.3" filter="blur(4px)"/>
-              
-              <!-- Nodes -->
-              <circle cx="0" cy="150" r="5" fill="var(--navy)"/>
-              <circle cx="100" cy="140" r="5" fill="var(--navy)"/>
-              <circle cx="200" cy="115" r="5" fill="var(--navy)"/>
-              <circle cx="300" cy="105" r="5" fill="var(--navy)"/>
-              <circle cx="400" cy="80" r="5" fill="var(--navy)"/>
-              <circle cx="500" cy="55" r="6" fill="var(--gold)"/>
-              
-              <!-- Month labels -->
-              <text x="0" y="195" font-family="'Raleway', sans-serif" font-size="10" fill="var(--gray-light)" text-anchor="middle">Eylül</text>
-              <text x="100" y="195" font-family="'Raleway', sans-serif" font-size="10" fill="var(--gray-light)" text-anchor="middle">Ekim</text>
-              <text x="200" y="195" font-family="'Raleway', sans-serif" font-size="10" fill="var(--gray-light)" text-anchor="middle">Kasım</text>
-              <text x="300" y="195" font-family="'Raleway', sans-serif" font-size="10" fill="var(--gray-light)" text-anchor="middle">Aralık</text>
-              <text x="400" y="195" font-family="'Raleway', sans-serif" font-size="10" fill="var(--gray-light)" text-anchor="middle">Ocak</text>
-              <text x="500" y="195" font-family="'Raleway', sans-serif" font-size="10" fill="var(--gold)" font-weight="700" text-anchor="middle">Şubat</text>
-            </svg>
+      <div class="nxa-market-grid">
+        <!-- Sol: Etkileşimli Chart.js Grafik Kartı -->
+        <div class="nxa-market-chart-card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px;">
+            <div>
+              <h3 style="font-family: 'Playfair Display', serif; font-size: 21px; color: #F8FAFC; margin: 0 0 4px;">Son 6 Aylık m² Değer Trendi</h3>
+              <span id="marketChartMeta" style="font-size:12px; color:#94A3B8;">Çankaya Genel • Güncel Ort: ₺82.000 / m²</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;" id="marketDistrictTabs">
+              <button type="button" class="nxa-curr-btn active" onclick="switchMarketChartDistrict('cankaya', this)" style="padding:6px 12px; border:1px solid rgba(255,255,255,0.12);">Çankaya</button>
+              <button type="button" class="nxa-curr-btn" onclick="switchMarketChartDistrict('beytepe', this)" style="padding:6px 12px; border:1px solid rgba(255,255,255,0.12);">Beytepe</button>
+              <button type="button" class="nxa-curr-btn" onclick="switchMarketChartDistrict('incek', this)" style="padding:6px 12px; border:1px solid rgba(255,255,255,0.12);">İncek</button>
+              <button type="button" class="nxa-curr-btn" onclick="switchMarketChartDistrict('cayyolu', this)" style="padding:6px 12px; border:1px solid rgba(255,255,255,0.12);">Çayyolu</button>
+            </div>
+          </div>
+          <div style="position: relative; width: 100%; height: 250px;">
+            <canvas id="ankaraIndexChart" aria-label="Ankara son 6 aylık m² fiyat grafiği"></canvas>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); font-size:12px; color:#94A3B8;">
+            <span><i class="fas fa-database" style="color:var(--gold); margin-right:6px;"></i>Kaynak: CB VIP Ankara Emsal Havuzu &amp; TCMB KFE</span>
+            <a href="/bolge/cankaya" style="color:var(--gold-light); text-decoration:none; font-weight:600;">Bölge Raporlarına Git <i class="fas fa-arrow-right" style="font-size:10px;"></i></a>
           </div>
         </div>
 
         <!-- Sağ: Pazar İstatistikleri ve ROI Özet -->
-        <div style="display: flex; flex-direction: column; gap: 20px;">
-          <div style="background: var(--white); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid rgba(10,22,40,0.04); display: flex; align-items: center; gap: 20px;">
-            <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(212,175,55,0.1); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px;"><i class="fas fa-chart-line"></i></div>
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="nxa-market-kpi-card">
+            <div class="nxa-market-kpi-icon"><i class="fas fa-chart-line"></i></div>
             <div>
-              <div style="font-size: 13px; color: var(--gray-light); font-weight: 600; text-transform: uppercase;">Yıllık Ortalama Prim</div>
-              <div style="font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px;">%44.8 <span style="font-size: 14px; color: #25D366; font-weight: 700;"><i class="fas fa-arrow-up"></i> Enflasyon Üstü</span></div>
+              <div style="font-size: 12px; color: #94A3B8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Yıllık Ortalama Prim</div>
+              <div style="font-size: 24px; font-weight: 800; color: #F8FAFC; margin-top: 4px;" id="marketKpiGrowth">%44.8 <span style="font-size: 13px; color: #34D399; font-weight: 700;"><i class="fas fa-arrow-up"></i> Enflasyon Üstü</span></div>
             </div>
           </div>
-          <div style="background: var(--white); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid rgba(10,22,40,0.04); display: flex; align-items: center; gap: 20px;">
-            <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(212,175,55,0.1); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px;"><i class="fas fa-hourglass-half"></i></div>
+          <div class="nxa-market-kpi-card">
+            <div class="nxa-market-kpi-icon"><i class="fas fa-hourglass-half"></i></div>
             <div>
-              <div style="font-size: 13px; color: var(--gray-light); font-weight: 600; text-transform: uppercase;">Ortalama Satış Hızı</div>
-              <div style="font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px;">22 Gün <span style="font-size: 14px; color: var(--gold); font-weight: 700;"><i class="fas fa-check"></i> VIP Premium Servis</span></div>
+              <div style="font-size: 12px; color: #94A3B8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Ortalama Satış Hızı</div>
+              <div style="font-size: 24px; font-weight: 800; color: #F8FAFC; margin-top: 4px;" id="marketKpiSpeed">22 Gün <span style="font-size: 13px; color: var(--gold-light); font-weight: 700;"><i class="fas fa-check"></i> VIP Portföy</span></div>
             </div>
           </div>
-          <div style="background: var(--white); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid rgba(10,22,40,0.04); display: flex; align-items: center; gap: 20px;">
-            <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(212,175,55,0.1); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px;"><i class="fas fa-shield-alt"></i></div>
+          <div class="nxa-market-kpi-card">
+            <div class="nxa-market-kpi-icon"><i class="fas fa-shield-alt"></i></div>
             <div>
-              <div style="font-size: 13px; color: var(--gray-light); font-weight: 600; text-transform: uppercase;">Amortisman Güven Endeksi</div>
-              <div style="font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px;">A+ Premium <span style="font-size: 14px; color: var(--gray-light); font-weight: 600;">(Çankaya Bölgesi)</span></div>
+              <div style="font-size: 12px; color: #94A3B8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;">Amortisman &amp; Güven Notu</div>
+              <div style="font-size: 24px; font-weight: 800; color: #F8FAFC; margin-top: 4px;" id="marketKpiRating">A+ Premium <span style="font-size: 13px; color: #94A3B8; font-weight: 600;">(13.8 Yıl)</span></div>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -11943,28 +12037,64 @@
     </div><!-- end container -->
   </section>
 
-  <!-- Testimonials Section -->
+  <!-- Testimonials & Verified Case Studies Section -->
   <section class="section section-dark" id="testimonials">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Müşteri Deneyimleri</span>
-        <h2 class="section-title">Onlar Ne Diyor?</h2>
+        <span class="section-label">Kanıtlanmış Sonuçlar &amp; Referanslar</span>
+        <h2 class="section-title">Doğrulanmış Satış &amp; Kiralama Vaka Analizleri</h2>
+        <p class="section-subtitle">
+          Veriye dayalı fiyatlama, sinematik sunum ve hedefe yönelik alıcı eşleştirmesiyle sonuçlanan seçkin Ankara işlemleri.
+        </p>
       </div>
 
-      <!-- Testimonials Slider -->
+      <!-- Verified Case Studies Grid -->
+      <div class="nxa-case-grid">
+        <div class="nxa-case-card">
+          <div class="nxa-case-badge"><i class="fas fa-check-circle"></i> SATILDI • 14 GÜN</div>
+          <h3 class="nxa-case-title">Beytepe 4+1 Panoramik Rezidans</h3>
+          <p class="nxa-case-desc">Bölge emsal sapması analizi ve sinematik 4K tanıtım sonrası 11 nitelikli alıcı gösterimiyle ilk 2 haftada tapu devri tamamlandı.</p>
+          <div class="nxa-case-metrics">
+            <div class="nxa-case-metric"><span>Süre</span><strong>14 Gün</strong></div>
+            <div class="nxa-case-metric"><span>Fiyat Başarısı</span><strong>%98.4</strong></div>
+            <div class="nxa-case-metric"><span>Bölge</span><strong>Beytepe</strong></div>
+          </div>
+        </div>
+        <div class="nxa-case-card">
+          <div class="nxa-case-badge"><i class="fas fa-check-circle"></i> KİRALANDI • 9 GÜN</div>
+          <h3 class="nxa-case-title">Mustafa Kemal Mah. A+ Ticari Ofis</h3>
+          <p class="nxa-case-desc">Kurumsal kiracı finansal yeterlilik taraması ve doğrudan yatırımcı ağı ile piyasa ortalamasının üzerinde kira kontratı bağlandı.</p>
+          <div class="nxa-case-metrics">
+            <div class="nxa-case-metric"><span>Süre</span><strong>9 Gün</strong></div>
+            <div class="nxa-case-metric"><span>Verim</span><strong>%100</strong></div>
+            <div class="nxa-case-metric"><span>Bölge</span><strong>Çankaya</strong></div>
+          </div>
+        </div>
+        <div class="nxa-case-card">
+          <div class="nxa-case-badge"><i class="fas fa-check-circle"></i> YATIRIM • +%41 PRİM</div>
+          <h3 class="nxa-case-title">Kazan-Saray Sanayi &amp; Lojistik Portföyü</h3>
+          <p class="nxa-case-desc">Lansman öncesi maliyet avantajı ve ROI matrisi ile seçilen ticari ünite, 12 ay içinde güçlü değer artışı ve kurumsal kira geliri üretti.</p>
+          <div class="nxa-case-metrics">
+            <div class="nxa-case-metric"><span>Amortisman</span><strong>11.4 Yıl</strong></div>
+            <div class="nxa-case-metric"><span>12 Ay Prim</span><strong>+%41</strong></div>
+            <div class="nxa-case-metric"><span>Bölge</span><strong>Saray</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials Slider (Dark Luxury Glass) -->
       <div class="testimonials-slider" style="position: relative; overflow: hidden; width: 100%; max-width: 850px; margin: 0 auto;">
         <div class="testimonials-slider-container" id="testimonialsSliderContainer" style="display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
           
           <div class="testimonial-slide" style="min-width: 100%; padding: 0 10px;">
             <div class="testimonial">
               <p class="testimonial-text">
-                "Ankara'da 3+1 dairemizi sadece 1 hafta içinde sattık. Profesyonel fotoğraf çekimi ve 
-                analitik fiyatlama sayesinde doğru alıcıya çok hızlı ulaştık. Kesinlikle tavsiye ederim!"
+                "Çankaya'daki 3+1 dairemizi analitik fiyatlama ve profesyonel video sunumu sayesinde sadece 2 hafta içinde hedeflediğimiz değerden sattık. Süreç şeffaf ve kusursuzdu."
               </p>
               <div class="testimonial-author">
-                <div class="author-avatar" style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 700; width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; font-size: 18px;">A</div>
+                <div class="author-avatar" style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: #060A13; display: flex; align-items: center; justify-content: center; font-weight: 700; width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; font-size: 18px;">A</div>
                 <div class="author-info">
-                  <h4 style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy);">Ahmet Kaya</h4>
+                  <h4 style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;">Ahmet K. • Çankaya Mülk Sahibi</h4>
                   <div class="author-stars" style="color: var(--gold); font-size: 14px; margin-top: 4px;">★★★★★</div>
                 </div>
               </div>
@@ -11974,13 +12104,12 @@
           <div class="testimonial-slide" style="min-width: 100%; padding: 0 10px;">
             <div class="testimonial">
               <p class="testimonial-text">
-                "Yatırım amaçlı aldığımız daireyi 2 ay içinde premium kiracıya verdik. Bölge bilgisi ve 
-                pazarlama stratejisi mükemmeldi. Her aşamada yanımızda oldular."
+                "Yatırım amaçlı aldığımız ofis portföyünü kısa sürede kurumsal kiracıya verdik. Bölge kira çarpanı analizleri ve sözleşme yönetimi tek kelimeyle profesyoneldi."
               </p>
               <div class="testimonial-author">
-                <div class="author-avatar" style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 700; width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; font-size: 18px;">E</div>
+                <div class="author-avatar" style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: #060A13; display: flex; align-items: center; justify-content: center; font-weight: 700; width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; font-size: 18px;">E</div>
                 <div class="author-info">
-                  <h4 style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy);">Elif Demir</h4>
+                  <h4 style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;">Elif D. • Ticari Yatırımcı</h4>
                   <div class="author-stars" style="color: var(--gold); font-size: 14px; margin-top: 4px;">★★★★★</div>
                 </div>
               </div>
@@ -11990,13 +12119,12 @@
           <div class="testimonial-slide" style="min-width: 100%; padding: 0 10px;">
             <div class="testimonial">
               <p class="testimonial-text">
-                "Ankara'da ev alırken en doğru kararı verdik. Detaylı mahalle analizi ve fiyat karşılaştırması 
-                ile bütçemize en uygun evi bulduk. Teşekkürler!"
+                "Beytepe ve İncek arasında karar verirken sunduğu m² bazlı amortisman ve lansman karşılaştırması sayesinde ailemiz için en doğru projeye sıfır riskle girdik."
               </p>
               <div class="testimonial-author">
-                <div class="author-avatar" style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 700; width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; font-size: 18px;">M</div>
+                <div class="author-avatar" style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: #060A13; display: flex; align-items: center; justify-content: center; font-weight: 700; width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; font-size: 18px;">M</div>
                 <div class="author-info">
-                  <h4 style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy);">Mehmet Yılmaz</h4>
+                  <h4 style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;">Mehmet Y. • Beytepe Konut Alıcısı</h4>
                   <div class="author-stars" style="color: var(--gold); font-size: 14px; margin-top: 4px;">★★★★★</div>
                 </div>
               </div>
@@ -12007,11 +12135,10 @@
         
         <!-- Navigation Dots -->
         <div class="testimonial-dots" id="testimonialDots" style="display: flex; justify-content: center; gap: 10px; margin-top: 30px;">
-          <div class="testimonial-dot active" onclick="goToTestimonial(0)" style="width: 12px; height: 12px; border-radius: 50%; background: var(--gray-light); cursor: pointer; transition: all 0.3s;"></div>
-          <div class="testimonial-dot" onclick="goToTestimonial(1)" style="width: 12px; height: 12px; border-radius: 50%; background: var(--gray-light); cursor: pointer; transition: all 0.3s;"></div>
-          <div class="testimonial-dot" onclick="goToTestimonial(2)" style="width: 12px; height: 12px; border-radius: 50%; background: var(--gray-light); cursor: pointer; transition: all 0.3s;"></div>
+          <div class="testimonial-dot active" onclick="goToTestimonial(0)" style="width: 12px; height: 12px; border-radius: 50%; background: var(--gold); cursor: pointer; transition: all 0.3s;"></div>
+          <div class="testimonial-dot" onclick="goToTestimonial(1)" style="width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: all 0.3s;"></div>
+          <div class="testimonial-dot" onclick="goToTestimonial(2)" style="width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: all 0.3s;"></div>
         </div>
-      </div>
       </div>
     </div>
   </section>
@@ -12028,41 +12155,53 @@
         </p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 30px;">
+      <div class="nxa-cinema-grid">
         
         <!-- Video 1 -->
-        <div class="video-card" style="position: relative; border-radius: 24px; overflow: hidden; height: 260px; box-shadow: var(--shadow-lg); border: 1px solid rgba(212,175,55,0.15); cursor: pointer;" onclick="openTheaterMode('https://drive.google.com/file/d/1hlrWaCAZQv6pVLtuMdBiR1XWa9b4IY20/preview', 'Çankaya VIP Üniversite Tanıtım Filmi')">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Çankaya Modern Luxury" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,40,0.9) 0%, transparent 80%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; z-index: 2;">
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 6px;">Çankaya Luxury Penthouse</h3>
-            <p style="font-size: 13px; color: var(--gold-light); font-weight: 600;"><i class="fas fa-play" style="margin-right: 6px;"></i> Sinematik Tur · 2:15 dk</p>
+        <div class="video-card nxa-cinema-card" onclick="openTheaterMode('https://drive.google.com/file/d/1hlrWaCAZQv6pVLtuMdBiR1XWa9b4IY20/preview', 'Çankaya VIP Üniversite &amp; Rezidans Tanıtım Filmi')">
+          <div class="nxa-cinema-top-badges">
+            <span class="nxa-cinema-pill"><i class="fas fa-film"></i> 4K SİNEMA</span>
+            <span class="nxa-cinema-pill">02:15</span>
           </div>
-          <div class="play-btn-glow" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border-radius: 50%; background: rgba(10, 22, 40, 0.7); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px; transition: all 0.3s; z-index: 3;">
-            <i class="fas fa-play" style="margin-left: 4px;"></i>
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Çankaya VIP Rezidans Tanıtım Filmi" loading="lazy">
+          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,10,19,0.94) 0%, rgba(6,10,19,0.25) 55%, transparent 85%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; z-index: 2;">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 6px;">Çankaya VIP Rezidans &amp; Üniversite Aksı</h3>
+            <p style="font-size: 13px; color: var(--gold-light); font-weight: 600;"><i class="fas fa-play" style="margin-right: 6px;"></i> Mimari Tur &amp; Lokasyon Analizi</p>
+          </div>
+          <div class="play-btn-glow" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 66px; height: 66px; border-radius: 50%; background: rgba(6, 10, 19, 0.76); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 19px; transition: all 0.3s; z-index: 3;">
+            <i class="fas fa-play" style="margin-left: 3px;"></i>
           </div>
         </div>
 
         <!-- Video 2 -->
-        <div class="video-card" style="position: relative; border-radius: 24px; overflow: hidden; height: 260px; box-shadow: var(--shadow-lg); border: 1px solid rgba(212,175,55,0.15); cursor: pointer;" onclick="openTheaterMode('https://drive.google.com/file/d/1vwu4lkmufMALIRhUT7lV30X_j7bb9lMz/preview', 'İncek WM Prime Yaşam Filmi')">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="İncek Modern Villa" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,40,0.9) 0%, transparent 80%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; z-index: 2;">
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 6px;">İncek Detached Smart Villa</h3>
-            <p style="font-size: 13px; color: var(--gold-light); font-weight: 600;"><i class="fas fa-play" style="margin-right: 6px;"></i> Mimari Tanıtım Filmi · 1:45 dk</p>
+        <div class="video-card nxa-cinema-card" onclick="openTheaterMode('https://drive.google.com/file/d/1vwu4lkmufMALIRhUT7lV30X_j7bb9lMz/preview', 'İncek WM Prime Müstakil Yaşam Filmi')">
+          <div class="nxa-cinema-top-badges">
+            <span class="nxa-cinema-pill"><i class="fas fa-film"></i> 4K DRONE</span>
+            <span class="nxa-cinema-pill">01:45</span>
           </div>
-          <div class="play-btn-glow" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border-radius: 50%; background: rgba(10, 22, 40, 0.7); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px; transition: all 0.3s; z-index: 3;">
-            <i class="fas fa-play" style="margin-left: 4px;"></i>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="İncek WM Prime Müstakil Yaşam Filmi" loading="lazy">
+          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,10,19,0.94) 0%, rgba(6,10,19,0.25) 55%, transparent 85%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; z-index: 2;">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 6px;">İncek WM Prime Müstakil Yaşam</h3>
+            <p style="font-size: 13px; color: var(--gold-light); font-weight: 600;"><i class="fas fa-play" style="margin-right: 6px;"></i> Sinematik Tanıtım Filmi</p>
+          </div>
+          <div class="play-btn-glow" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 66px; height: 66px; border-radius: 50%; background: rgba(6, 10, 19, 0.76); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 19px; transition: all 0.3s; z-index: 3;">
+            <i class="fas fa-play" style="margin-left: 3px;"></i>
           </div>
         </div>
 
         <!-- Video 3 -->
-        <div class="video-card" style="position: relative; border-radius: 24px; overflow: hidden; height: 260px; box-shadow: var(--shadow-lg); border: 1px solid rgba(212,175,55,0.15); cursor: pointer;" onclick="openTheaterMode('https://drive.google.com/file/d/1HwwTGgSVLEshambTcvwpWVXe7CekXLga/preview', 'Bilkent & Çayyolu S-Point Prime Analizi')">
-          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Bilkent Rezidans" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s;">
-          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,22,40,0.9) 0%, transparent 80%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; z-index: 2;">
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 6px;">Bilkent Prime Residence</h3>
-            <p style="font-size: 13px; color: var(--gold-light); font-weight: 600;"><i class="fas fa-play" style="margin-right: 6px;"></i> Bölge &amp; Yaşam Analizi · 3:00 dk</p>
+        <div class="video-card nxa-cinema-card" onclick="openTheaterMode('https://drive.google.com/file/d/1HwwTGgSVLEshambTcvwpWVXe7CekXLga/preview', 'Bilkent &amp; Çayyolu S-Point Prime Analizi')">
+          <div class="nxa-cinema-top-badges">
+            <span class="nxa-cinema-pill"><i class="fas fa-film"></i> 4K ANALİZ</span>
+            <span class="nxa-cinema-pill">03:00</span>
           </div>
-          <div class="play-btn-glow" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border-radius: 50%; background: rgba(10, 22, 40, 0.7); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px; transition: all 0.3s; z-index: 3;">
-            <i class="fas fa-play" style="margin-left: 4px;"></i>
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Bilkent ve Çayyolu S-Point Prime Analizi" loading="lazy">
+          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,10,19,0.94) 0%, rgba(6,10,19,0.25) 55%, transparent 85%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; z-index: 2;">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 6px;">Bilkent &amp; Çayyolu S-Point Prime</h3>
+            <p style="font-size: 13px; color: var(--gold-light); font-weight: 600;"><i class="fas fa-play" style="margin-right: 6px;"></i> Bölge &amp; Yatırım İncelemesi</p>
+          </div>
+          <div class="play-btn-glow" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 66px; height: 66px; border-radius: 50%; background: rgba(6, 10, 19, 0.76); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 19px; transition: all 0.3s; z-index: 3;">
+            <i class="fas fa-play" style="margin-left: 3px;"></i>
           </div>
         </div>
 
@@ -12083,41 +12222,41 @@
 
   
 
-  <!-- Ödüller Section -->
-  <section class="section" id="odullerimiz">
+  <!-- Kurumsal Uzmanlık & Güvence Section -->
+  <section class="section section-dark" id="odullerimiz">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label">Başarı & Tanınma</span>
-        <h2 class="section-title">Uzmanlık Alanlarım</h2>
+      <div class="section-header text-center">
+        <span class="section-label"><i class="fas fa-award" style="color:var(--gold);"></i> Kurumsal Fark &amp; Metodoloji</span>
+        <h2 class="section-title">Neden Yiğit Narin &amp; CB VIP?</h2>
         <p class="section-subtitle">
-          Coldwell Banker CB VIP bünyesinde teknoloji odaklı gayrimenkul danışmanlığı
+          Coldwell Banker CB VIP kurumsal güvencesini veri mühendisliği ve finansal gayrimenkul analitiğiyle birleştiren 4 temel disiplin.
         </p>
       </div>
 
       <div class="awards-grid">
         <div class="award-card">
-          <div class="award-icon"><i class="fas fa-robot"></i></div>
-          <div class="award-year">AI</div>
-          <div class="award-title">Yapay Zeka Destekli Değerleme</div>
-          <div class="award-desc">Gemini AI motoruyla sahibinden.com ve piyasa verisi analizi — anlık, nesnel fiyatlama</div>
+          <div class="award-icon"><i class="fas fa-brain"></i></div>
+          <div class="award-year">AI DEĞERLEME</div>
+          <div class="award-title">Nesnel &amp; Bilimsel Fiyatlama</div>
+          <div class="award-desc">Mikro-bölge işlem verileri ve yapay zeka destekli emsal modelleriyle mülkünüzü piyasa gerçeğinde, zaman kaybettirmeden konumlandırır.</div>
         </div>
         <div class="award-card">
-          <div class="award-icon"><i class="fas fa-search"></i></div>
-          <div class="award-year">OSINT</div>
-          <div class="award-title">Piyasa İstihbaratı</div>
-          <div class="award-desc">Playwright tabanlı veri toplama ve rekabetçi portföy analizi ile doğru pazar konumlaması</div>
+          <div class="award-icon"><i class="fas fa-compass"></i></div>
+          <div class="award-year">PİYASA İSTİHBARATI</div>
+          <div class="award-title">Derin Rekabet &amp; Bölge Analitiği</div>
+          <div class="award-desc">Aynı muhitteki rakip portföylerin fiyat değişimlerini, arz-talep dengesini ve satış hızını anlık izleyerek stratejik avantaj sağlar.</div>
         </div>
         <div class="award-card">
           <div class="award-icon"><i class="fas fa-chart-line"></i></div>
-          <div class="award-year">ROI</div>
-          <div class="award-title">Yatırım Analizi</div>
-          <div class="award-desc">Metrekare fiyatı yerine ROI tablosu, Cap Rate ve 5 yıl değer projeksiyonu ile sunum</div>
+          <div class="award-year">FİNANSAL ROI</div>
+          <div class="award-title">Yatırım &amp; Amortisman Mühendisliği</div>
+          <div class="award-desc">Sadece satış fiyatı değil; net kira çarpanı, Cap Rate ve 5 yıllık enflasyon üstü sermaye getirisi simülasyonuyla karar desteği sunar.</div>
         </div>
         <div class="award-card">
-          <div class="award-icon"><i class="fas fa-film"></i></div>
-          <div class="award-year">Sinema</div>
-          <div class="award-title">Premium Mülk Sunumu</div>
-          <div class="award-desc">AI destekli sinematik mülk filmleri ve dijital pazarlama ile maksimum görünürlük</div>
+          <div class="award-icon"><i class="fas fa-shield-halved"></i></div>
+          <div class="award-year">CB VIP GÜVENCESİ</div>
+          <div class="award-title">Yetkili &amp; Şeffaf Süreç Yönetimi</div>
+          <div class="award-desc">T.C. Ticaret Bakanlığı Yetki Belgesi (0602339) ve Coldwell Banker CB VIP global standartlarıyla tapu ve sözleşme güvenliği sağlar.</div>
         </div>
       </div>
     </div>
@@ -12181,7 +12320,7 @@
 
         <!-- Agent card -->
         <div class="contact-agent">
-          <img src="https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png" alt="Yiğit Narin" style="width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;flex-shrink:0;box-shadow:0 0 0 3px rgba(212,175,55,0.3);">
+          <img src="/static/yigit_narin_portrait.png" alt="Yiğit Narin" loading="lazy" style="width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;flex-shrink:0;box-shadow:0 0 0 3px rgba(201,164,92,0.35);">
           <div class="contact-agent-info">
             <strong>Yiğit Narin</strong>
             <span>Coldwell Banker CB VIP · Ankara</span>
@@ -12212,78 +12351,129 @@
 
       </div>
 
-      <!-- ── RIGHT PANEL — FORM ── -->
+      <!-- ── RIGHT PANEL — 3-STEP QUIET LUXURY CRO WIZARD ── -->
       <div class="contact-right">
-        <div class="contact-form-card">
+        <div class="contact-form-card nxa-dark-wizard">
 
           <div class="contact-form-header">
             <div class="contact-form-icon"><i class="fas fa-home-alt"></i></div>
             <div>
-              <h3>Ücretsiz Değerleme Talebi</h3>
-              <p>Tüm alanlar 2 dakikada doldurulur</p>
+              <h3>Ücretsiz Emsal &amp; Değerleme Raporu</h3>
+              <p>3 hızlı adımda 60 saniyede ön analiz &amp; uzman raporu</p>
             </div>
           </div>
 
+          <div class="nxa-wizard-progress" id="nxaWizardProgress">
+            <div class="nxa-wizard-step-bar active" data-step="1"></div>
+            <div class="nxa-wizard-step-bar" data-step="2"></div>
+            <div class="nxa-wizard-step-bar" data-step="3"></div>
+          </div>
+
           <form id="contactForm">
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label">Ad Soyad *</label>
-                <input type="text" class="form-input" name="name" required placeholder="Adınız Soyadınız">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Telefon *</label>
-                <input type="tel" class="form-input" name="phone" required placeholder="0532 xxx xx xx">
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label">E-posta</label>
-                <input type="email" class="form-input" name="email" placeholder="mail@ornek.com">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mahalle</label>
-                <input type="text" class="form-input" name="neighborhood" value="Ankara" placeholder="Ankara">
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label">Gayrimenkul Türü *</label>
-                <select class="form-select" name="property_type" required>
-                  <option value="">Seçiniz</option>
-                  <option>Daire</option>
-                  <option>Villa</option>
-                  <option>Dükkan/Ofis</option>
-                  <option>Arsa</option>
+            <!-- STEP 1: Gayrimenkul Türü & Lokasyon -->
+            <div class="nxa-wizard-pane active" data-pane="1">
+              <div class="form-group" style="margin-bottom:14px;">
+                <label class="form-label">1. Gayrimenkul Türü Seçin *</label>
+                <div class="nxa-choice-grid" id="wizPropGrid">
+                  <button type="button" class="nxa-choice-card active" data-val="Daire" onclick="selectWizardChoice('property_type', 'Daire', this)"><i class="fas fa-building"></i> Daire</button>
+                  <button type="button" class="nxa-choice-card" data-val="Villa" onclick="selectWizardChoice('property_type', 'Villa', this)"><i class="fas fa-home"></i> Villa</button>
+                  <button type="button" class="nxa-choice-card" data-val="Dükkan/Ofis" onclick="selectWizardChoice('property_type', 'Dükkan/Ofis', this)"><i class="fas fa-briefcase"></i> Ofis / Ticari</button>
+                  <button type="button" class="nxa-choice-card" data-val="Arsa" onclick="selectWizardChoice('property_type', 'Arsa', this)"><i class="fas fa-map"></i> Arsa</button>
+                </div>
+                <select class="form-select" name="property_type" id="wizPropertyType" required style="display:none;">
+                  <option value="Daire" selected>Daire</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Dükkan/Ofis">Dükkan/Ofis</option>
+                  <option value="Arsa">Arsa</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label class="form-label">Oda Sayısı</label>
-                <input type="text" class="form-input" name="rooms" placeholder="2+1, 3+1, vb.">
+              <div class="form-group" style="margin-bottom:16px;">
+                <label class="form-label">İlçe / Mahalle *</label>
+                <input type="text" class="form-input" name="neighborhood" id="wizNeighborhood" value="Çankaya" required placeholder="Örn: Beytepe, İncek, Çayyolu...">
+                <div class="nxa-preset-chips" role="group" aria-label="Hızlı semt seçimi">
+                  <button type="button" class="nxa-preset-chip active" onclick="nxaSetPreset('wizNeighborhood','Çankaya',this)">Çankaya</button>
+                  <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizNeighborhood','Beytepe',this)">Beytepe</button>
+                  <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizNeighborhood','İncek',this)">İncek</button>
+                  <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizNeighborhood','Çayyolu',this)">Çayyolu</button>
+                  <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizNeighborhood','Gölbaşı',this)">Gölbaşı</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary form-submit" onclick="goWizardStep(2)">
+                <span>Devam Et (Adım 2/3)</span>
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- STEP 2: Oda & Metrekare -->
+            <div class="nxa-wizard-pane" data-pane="2">
+              <div class="form-grid" style="margin-bottom:14px;">
+                <div class="form-group">
+                  <label class="form-label">Oda Sayısı</label>
+                  <input type="text" class="form-input" name="rooms" id="wizRooms" placeholder="3+1, 4+1, 5+2...">
+                  <div class="nxa-preset-chips" role="group" aria-label="Hızlı oda seçimi">
+                    <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizRooms','2+1',this)">2+1</button>
+                    <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizRooms','3+1',this)">3+1</button>
+                    <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizRooms','4+1',this)">4+1</button>
+                    <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizRooms','5+2',this)">5+2</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Brüt m²</label>
+                  <input type="number" class="form-input" name="area" id="wizArea" placeholder="160" min="20" max="10000">
+                  <div class="nxa-preset-chips" role="group" aria-label="Hızlı metrekare seçimi">
+                    <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizArea','100',this)">100</button>
+                    <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizArea','150',this)">150</button>
+                    <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizArea','220',this)">220</button>
+                    <button type="button" class="nxa-preset-chip" onclick="nxaSetPreset('wizArea','350',this)">350+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:16px;">
+                <label class="form-label">Notlar &amp; Hedef <span style="font-weight:400;opacity:.6">(opsiyonel)</span></label>
+                <input type="text" class="form-input" name="notes" id="wizNotes" placeholder="Satış / kiralama hedefi, bina yaşı, aciliyet...">
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+                <button type="button" class="btn btn-outline" onclick="goWizardStep(1)" style="justify-content:center; padding:12px;">
+                  <i class="fas fa-arrow-left"></i> Geri
+                </button>
+                <button type="button" class="btn btn-primary" onclick="goWizardStep(3)" style="justify-content:center; padding:12px;">
+                  <span>Son Adım (3/3)</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
               </div>
             </div>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label">Brüt m²</label>
-                <input type="number" class="form-input" name="area" placeholder="120">
+            <!-- STEP 3: İletişim & Anlık Rapor -->
+            <div class="nxa-wizard-pane" data-pane="3">
+              <div class="form-grid" style="margin-bottom:12px;">
+                <div class="form-group">
+                  <label class="form-label">Ad Soyad *</label>
+                  <input type="text" class="form-input" name="name" id="wizName" required placeholder="Adınız Soyadınız">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Telefon *</label>
+                  <input type="tel" class="form-input" name="phone" id="wizPhone" required placeholder="0532 xxx xx xx">
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label">Notlar <span style="font-weight:400;opacity:.6">(opsiyonel)</span></label>
-                <input type="text" class="form-input" name="notes" placeholder="Bina yaşı, aciliyet...">
+              <div class="form-group" style="margin-bottom:16px;">
+                <label class="form-label">E-posta <span style="font-weight:400;opacity:.6">(rapor kopyası için)</span></label>
+                <input type="email" class="form-input" name="email" id="wizEmail" placeholder="mail@ornek.com">
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 2.2fr; gap:10px;">
+                <button type="button" class="btn btn-outline" onclick="goWizardStep(2)" style="justify-content:center; padding:12px;">
+                  <i class="fas fa-arrow-left"></i> Geri
+                </button>
+                <button type="submit" class="btn btn-primary form-submit" style="margin-top:0;">
+                  <span>Raporumu Oluştur</span>
+                  <i class="fas fa-paper-plane"></i>
+                </button>
               </div>
             </div>
-
-            <button type="submit" class="btn btn-primary form-submit">
-              <span>Ücretsiz Değerleme Talep Et</span>
-              <i class="fas fa-paper-plane"></i>
-            </button>
 
             <div id="formStatus"></div>
 
             <p class="contact-form-note">
-              <i class="fas fa-lock"></i> Bilgileriniz güvende. Üçüncü şahıslarla paylaşılmaz.
+              <i class="fas fa-lock"></i> KVKK uyumlu gizlilik. Bilgileriniz yalnızca değerleme raporunuz için kullanılır.
             </p>
           </form>
         </div>
@@ -12567,6 +12757,16 @@
 
   <!-- Footer -->
   <footer>
+    <div class="nxa-footer-vip-ribbon">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <span class="nxa-footer-compliance-pill"><i class="fas fa-shield-halved"></i> T.C. Ticaret Bakanlığı Yetki Belgesi No: 0602339</span>
+        <strong style="font-family:'Playfair Display',serif;font-size:clamp(18px,2vw,24px);color:#fff;font-weight:700;">Mülkünüzün gerçek değerini 60 saniyede öğrenin.</strong>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="#contact" class="btn btn-primary" style="padding:12px 20px;"><span>Ücretsiz Değerleme</span><i class="fas fa-calculator"></i></a>
+        <a href="https://wa.me/905324514008" target="_blank" rel="noopener" class="btn btn-secondary" style="padding:12px 20px;"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+      </div>
+    </div>
     <div class="footer-content">
       <div class="footer-brand">
         <h3>Yiğit Narin</h3>
@@ -12601,21 +12801,25 @@
       </div>
 
       <div class="footer-section">
-        <h4>Hizmetler</h4>
+        <h4>Ankara Bölge Rehberleri</h4>
         <ul class="footer-links">
-          <li><a href="#contact">Ücretsiz AI Değerleme</a></li>
-          <li><a href="#services">Sinematik Mülk Sunumu</a></li>
-          <li><a href="#services">Hedefli Alıcı Pazarlaması</a></li>
-          <li><a href="#services">PropTech Danışmanlığı</a></li>
+          <li><a href="/bolge/cankaya">Çankaya Gayrimenkul</a></li>
+          <li><a href="/bolge/beytepe">Beytepe Konut &amp; Villa</a></li>
+          <li><a href="/bolge/incek">İncek Yatırım Rehberi</a></li>
+          <li><a href="/bolge/cayyolu">Çayyolu &amp; Yaşamkent</a></li>
+          <li><a href="/bolge/golbasi">Gölbaşı Villa Portföyü</a></li>
+          <li><a href="/bolge/saray">Kazan-Saray Ticari &amp; Sanayi</a></li>
         </ul>
       </div>
 
       <div class="footer-section">
-        <h4>İletişim</h4>
+        <h4>İletişim &amp; Kurumsal</h4>
         <ul class="footer-links">
           <li><a href="tel:+905324514008">+90 532 451 40 08</a></li>
-          <li><a href="https://www.cb.com.tr/danismanlar/yigit-narin-23339" target="_blank">CB Profil Sayfası</a></li>
-          <li><a href="#">Çankaya / Ankara</a></li>
+          <li><a href="https://www.cb.com.tr/danismanlar/yigit-narin-23339" target="_blank" rel="noopener">CB Profil Sayfası</a></li>
+          <li><a href="/projeler">Tüm Prestij Projeleri</a></li>
+          <li><a href="/haberler">Piyasa İstihbarat Merkezi</a></li>
+          <li><span style="color:#94A3B8;font-size:13px;">Yetki Belgesi No: 0602339</span></li>
         </ul>
       </div>
     </div>
@@ -12665,10 +12869,20 @@
 
   <!-- JavaScript Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
   <script>
+    // Shared Listings Fetch Cache (Deduplicates /api/listings across Map, Showcase & Portfolio)
+    window._nexaListingsPromise = null;
+    window.nexaGetListings = function() {
+      if (!window._nexaListingsPromise) {
+        window._nexaListingsPromise = fetch('/api/listings')
+          .then(r => r.ok ? r.json() : Promise.reject(r.status))
+          .catch(() => ({ success: false, data: [] }));
+      }
+      return window._nexaListingsPromise;
+    };
+
     // ============================================================
-    // HARİTA (LEAFLET) - İLAN MARKERLERİ
+    // HARİTA (LEAFLET) - DARK MATTER, PRICE BUBBLES & HEATMAP
     // ============================================================
     (function initMap() {
       const ANKARA = [39.9334, 32.8597];
@@ -12741,56 +12955,129 @@
         }
       }
 
-      // OpenStreetMap tile katmanı
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      // CartoDB Dark Matter (Quiet Luxury Default) & Light Voyager Toggle
+      const darkTile = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '© OpenStreetMap © CARTO',
+        subdomains: 'abcd',
         maxZoom: 19
-      }).addTo(map);
+      });
+      const lightTile = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '© OpenStreetMap © CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+      });
+      darkTile.addTo(map);
+      let isDarkMap = true;
+
+      // Ankara m² Value Heatmap Overlay Zones
+      const heatZones = [
+        { name: 'Beytepe — ₺95.000/m²', coords: [39.878, 32.735], radius: 2200, color: '#C9A45C', fillOpacity: 0.24 },
+        { name: 'Gaziosmanpaşa — ₺88.000/m²', coords: [39.895, 32.868], radius: 1600, color: '#E5C88B', fillOpacity: 0.22 },
+        { name: 'Çankaya Merkez — ₺82.000/m²', coords: [39.890, 32.855], radius: 2100, color: '#C9A45C', fillOpacity: 0.20 },
+        { name: 'Çayyolu / Alacaatlı — ₺76.000/m²', coords: [39.885, 32.690], radius: 2500, color: '#38BDF8', fillOpacity: 0.18 },
+        { name: 'İncek — ₺72.000/m²', coords: [39.818, 32.725], radius: 2600, color: '#10B981', fillOpacity: 0.18 },
+        { name: 'Kazan / Saray Ticari — ₺48.000/m²', coords: [40.068, 32.680], radius: 2800, color: '#F59E0B', fillOpacity: 0.18 }
+      ];
+      const heatLayerGroup = L.layerGroup(
+        heatZones.map(z => L.circle(z.coords, {
+          radius: z.radius,
+          color: z.color,
+          weight: 1.5,
+          fillColor: z.color,
+          fillOpacity: z.fillOpacity
+        }).bindTooltip(`<strong>${z.name}</strong>`, { direction: 'top' }))
+      );
+      let isHeatVisible = false;
+
+      // Map Style & Heatmap Floating Controls
+      const mapEl = document.getElementById('mapContainer');
+      if (mapEl) {
+        const ctrlBar = document.createElement('div');
+        ctrlBar.className = 'nxa-map-style-controls';
+        ctrlBar.innerHTML = `
+          <button type="button" class="nxa-map-ctrl-pill active" id="btnMapThemeToggle"><i class="fas fa-moon"></i> Koyu Harita</button>
+          <button type="button" class="nxa-map-ctrl-pill" id="btnMapHeatToggle"><i class="fas fa-fire"></i> m² Isı Haritası</button>
+        `;
+        mapEl.appendChild(ctrlBar);
+
+        const themeBtn = ctrlBar.querySelector('#btnMapThemeToggle');
+        const heatBtn = ctrlBar.querySelector('#btnMapHeatToggle');
+        themeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          isDarkMap = !isDarkMap;
+          if (isDarkMap) {
+            map.removeLayer(lightTile);
+            darkTile.addTo(map);
+            themeBtn.classList.add('active');
+            themeBtn.innerHTML = '<i class="fas fa-moon"></i> Koyu Harita';
+          } else {
+            map.removeLayer(darkTile);
+            lightTile.addTo(map);
+            themeBtn.classList.remove('active');
+            themeBtn.innerHTML = '<i class="fas fa-sun"></i> Açık Harita';
+          }
+        });
+        heatBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          isHeatVisible = !isHeatVisible;
+          if (isHeatVisible) {
+            heatLayerGroup.addTo(map);
+            heatBtn.classList.add('active');
+          } else {
+            map.removeLayer(heatLayerGroup);
+            heatBtn.classList.remove('active');
+          }
+        });
+      }
 
       // Ankara merkezi referans markeri (sabit)
       const ankaraIcon = L.divIcon({
         className: '',
         html: `<div style="
-          width:44px; height:44px;
-          background: linear-gradient(135deg,#0a1628,#132238);
-          border: 3px solid #d4af37;
+          width:40px; height:40px;
+          background: linear-gradient(135deg,#060A13,#132238);
+          border: 2.5px solid #C9A45C;
           border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
-          box-shadow: 0 4px 15px rgba(212,175,55,0.5);
-          font-size:18px; color:#d4af37;
+          box-shadow: 0 4px 15px rgba(201,164,92,0.45);
+          font-size:16px; color:#C9A45C;
         ">⌂</div>`,
-        iconSize: [44, 44],
-        iconAnchor: [22, 22],
-        popupAnchor: [0, -26]
+        iconSize: [40, 40],
+        iconAnchor: [20, 20],
+        popupAnchor: [0, -24]
       });
 
       L.marker(ANKARA, { icon: ankaraIcon })
         .bindTooltip('Ankara Merkezi', { permanent: false, direction: 'top' })
         .addTo(map);
 
-      // İlan markeri ikonu (altın pin)
-      function createListingIcon(type) {
-        const color = type === 'Kiralık' ? '#6dcf7f' : '#d4af37';
+      // Kompakt Fiyat Balonu Formatlayıcı (₺14.5M, ₺45K/ay)
+      function formatBubblePrice(rawPrice, type) {
+        if (!rawPrice) return type === 'Kiralık' ? 'Kiralık' : 'VIP';
+        const digits = String(rawPrice).replace(/[^\d]/g, '');
+        const num = parseInt(digits, 10);
+        if (!num || isNaN(num)) return String(rawPrice).slice(0, 12);
+        if (num >= 1000000) {
+          const m = (num / 1000000).toFixed(num % 1000000 === 0 ? 0 : 1);
+          return `₺${m}M`;
+        }
+        if (num >= 1000) {
+          return `₺${Math.round(num / 1000)}K${type === 'Kiralık' ? '/ay' : ''}`;
+        }
+        return `₺${num}`;
+      }
+
+      // İlan markeri ikonu (Quiet Luxury Price-Bubble Marker)
+      function createListingIcon(type, price) {
+        const isKiralik = type === 'Kiralık';
+        const label = formatBubblePrice(price, type);
+        const rawAttr = String(price || '').replace(/"/g, '&quot;');
         return L.divIcon({
           className: '',
-          html: `<div style="
-            width:36px; height:36px;
-            background: linear-gradient(135deg,${color},${type==='Kiralık'?'#4db85f':'#b8941f'});
-            border: 2px solid white;
-            border-radius: 50% 50% 50% 0;
-            transform: rotate(-45deg);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-          ">
-            <div style="
-              transform: rotate(45deg);
-              width: 100%; height: 100%;
-              display: flex; align-items: center; justify-content: center;
-              font-size: 14px; color: white;
-            ">🏠</div>
-          </div>`,
-          iconSize: [36, 36],
-          iconAnchor: [18, 36],
-          popupAnchor: [0, -38]
+          html: `<div class="nxa-map-bubble ${isKiralik ? 'kiralik' : ''}" data-price-try="${rawAttr}" data-compact="1">${label}</div>`,
+          iconSize: [78, 30],
+          iconAnchor: [39, 30],
+          popupAnchor: [0, -32]
         });
       }
 
@@ -13204,15 +13491,14 @@
           </div>`;
       }
 
-      // Ana fonksiyon: ilanları çek ve haritaya ekle
+      // Ana fonksiyon: ilanları çek (ortak önbellekten) ve haritaya ekle
       async function loadMapListings() {
         let listings = [];
 
         try {
-          const res = await fetch('/api/listings');
-          if (res.ok) {
-            const json = await res.json();
-            listings = json.data || [];
+          const json = await window.nexaGetListings();
+          if (json && Array.isArray(json.data)) {
+            listings = json.data;
           }
         } catch (e) {
           console.warn('Backend bağlanamadı, demo veriler kullanılıyor.');
@@ -13242,7 +13528,7 @@
           if (!listing.lat || !listing.lng) return;
 
           const marker = L.marker([listing.lat, listing.lng], {
-            icon: createListingIcon(listing.type)
+            icon: createListingIcon(listing.type, listing.price)
           }).addTo(map);
 
           const popup = L.popup({
@@ -13532,46 +13818,8 @@
     })();
 
     // ============================================================
-    // PARTICLES.JS CONFIG
+    // PARTICLES.JS REMOVED FOR CORE WEB VITALS (LCP / INP / GPU)
     // ============================================================
-    particlesJS('particles-js', {
-      particles: {
-        number: { value: 80, density: { enable: true, value_area: 800 } },
-        color: { value: '#d4af37' },
-        shape: { type: 'circle' },
-        opacity: { value: 0.3, random: true },
-        size: { value: 3, random: true },
-        line_linked: {
-          enable: true,
-          distance: 150,
-          color: '#d4af37',
-          opacity: 0.2,
-          width: 1
-        },
-        move: {
-          enable: true,
-          speed: 2,
-          direction: 'none',
-          random: true,
-          straight: false,
-          out_mode: 'out',
-          bounce: false
-        }
-      },
-      interactivity: {
-        detect_on: 'canvas',
-        events: {
-          onhover: { enable: true, mode: 'grab' },
-          onclick: { enable: true, mode: 'push' },
-          resize: true
-        },
-        modes: {
-          grab: { distance: 140, line_linked: { opacity: 0.5 } },
-          push: { particles_nb: 4 }
-        }
-      },
-      retina_detect: true
-    });
 
     // ============================================================
     // PROGRESS BAR
@@ -14278,14 +14526,14 @@
     // Portfolio API Configuration
     const LISTINGS_API_URL = "/api/listings";
 
-    // Load Portfolio
+    // Load Portfolio (Deduplicated via shared window.nexaGetListings)
     async function loadPortfolio() {
       const status = document.getElementById('portfolioStatus');
       const grid = document.getElementById('portfolioGrid');
+      if (!grid && !status) return;
       
       if (grid) {
         grid.innerHTML = '';
-        // Show skeleton loading
         const skeletonCount = 6;
         for (let s=0; s<skeletonCount; s++) {
           const sk = document.createElement('div');
@@ -14297,15 +14545,13 @@
       }
 
       try {
-        const response = await fetch(LISTINGS_API_URL);
-        const data = await response.json();
+        const data = await window.nexaGetListings();
         
-        if (!data.success || !data.data || data.data.length === 0) {
+        if (!data || !data.success || !data.data || data.data.length === 0) {
           throw new Error('Veri bulunamadı');
         }
 
         allListings = data.data;
-        // Update toolbar status
         const statusEl = document.getElementById('portfolioStatus');
         if (statusEl) { statusEl.className = 'status success'; statusEl.innerHTML = '<i class="fas fa-check"></i><span>Canlı portföy yüklendi</span>'; }
 
@@ -14345,6 +14591,18 @@
       const loc = escapeHtml(listing.loc || 'Ankara, Çankaya');
       const link = escapeHtml(listing.link || '');
       const listingId = listing.id || Math.random().toString(36).substring(7);
+      window._nxaCompareRegistry = window._nxaCompareRegistry || {};
+      window._nxaCompareRegistry['lst-' + listingId] = {
+        id: 'lst-' + listingId,
+        kind: 'İlan',
+        title: listing.title || 'VIP İlan',
+        price: price,
+        loc: listing.loc || 'Ankara, Çankaya',
+        rooms: listing.rooms || '-',
+        area: listing.area || '-',
+        type: typeLabel,
+        img: imgSrc
+      };
 
       card.innerHTML = `
         <!-- TOP IMAGE AREA -->
@@ -14360,13 +14618,16 @@
           <!-- Top Left Badge: SATILIK / KIRALIK -->
           <div class="nxc-badge-top ${badgeClass}">${typeLabel}</div>
           
-          <!-- Top Right Favorite Heart Button -->
+          <!-- Top Right Favorite Heart & Compare Buttons -->
           <div class="nxc-fav-btn" onclick="event.stopPropagation(); window.toggleListingFavorite(this, '${listingId}')" title="İlanı Favorilere Ekle">
             <i class="far fa-heart"></i>
           </div>
+          <button type="button" class="nxc-compare-btn" data-compare-id="lst-${listingId}" onclick="event.stopPropagation(); window.toggleCompareById('lst-${listingId}')" title="Karşılaştır">
+            <i class="fas fa-scale-balanced"></i> Karşılaştır
+          </button>
 
           <!-- Prominent Gold Price on Bottom Left of Image -->
-          <div class="nxc-img-price">${escapeHtml(price)}</div>
+          <div class="nxc-img-price" data-price-try="${escapeHtml(price)}">${escapeHtml(price)}</div>
         </div>
 
         <!-- CARD BODY -->
@@ -18484,7 +18745,7 @@ ${src.length ? `
       try {
         const [projRes, listRes] = await Promise.allSettled([
           fetch('/api/projects').then(r => r.ok ? r.json() : Promise.reject(r.status)),
-          fetch('/api/listings').then(r => r.ok ? r.json() : Promise.reject(r.status))
+          window.nexaGetListings()
         ]);
 
         if (projRes.status === 'fulfilled' && projRes.value) {
@@ -18523,8 +18784,18 @@ ${src.length ? `
           allListings = portfolioData;
         }
 
+        // Dinamik proje sayısını sayfa geneline senkronize et
+        if (projectsData && projectsData.length) {
+          document.querySelectorAll('.js-project-count').forEach(el => {
+            el.textContent = projectsData.length;
+          });
+        }
+
         renderProjectsCarousel();
         renderPortfolioCarousel();
+        if (typeof window.applyCurrencyConversion === 'function') {
+          window.applyCurrencyConversion();
+        }
 
         initTouchSwipe('projects-carousel');
         initTouchSwipe('portfolio-carousel');
@@ -18640,6 +18911,19 @@ ${src.length ? `
         card.onclick = () => handleProjectCardClick(p.id);
         card.style.cursor = 'pointer';
 
+        window._nxaCompareRegistry = window._nxaCompareRegistry || {};
+        window._nxaCompareRegistry['prj-' + p.id] = {
+          id: 'prj-' + p.id,
+          kind: 'Proje',
+          title: p.title || p.name || 'Prestij Projesi',
+          price: p.price_display || 'Fiyat Sorunuz',
+          loc: p.location || (p.ilce ? p.ilce + ', ' + p.il : 'Ankara'),
+          rooms: p.room_info || '-',
+          area: p.delivery_date || 'Lansman',
+          type: 'Proje',
+          img: imgSrc
+        };
+
         card.innerHTML = `
           <div class="card-img-wrapper" id="site-card-img-${p.id}">
             <img src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'">
@@ -18648,7 +18932,10 @@ ${src.length ? `
             </span>
             ${hasPdf ? `<div class="card-badge-pdf" onclick="event.stopPropagation(); openPdfPreview('${p.id}')" title="Sunum Dosyasını (PDF) Görüntüle"><i class="fas fa-file-pdf"></i> SUNUM PDF</div>` : ''}
             ${hasVid ? `<div class="video-play-overlay" onclick="event.stopPropagation(); playVideoInCard('${p.id}')" title="Kartı Büyüt ve Tanıtım Filmini Oynat"><i class="fas fa-play"></i></div>` : ''}
-            <div class="nxc-price">${price}</div>
+            <button type="button" class="nxc-compare-btn" style="top:10px; right:10px;" data-compare-id="prj-${p.id}" onclick="event.stopPropagation(); window.toggleCompareById('prj-${p.id}')" title="Projeyi Karşılaştır">
+              <i class="fas fa-scale-balanced"></i>
+            </button>
+            <div class="nxc-price" data-price-try="${price}">${price}</div>
           </div>
 
           <div class="nxc-body" style="display:flex; flex-direction:column; flex-grow:1;">
@@ -19074,14 +19361,19 @@ ${src.length ? `
       document.body.style.overflow = '';
     }
 
-    // Submit Site Appointment Form
+    // Submit Site Appointment Form (Smart Slot Picker + CRM Calendar Sync)
     async function submitSiteAppointment(e) {
       e.preventDefault();
       const pId = document.getElementById('siteAptProjectId').value;
       const pName = document.getElementById('siteAptProjectName').value;
       const name = document.getElementById('siteAptName').value.trim();
       const phone = document.getElementById('siteAptPhone').value.trim();
-      const time = document.getElementById('siteAptDateTime').value.trim();
+      const dateVal = (document.getElementById('siteAptDate') && document.getElementById('siteAptDate').value) || '';
+      const slotVal = (document.getElementById('siteAptSlot') && document.getElementById('siteAptSlot').value) || '14:00';
+      const modeVal = (document.getElementById('siteAptMode') && document.getElementById('siteAptMode').value) || 'Yerinde Gösterim';
+      const time = `${dateVal ? dateVal + ' ' : ''}${slotVal} (${modeVal})`.trim();
+      const hiddenTime = document.getElementById('siteAptDateTime');
+      if (hiddenTime) hiddenTime.value = time;
 
       if (!name || !phone) {
         alert('Lütfen adınızı ve telefon numaranızı girin.');
@@ -19098,20 +19390,40 @@ ${src.length ? `
             project: pName,
             project_id: pId,
             preferred_time: time,
+            meeting_type: modeVal,
             source: 'site_showcase_modal'
           })
         });
       } catch(err) {}
 
-      alert(`Teşekkür ederiz Sn. ${name}. Randevu talebiniz alındı, en kısa sürede iletişime geçeceğiz.`);
+      // Non-blocking sync to CRM tasks calendar
+      try {
+        fetch('/api/crm/tasks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: `${modeVal}: ${pName} — ${name}`,
+            notes: `Tel: ${phone} | Saat: ${time}`,
+            due_date: dateVal || new Date().toISOString().slice(0, 10),
+            due_time: slotVal.includes(':') ? slotVal : '14:00',
+            category: 'Randevu',
+            priority: 'high'
+          })
+        }).catch(() => {});
+      } catch(err) {}
+
+      alert(`Teşekkür ederiz Sn. ${name}. ${time} için randevu talebiniz alındı, en kısa sürede teyit edeceğiz.`);
       closeSiteModal('appointmentModal');
     }
 
     function sendDirectWhatsAppFromSiteModal() {
       const pName = document.getElementById('siteAptProjectName').value;
       const name = document.getElementById('siteAptName').value.trim();
-      const time = document.getElementById('siteAptDateTime').value.trim();
-      const msg = encodeURIComponent(`Merhaba Yiğit Bey, Sn. ${name || 'Müşteri'} olarak "${pName}" projesi için randevu oluşturmak istiyorum. Tercih edilen zaman: ${time || 'En kısa sürede'}`);
+      const dateVal = (document.getElementById('siteAptDate') && document.getElementById('siteAptDate').value) || '';
+      const slotVal = (document.getElementById('siteAptSlot') && document.getElementById('siteAptSlot').value) || '14:00';
+      const modeVal = (document.getElementById('siteAptMode') && document.getElementById('siteAptMode').value) || 'Yerinde Gösterim';
+      const time = `${dateVal ? dateVal + ' ' : ''}${slotVal} (${modeVal})`;
+      const msg = encodeURIComponent(`Merhaba Yiğit Bey, Sn. ${name || 'Müşteri'} olarak "${pName}" için ${modeVal} randevusu oluşturmak istiyorum. Tercih edilen zaman: ${time}`);
       window.open(`https://wa.me/905324514008?text=${msg}`, '_blank');
     }
 
@@ -19349,8 +19661,27 @@ ${src.length ? `
           </div>
         </div>
         <div>
-          <label style="font-size:12px; color:var(--gray-light); display:block; margin-bottom:4px; font-weight:600;">Tercih Edilen Gün / Saat</label>
-          <input type="text" id="siteAptDateTime" placeholder="Örn: Hafta Sonu 14:00" style="width:100%; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15); background:#0f1a2e; color:#fff; font-size:14px;">
+          <label style="font-size:12px; color:#94A3B8; display:block; margin-bottom:6px; font-weight:600;">Görüşme Türü</label>
+          <input type="hidden" id="siteAptMode" value="Yerinde Gösterim">
+          <div class="nxa-slot-grid" id="siteAptModeGrid">
+            <button type="button" class="nxa-slot-btn active" onclick="selectAptMode('Yerinde Gösterim', this)"><i class="fas fa-key"></i> Yerinde Gösterim</button>
+            <button type="button" class="nxa-slot-btn" onclick="selectAptMode('Online Sunum', this)"><i class="fas fa-video"></i> Online Sunum</button>
+            <button type="button" class="nxa-slot-btn" onclick="selectAptMode('Ofis Görüşmesi', this)"><i class="fas fa-building"></i> Ofis (CB VIP)</button>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:12px; color:#94A3B8; display:block; margin-bottom:6px; font-weight:600;">Tercih Edilen Tarih &amp; Saat</label>
+          <input type="date" id="siteAptDate" style="width:100%; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15); background:#0f1a2e; color:#fff; font-size:14px; margin-bottom:8px;">
+          <input type="hidden" id="siteAptSlot" value="14:00">
+          <input type="hidden" id="siteAptDateTime" value="14:00">
+          <div class="nxa-slot-grid" id="siteAptSlotGrid">
+            <button type="button" class="nxa-slot-btn" onclick="selectAptSlot('10:00', this)">10:00</button>
+            <button type="button" class="nxa-slot-btn" onclick="selectAptSlot('11:30', this)">11:30</button>
+            <button type="button" class="nxa-slot-btn active" onclick="selectAptSlot('14:00', this)">14:00</button>
+            <button type="button" class="nxa-slot-btn" onclick="selectAptSlot('16:00', this)">16:00</button>
+            <button type="button" class="nxa-slot-btn" onclick="selectAptSlot('18:00', this)">18:00</button>
+            <button type="button" class="nxa-slot-btn" onclick="selectAptSlot('Hafta Sonu', this)">Hafta Sonu</button>
+          </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:0.5rem;">
           <button type="button" onclick="sendDirectWhatsAppFromSiteModal()" class="btn btn-outline" style="background:rgba(37,211,102,0.15); color:#25D366; border:1px solid rgba(37,211,102,0.35); padding:12px; font-weight:700; justify-content:center; font-size:13px;">
@@ -20380,44 +20711,52 @@ ${src.length ? `
           </thead>
           <tbody style="color: var(--cream); font-size: 15px;">
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
-              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;">Çankaya (Merkez)</td>
-              <td style="padding: 20px;">48.500 ₺</td>
-              <td style="padding: 20px; color: #25D366;"><i class="fas fa-caret-up"></i> %42.4</td>
-              <td style="padding: 20px;">16 Yıl</td>
-              <td style="padding: 20px;">%6.25</td>
-              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.2/10</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;"><a href="/bolge/beytepe" style="color:inherit;text-decoration:none;">Beytepe &amp; Bilkent</a></td>
+              <td style="padding: 20px;">95.000 ₺</td>
+              <td style="padding: 20px; color: #34D399;"><i class="fas fa-caret-up"></i> %48.4</td>
+              <td style="padding: 20px;">14.2 Yıl</td>
+              <td style="padding: 20px;">%7.04</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.8/10</td>
             </tr>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
-              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;">İncek</td>
-              <td style="padding: 20px;">54.000 ₺</td>
-              <td style="padding: 20px; color: #25D366;"><i class="fas fa-caret-up"></i> %58.1</td>
-              <td style="padding: 20px;">18 Yıl</td>
-              <td style="padding: 20px;">%5.55</td>
-              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.5/10</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;"><a href="/bolge/cankaya" style="color:inherit;text-decoration:none;">Çankaya (Merkez / Cinnah)</a></td>
+              <td style="padding: 20px;">82.000 ₺</td>
+              <td style="padding: 20px; color: #34D399;"><i class="fas fa-caret-up"></i> %44.8</td>
+              <td style="padding: 20px;">13.5 Yıl</td>
+              <td style="padding: 20px;">%7.40</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.9/10</td>
             </tr>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
               <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;">Gaziosmanpaşa (GOP)</td>
-              <td style="padding: 20px;">62.000 ₺</td>
-              <td style="padding: 20px; color: #25D366;"><i class="fas fa-caret-up"></i> %38.7</td>
-              <td style="padding: 20px;">15 Yıl</td>
-              <td style="padding: 20px;">%6.67</td>
-              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 8.9/10</td>
+              <td style="padding: 20px;">88.000 ₺</td>
+              <td style="padding: 20px; color: #34D399;"><i class="fas fa-caret-up"></i> %39.2</td>
+              <td style="padding: 20px;">14.8 Yıl</td>
+              <td style="padding: 20px;">%6.76</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.2/10</td>
             </tr>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
-              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;">Çayyolu / Alacaatlı</td>
-              <td style="padding: 20px;">49.800 ₺</td>
-              <td style="padding: 20px; color: #25D366;"><i class="fas fa-caret-up"></i> %48.9</td>
-              <td style="padding: 20px;">17 Yıl</td>
-              <td style="padding: 20px;">%5.88</td>
-              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.0/10</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;"><a href="/bolge/cayyolu" style="color:inherit;text-decoration:none;">Çayyolu / Yaşamkent</a></td>
+              <td style="padding: 20px;">76.000 ₺</td>
+              <td style="padding: 20px; color: #34D399;"><i class="fas fa-caret-up"></i> %46.1</td>
+              <td style="padding: 20px;">13.8 Yıl</td>
+              <td style="padding: 20px;">%7.25</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.4/10</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.06); transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
+              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;"><a href="/bolge/incek" style="color:inherit;text-decoration:none;">İncek &amp; Tulumtaş</a></td>
+              <td style="padding: 20px;">72.000 ₺</td>
+              <td style="padding: 20px; color: #34D399;"><i class="fas fa-caret-up"></i> %54.2</td>
+              <td style="padding: 20px;">15.4 Yıl</td>
+              <td style="padding: 20px;">%6.49</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.5/10</td>
             </tr>
             <tr style="transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
-              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;">Yenimahalle (Batıkent)</td>
-              <td style="padding: 20px;">35.200 ₺</td>
-              <td style="padding: 20px; color: #25D366;"><i class="fas fa-caret-up"></i> %36.2</td>
-              <td style="padding: 20px;">16 Yıl</td>
-              <td style="padding: 20px;">%6.25</td>
-              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 8.5/10</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif; font-size: 17px;"><a href="/bolge/saray" style="color:inherit;text-decoration:none;">Kazan / Saray (Ticari)</a></td>
+              <td style="padding: 20px;">48.000 ₺</td>
+              <td style="padding: 20px; color: #34D399;"><i class="fas fa-caret-up"></i> %51.6</td>
+              <td style="padding: 20px;">11.4 Yıl</td>
+              <td style="padding: 20px;">%8.77</td>
+              <td style="padding: 20px; font-weight: 700; color: var(--gold);">⭐ 9.6/10</td>
             </tr>
           </tbody>
         </table>
@@ -20484,12 +20823,68 @@ ${src.length ? `
 
 
 
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       NEXA SIDE-BY-SIDE COMPARE TRAY & MODAL
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <div class="nxa-compare-tray" id="nxaCompareTray" role="region" aria-label="Karşılaştırma Tepsisi">
+    <div class="nxa-compare-thumbs" id="nxaCompareThumbs"></div>
+    <span id="nxaCompareCount" style="font-size:12.5px; color:#E5C88B; font-weight:700; white-space:nowrap;">0 / 3 Seçili</span>
+    <button type="button" class="btn btn-primary btn-sm" onclick="openCompareModal()" style="padding:7px 14px; font-size:12px; border-radius:99px;">
+      <i class="fas fa-scale-balanced"></i> Karşılaştır
+    </button>
+    <button type="button" onclick="clearCompareItems()" title="Temizle" style="background:rgba(255,255,255,0.08); border:none; color:#94A3B8; width:28px; height:28px; border-radius:50%; cursor:pointer;">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="nxa-compare-modal" id="nxaCompareModal" onclick="if(event.target===this) closeCompareModal()">
+    <div class="nxa-compare-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h3 style="margin:0; font-family:'Playfair Display',serif; font-size:22px; color:#E5C88B;">
+          <i class="fas fa-scale-balanced" style="color:var(--gold); margin-right:8px;"></i>Yan Yana Portföy &amp; Proje Karşılaştırma
+        </h3>
+        <button type="button" onclick="closeCompareModal()" style="background:rgba(255,255,255,0.08); border:none; color:#fff; width:36px; height:36px; border-radius:50%; cursor:pointer;">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="nxa-compare-table" id="nxaCompareTable"></table>
+      </div>
+    </div>
+  </div>
+
   <script>
 
   // ══════════════════════════════════════════════════════════════════════════
-  // NEXA MODULAR DRAWER & ELEVATOR WAYFINDER CONTROLLERS
+  // NEXA MODULAR DRAWER & INLINE REPARENTING CONTROLLERS (FIXED)
   // ══════════════════════════════════════════════════════════════════════════
+  const _nxaModuleNodes = { district: null, roi: null };
+
+  function _ensureModuleRefs() {
+    if (!_nxaModuleNodes.district) {
+      const dBody = document.querySelector('#nxaDistrictDrawer .nxa-drawer-body');
+      if (dBody && dBody.firstElementChild) _nxaModuleNodes.district = dBody.firstElementChild;
+    }
+    if (!_nxaModuleNodes.roi) {
+      _nxaModuleNodes.roi = document.getElementById('roiMatrixSection');
+    }
+  }
+
+  function _restoreModuleToDrawer(type) {
+    _ensureModuleRefs();
+    const drawerBody = document.querySelector(type === 'district' ? '#nxaDistrictDrawer .nxa-drawer-body' : '#nxaRoiDrawer .nxa-drawer-body');
+    const node = _nxaModuleNodes[type];
+    if (drawerBody && node && node.parentElement !== drawerBody) {
+      drawerBody.appendChild(node);
+    }
+    const wrap = document.getElementById(type === 'district' ? 'districtInlineContainer' : 'roiInlineContainer');
+    const btn = document.getElementById(type === 'district' ? 'btnToggleDistrictInline' : 'btnToggleRoiInline');
+    if (wrap) wrap.style.display = 'none';
+    if (btn) btn.innerHTML = '<i class="fas fa-expand-alt"></i> Sayfada Göster';
+  }
+
   function openModularDrawer(type) {
+    _restoreModuleToDrawer(type);
     const overlay = document.getElementById('nxaDrawerOverlay');
     const districtDrawer = document.getElementById('nxaDistrictDrawer');
     const roiDrawer = document.getElementById('nxaRoiDrawer');
@@ -20520,31 +20915,359 @@ ${src.length ? `
   }
 
   function toggleModularInline(type) {
-    let wrapId = type === 'district' ? 'districtInlineContainer' : 'roiInlineContainer';
-    let btnId = type === 'district' ? 'btnToggleDistrictInline' : 'btnToggleRoiInline';
+    _ensureModuleRefs();
+    const wrapId = type === 'district' ? 'districtInlineContainer' : 'roiInlineContainer';
+    const btnId = type === 'district' ? 'btnToggleDistrictInline' : 'btnToggleRoiInline';
     const wrap = document.getElementById(wrapId);
     const btn = document.getElementById(btnId);
+    const node = _nxaModuleNodes[type];
 
     if (!wrap) return;
 
     if (wrap.style.display === 'none' || !wrap.style.display) {
+      if (node && node.parentElement !== wrap) {
+        wrap.appendChild(node);
+      }
       wrap.style.display = 'block';
+      if (type === 'district' && typeof switchDistrictTab === 'function') {
+        switchDistrictTab('cankaya');
+      }
       if (btn) btn.innerHTML = '<i class="fas fa-compress-alt"></i> Sayfada Daralt';
       wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
-      wrap.style.display = 'none';
-      if (btn) btn.innerHTML = '<i class="fas fa-expand-alt"></i> Sayfada Göster';
+      _restoreModuleToDrawer(type);
     }
   }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // 1. MULTI-CURRENCY ENGINE (₺ TRY / $ USD / € EUR)
+  // ══════════════════════════════════════════════════════════════════════════
+  window.NEXA_FX = { TRY: 1, USD: 38.5, EUR: 41.8 };
+  window.NEXA_CURRENCY = localStorage.getItem('nexa_currency') || 'TRY';
+
+  function _parseTryAmount(raw) {
+    if (!raw) return null;
+    const str = String(raw).trim();
+    if (str.includes('$') || str.includes('€') || str.toUpperCase().includes('USD') || str.toUpperCase().includes('EUR')) return null;
+    const digits = str.replace(/[^\d]/g, '');
+    const val = parseInt(digits, 10);
+    return (!val || isNaN(val) || val < 1000) ? null : val;
+  }
+
+  function _formatCurrencyValue(tryVal, currency, isCompact, isMonthly) {
+    const rate = window.NEXA_FX[currency] || 1;
+    const converted = tryVal / rate;
+    const sym = currency === 'USD' ? '$' : (currency === 'EUR' ? '€' : '₺');
+    const suffix = isMonthly ? '/ay' : '';
+    if (isCompact) {
+      if (converted >= 1000000) return `${sym}${(converted / 1000000).toFixed(1)}M${suffix}`;
+      if (converted >= 1000) return `${sym}${Math.round(converted / 1000)}K${suffix}`;
+      return `${sym}${Math.round(converted)}${suffix}`;
+    }
+    return `${sym}${Math.round(converted).toLocaleString('tr-TR')}${suffix}`;
+  }
+
+  window.applyCurrencyConversion = function() {
+    const curr = window.NEXA_CURRENCY || 'TRY';
+    document.querySelectorAll('.nxa-curr-btn[data-currency]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.currency === curr);
+    });
+    document.querySelectorAll('[data-price-try]').forEach(el => {
+      const raw = el.getAttribute('data-price-try') || '';
+      const isCompact = el.getAttribute('data-compact') === '1';
+      if (curr === 'TRY') {
+        if (isCompact) {
+          const v = _parseTryAmount(raw);
+          el.textContent = v ? _formatCurrencyValue(v, 'TRY', true, raw.includes('/ay')) : raw;
+        } else {
+          el.textContent = raw;
+        }
+        return;
+      }
+      const tryVal = _parseTryAmount(raw);
+      if (tryVal) {
+        el.textContent = _formatCurrencyValue(tryVal, curr, isCompact, raw.toLowerCase().includes('/ay'));
+      }
+    });
+  };
+
+  window.setSiteCurrency = function(curr) {
+    window.NEXA_CURRENCY = curr;
+    try { localStorage.setItem('nexa_currency', curr); } catch(e) {}
+    window.applyCurrencyConversion();
+  };
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // 2. SIDE-BY-SIDE COMPARE TRAY & MODAL
+  // ══════════════════════════════════════════════════════════════════════════
+  let _nxaCompareList = [];
+
+  function _renderCompareTray() {
+    const tray = document.getElementById('nxaCompareTray');
+    const thumbs = document.getElementById('nxaCompareThumbs');
+    const count = document.getElementById('nxaCompareCount');
+    if (!tray || !thumbs || !count) return;
+
+    document.querySelectorAll('.nxc-compare-btn').forEach(btn => {
+      const id = btn.getAttribute('data-compare-id');
+      btn.classList.toggle('is-compared', _nxaCompareList.some(x => x.id === id));
+    });
+
+    if (!_nxaCompareList.length) {
+      tray.classList.remove('active');
+      return;
+    }
+    tray.classList.add('active');
+    count.textContent = `${_nxaCompareList.length} / 3 Seçili`;
+    thumbs.innerHTML = _nxaCompareList.map(item => `
+      <div class="nxa-compare-thumb" title="${escapeHtml(item.title)}">
+        <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}">
+        <button type="button" onclick="removeCompareItem('${item.id}')" aria-label="Çıkar">×</button>
+      </div>
+    `).join('');
+  }
+
+  window.toggleCompareById = function(id) {
+    const reg = window._nxaCompareRegistry || {};
+    if (reg[id]) window.toggleCompareItem(reg[id]);
+  };
+
+  window.toggleCompareItem = function(item) {
+    const idx = _nxaCompareList.findIndex(x => x.id === item.id);
+    if (idx > -1) {
+      _nxaCompareList.splice(idx, 1);
+    } else {
+      if (_nxaCompareList.length >= 3) {
+        _nxaCompareList.shift();
+      }
+      _nxaCompareList.push(item);
+    }
+    _renderCompareTray();
+  };
+
+  window.removeCompareItem = function(id) {
+    _nxaCompareList = _nxaCompareList.filter(x => x.id !== id);
+    _renderCompareTray();
+    if (document.getElementById('nxaCompareModal')?.classList.contains('active')) {
+      if (_nxaCompareList.length) openCompareModal();
+      else closeCompareModal();
+    }
+  };
+
+  window.clearCompareItems = function() {
+    _nxaCompareList = [];
+    _renderCompareTray();
+    closeCompareModal();
+  };
+
+  window.openCompareModal = function() {
+    const modal = document.getElementById('nxaCompareModal');
+    const table = document.getElementById('nxaCompareTable');
+    if (!modal || !table || !_nxaCompareList.length) return;
+    const cols = _nxaCompareList;
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th style="width:140px;">Özellik</th>
+          ${cols.map(c => `<th><div style="display:flex;flex-direction:column;gap:8px;"><img src="${escapeHtml(c.img)}" style="width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.1);"><span style="color:#F8FAFC;font-size:14px;">${escapeHtml(c.title)}</span></div></th>`).join('')}
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="color:#94A3B8;font-weight:600;">Kategori</td>${cols.map(c => `<td><span style="color:#E5C88B;font-weight:700;">${escapeHtml(c.kind)} · ${escapeHtml(c.type)}</span></td>`).join('')}</tr>
+        <tr><td style="color:#94A3B8;font-weight:600;">Fiyat</td>${cols.map(c => `<td style="font-weight:800;color:#F8FAFC;" data-price-try="${escapeHtml(c.price)}">${escapeHtml(c.price)}</td>`).join('')}</tr>
+        <tr><td style="color:#94A3B8;font-weight:600;">Lokasyon</td>${cols.map(c => `<td>${escapeHtml(c.loc)}</td>`).join('')}</tr>
+        <tr><td style="color:#94A3B8;font-weight:600;">Oda / Tip</td>${cols.map(c => `<td>${escapeHtml(c.rooms || '-')}</td>`).join('')}</tr>
+        <tr><td style="color:#94A3B8;font-weight:600;">Alan / Teslim</td>${cols.map(c => `<td>${escapeHtml(c.area || '-')}</td>`).join('')}</tr>
+        <tr><td style="color:#94A3B8;font-weight:600;">İşlem</td>${cols.map(c => `<td><a href="https://wa.me/905324514008?text=${encodeURIComponent('Merhaba Yiğit Bey, "' + c.title + '" hakkında detaylı karşılaştırma bilgisi almak istiyorum.')}" target="_blank" class="btn btn-primary btn-sm" style="padding:7px 12px;font-size:12px;"><i class="fab fa-whatsapp"></i> Bilgi Al</a></td>`).join('')}</tr>
+      </tbody>
+    `;
+    window.applyCurrencyConversion();
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeCompareModal = function() {
+    const modal = document.getElementById('nxaCompareModal');
+    if (modal) modal.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // 3. 3-STEP VALUATION WIZARD & SMART APPOINTMENT SLOT PICKER
+  // ══════════════════════════════════════════════════════════════════════════
+  window.selectWizardChoice = function(fieldName, value, btn) {
+    const selectEl = document.getElementById('wizPropertyType');
+    if (selectEl) selectEl.value = value;
+    document.querySelectorAll('#wizPropGrid .nxa-choice-card').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  };
+
+  window.goWizardStep = function(step) {
+    document.querySelectorAll('#contactForm .nxa-wizard-pane').forEach(p => {
+      p.classList.toggle('active', parseInt(p.dataset.pane, 10) === step);
+    });
+    document.querySelectorAll('#nxaWizardProgress .nxa-wizard-step-bar').forEach(bar => {
+      bar.classList.toggle('active', parseInt(bar.dataset.step, 10) <= step);
+    });
+  };
+
+  window.selectAptMode = function(val, btn) {
+    const el = document.getElementById('siteAptMode');
+    if (el) el.value = val;
+    document.querySelectorAll('#siteAptModeGrid .nxa-slot-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  };
+
+  window.selectAptSlot = function(val, btn) {
+    const el = document.getElementById('siteAptSlot');
+    if (el) el.value = val;
+    const dt = document.getElementById('siteAptDateTime');
+    if (dt) dt.value = val;
+    document.querySelectorAll('#siteAptSlotGrid .nxa-slot-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  };
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // 4. INTERACTIVE ANKARA MARKET INDEX CHART (CHART.JS)
+  // ══════════════════════════════════════════════════════════════════════════
+  const _ANKARA_MARKET_SERIES = {
+    cankaya: { label: 'Çankaya Genel', current: '₺82.000 / m²', growth: '%44.8', speed: '22 Gün', rating: 'A+ Premium (13.5 Yıl)', data: [69500, 71800, 74200, 76900, 79400, 82000] },
+    beytepe: { label: 'Beytepe & Bilkent', current: '₺95.000 / m²', growth: '%48.4', speed: '19 Gün', rating: 'A++ Lüks (14.2 Yıl)', data: [79000, 82500, 85800, 89200, 92100, 95000] },
+    incek:   { label: 'İncek Villa Aksı', current: '₺72.000 / m²', growth: '%54.2', speed: '26 Gün', rating: 'A+ Büyüme (15.4 Yıl)', data: [58400, 61200, 63900, 66800, 69500, 72000] },
+    cayyolu: { label: 'Çayyolu & Yaşamkent', current: '₺76.000 / m²', growth: '%46.1', speed: '21 Gün', rating: 'A+ Likidite (13.8 Yıl)', data: [64200, 66500, 68900, 71200, 73800, 76000] }
+  };
+
+  function _getLast6MonthLabels() {
+    const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+    const now = new Date();
+    const out = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      out.push(months[d.getMonth()]);
+    }
+    return out;
+  }
+
+  let _ankaraChartInstance = null;
+  function initAnkaraIndexChart(districtKey) {
+    const canvas = document.getElementById('ankaraIndexChart');
+    if (!canvas || typeof Chart === 'undefined') return;
+    const item = _ANKARA_MARKET_SERIES[districtKey] || _ANKARA_MARKET_SERIES.cankaya;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 240);
+    grad.addColorStop(0, 'rgba(201, 164, 92, 0.35)');
+    grad.addColorStop(1, 'rgba(201, 164, 92, 0.0)');
+
+    if (_ankaraChartInstance) {
+      _ankaraChartInstance.data.datasets[0].data = item.data;
+      _ankaraChartInstance.data.datasets[0].label = `${item.label} (₺/m²)`;
+      _ankaraChartInstance.update();
+    } else {
+      _ankaraChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: _getLast6MonthLabels(),
+          datasets: [{
+            label: `${item.label} (₺/m²)`,
+            data: item.data,
+            borderColor: '#C9A45C',
+            backgroundColor: grad,
+            borderWidth: 3,
+            tension: 0.38,
+            fill: true,
+            pointBackgroundColor: '#060A13',
+            pointBorderColor: '#E5C88B',
+            pointBorderWidth: 2.5,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(13, 21, 38, 0.96)',
+              borderColor: 'rgba(201, 164, 92, 0.5)',
+              borderWidth: 1,
+              titleColor: '#E5C88B',
+              bodyColor: '#F8FAFC',
+              padding: 10,
+              callbacks: {
+                label: (c) => ` ₺${Number(c.parsed.y).toLocaleString('tr-TR')} / m²`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: { color: '#94A3B8', font: { family: 'Inter', size: 12 } }
+            },
+            y: {
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              ticks: {
+                color: '#94A3B8',
+                font: { family: 'Inter', size: 11 },
+                callback: (v) => '₺' + (v / 1000) + 'K'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    const meta = document.getElementById('marketChartMeta');
+    const kGrowth = document.getElementById('marketKpiGrowth');
+    const kSpeed = document.getElementById('marketKpiSpeed');
+    const kRating = document.getElementById('marketKpiRating');
+    if (meta) meta.textContent = `${item.label} • Güncel Ort: ${item.current}`;
+    if (kGrowth) kGrowth.innerHTML = `${item.growth} <span style="font-size: 13px; color: #34D399; font-weight: 700;"><i class="fas fa-arrow-up"></i> Enflasyon Üstü</span>`;
+    if (kSpeed) kSpeed.innerHTML = `${item.speed} <span style="font-size: 13px; color: var(--gold-light); font-weight: 700;"><i class="fas fa-check"></i> VIP Portföy</span>`;
+    if (kRating) {
+      const rParts = item.rating.split('(');
+      const rSub = rParts[1] ? '(' + rParts[1] : '(Ankara)';
+      kRating.innerHTML = `${rParts[0].trim()} <span style="font-size: 13px; color: #94A3B8; font-weight: 600;">${rSub}</span>`;
+    }
+  }
+
+  window.switchMarketChartDistrict = function(key, btn) {
+    document.querySelectorAll('#marketDistrictTabs .nxa-curr-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    initAnkaraIndexChart(key);
+  };
+
+  window.addEventListener('load', () => {
+    initAnkaraIndexChart('cankaya');
+    window.applyCurrencyConversion();
+    const cf = document.getElementById('contactForm');
+    if (cf) {
+      cf.addEventListener('reset', () => {
+        setTimeout(() => {
+          window.goWizardStep(1);
+          const firstBtn = document.querySelector('#wizPropGrid .nxa-choice-card');
+          if (firstBtn) window.selectWizardChoice('property_type', 'Daire', firstBtn);
+        }, 0);
+      });
+    }
+    const dateInput = document.getElementById('siteAptDate');
+    if (dateInput && !dateInput.value) {
+      const tomorrow = new Date(Date.now() + 86400000);
+      dateInput.value = tomorrow.toISOString().slice(0, 10);
+      dateInput.min = new Date().toISOString().slice(0, 10);
+    }
+  });
 
   // Keyboard ESC listener
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       closeModularDrawer();
+      closeCompareModal();
     }
   });
 
   </script>
 
+  <script src="/static/js/nexa-nextgen.js?v=1" defer></script>
 </body>
 </html>

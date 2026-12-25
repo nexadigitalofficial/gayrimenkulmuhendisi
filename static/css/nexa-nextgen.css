@@ -1,0 +1,382 @@
+/* ==========================================================================
+   NEXA NEXT-GEN VISUAL LAYER v1.0 (2026)
+   Native CSS: Scroll-Driven Animations · View Transitions · @property
+   Conic Light Borders · Spotlight Cards · 3D Tilt · Magnetic CTAs
+   Kinetic Typography · Aurora Mesh · Infinite Marquee · content-visibility
+   Fully progressive: every effect degrades gracefully & honors reduced motion.
+   ========================================================================== */
+
+/* ── 0. Houdini registered properties (animatable custom props) ── */
+@property --nx-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --nx-shine {
+  syntax: '<percentage>';
+  initial-value: 0%;
+  inherits: false;
+}
+
+/* ── 1. Cross-document View Transitions (seamless MPA page morphs) ── */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: nxVtOut 0.32s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+::view-transition-new(root) {
+  animation: nxVtIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes nxVtOut { to { opacity: 0; transform: scale(0.985); filter: blur(4px); } }
+@keyframes nxVtIn { from { opacity: 0; transform: scale(1.012); } }
+
+/* ── 2. Editorial typography refinements ── */
+h1, h2, .section-title, .nxa-case-title, .award-title {
+  text-wrap: balance;
+}
+p, .section-subtitle, .award-desc, .nxa-case-desc {
+  text-wrap: pretty;
+}
+::selection {
+  background: rgba(201, 164, 92, 0.38);
+  color: #ffffff;
+}
+html {
+  scrollbar-color: rgba(201, 164, 92, 0.55) #060a13;
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #060a13; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9c7934, #ead7ad);
+  border-radius: 10px;
+  border: 2px solid #060a13;
+}
+:focus-visible {
+  outline: 2px solid #ead7ad !important;
+  outline-offset: 3px !important;
+  border-radius: 8px;
+}
+
+/* Liquid champagne shimmer on gold headline accent */
+.gold-gradient-text {
+  background: linear-gradient(100deg, #9c7934 0%, #ead7ad 22%, #fff6dc 34%, #c9a45c 48%, #ead7ad 70%, #9c7934 100%) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: nxGoldFlow 7s ease-in-out infinite;
+}
+@keyframes nxGoldFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Kinetic word-by-word headline reveal */
+.nx-kinetic .nx-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.55em, 0) rotateX(-35deg);
+  transform-origin: 50% 100%;
+  filter: blur(8px);
+  animation: nxWordIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(120ms + var(--i, 0) * 75ms);
+}
+@keyframes nxWordIn {
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ── 3. Hero Aurora mesh (GPU transform-only drift) ── */
+.hero { isolation: isolate; }
+.nx-hero-aurora {
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(38% 32% at 22% 30%, rgba(201, 164, 92, 0.26), transparent 70%),
+    radial-gradient(34% 30% at 78% 22%, rgba(56, 108, 196, 0.22), transparent 70%),
+    radial-gradient(40% 36% at 60% 78%, rgba(234, 215, 173, 0.14), transparent 72%);
+  animation: nxAurora 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes nxAurora {
+  0% { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(3%, 2%, 0) rotate(6deg) scale(1.06); }
+  100% { transform: translate3d(-1%, 3%, 0) rotate(-4deg) scale(1.02); }
+}
+.hero .hero-content { position: relative; z-index: 3; }
+.hero .hero-showcase-badge,
+.hero .scroll-indicator,
+.hero .showcase-restore-fab { z-index: 4; }
+
+/* ── 4. Conic "light-sweep" borders (rotating champagne glint) ── */
+.ai-search-input-wrap,
+.contact-form-card.nxa-dark-wizard,
+.nxa-footer-vip-ribbon {
+  position: relative;
+  isolation: isolate;
+}
+.ai-search-input-wrap::before,
+.contact-form-card.nxa-dark-wizard::before,
+.nxa-footer-vip-ribbon::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: -1.5px !important;
+  border-radius: inherit !important;
+  padding: 1.5px !important;
+  background: conic-gradient(from var(--nx-angle), transparent 0deg 250deg, rgba(234, 215, 173, 0.15) 280deg, #ead7ad 318deg, #fff6dc 330deg, transparent 360deg) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: nxSpin 6.5s linear infinite;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+@keyframes nxSpin { to { --nx-angle: 360deg; } }
+
+/* Gold CTA sheen sweep driven by @property */
+.btn-primary,
+.nxa-nav-cta-gold,
+.ai-search-submit-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  translate: var(--mgx, 0px) var(--mgy, 0px);
+  transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, filter 0.3s ease !important;
+}
+.btn-primary::after,
+.nxa-nav-cta-gold::after,
+.ai-search-submit-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent calc(var(--nx-shine) - 18%), rgba(255, 255, 255, 0.55) var(--nx-shine), transparent calc(var(--nx-shine) + 18%));
+  pointer-events: none;
+  z-index: 1;
+  --nx-shine: -30%;
+  transition: --nx-shine 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-primary:hover::after,
+.nxa-nav-cta-gold:hover::after,
+.ai-search-submit-btn:hover::after {
+  --nx-shine: 130%;
+}
+
+/* ── 5. Spotlight cards (cursor-tracked ambient light) ── */
+.award-card,
+.nxa-case-card,
+.nxa-service-card,
+.nxa-market-kpi-card,
+.nxa-glass-panel,
+.nxa-market-chart-card {
+  position: relative;
+  overflow: hidden;
+}
+.award-card::after,
+.nxa-case-card::after,
+.nxa-service-card::after,
+.nxa-market-kpi-card::after,
+.nxa-market-chart-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -20%), rgba(234, 215, 173, 0.12), transparent 42%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.award-card:hover::after,
+.nxa-case-card:hover::after,
+.nxa-service-card:hover::after,
+.nxa-market-kpi-card:hover::after,
+.nxa-market-chart-card:hover::after {
+  opacity: 1;
+}
+.award-card > *,
+.nxa-case-card > *,
+.nxa-market-kpi-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 6. 3D perspective tilt (vars set by JS on fine pointers) ── */
+@media (hover: hover) and (pointer: fine) {
+  .nxc-card:hover,
+  .award-card:hover,
+  .nxa-case-card:hover,
+  .nxa-service-card:hover,
+  .nxa-bento-card:hover,
+  .nxa-cinema-card:hover {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, -6px, 0) !important;
+  }
+}
+
+/* ── 7. Infinite prestige marquee ── */
+.nx-marquee {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #070c17, #060a13);
+  border-top: 1px solid rgba(201, 164, 92, 0.16);
+  border-bottom: 1px solid rgba(201, 164, 92, 0.16);
+  padding: 18px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.nx-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: nxMarquee 48s linear infinite;
+}
+.nx-marquee:hover .nx-marquee-track { animation-play-state: paused; }
+.nx-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
+}
+.nx-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px, 1.6vw, 21px);
+  font-style: italic;
+  color: rgba(234, 215, 173, 0.82);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.nx-marquee-item i {
+  font-style: normal;
+  font-size: 12px;
+  color: #c9a45c;
+}
+.nx-marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c9a45c;
+  box-shadow: 0 0 10px rgba(201, 164, 92, 0.8);
+  flex-shrink: 0;
+}
+@keyframes nxMarquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ── 8. Native scroll-driven reveals (no JS where supported) ── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-header,
+    .award-card,
+    .nxa-case-card,
+    .nxa-service-card,
+    .nxa-bento-card,
+    .nxa-cinema-card,
+    .nxa-market-kpi-card,
+    .nxa-market-chart-card,
+    .nxa-map-fly-bar,
+    .poi-controls,
+    .nxa-master-profile-grid > *,
+    .contact-left,
+    .contact-right,
+    .testimonial {
+      animation: nxScrollRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+    /* Ambient parallax drift on profile & cinema imagery */
+    .nxa-profile-main-photo,
+    .nxa-cinema-card img {
+      animation: nxParallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    /* Native scroll progress hairline */
+    .progress-bar {
+      width: 100% !important;
+      transform-origin: 0 50%;
+      animation: nxProgress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes nxScrollRise {
+  from { opacity: 0; transform: translate3d(0, 46px, 0) scale(0.97); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes nxParallax {
+  from { transform: scale(1.12) translate3d(0, -4%, 0); }
+  to { transform: scale(1.12) translate3d(0, 4%, 0); }
+}
+@keyframes nxProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ── 9. Rendering performance: skip offscreen paint ── */
+#odullerimiz,
+#testimonials,
+#videoGallerySection,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* ── 10. Back-to-top progress ring ── */
+.nx-top-ring {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 9990;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: #ead7ad;
+  background:
+    radial-gradient(closest-side, rgba(8, 14, 26, 0.94) 82%, transparent 84% 100%),
+    conic-gradient(#c9a45c var(--nx-p, 0%), rgba(255, 255, 255, 0.1) 0);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.nx-top-ring.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.nx-top-ring:hover { color: #ffffff; }
+@media (max-width: 768px) {
+  .nx-top-ring {
+    left: 14px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ── Reduced motion: honor user preference completely ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .nx-kinetic .nx-word { opacity: 1; transform: none; filter: none; }
+  .nx-hero-aurora, .nx-marquee-track { animation: none !important; }
+}

@@ -160,5 +160,41 @@
     "category": "Ofis",
     "lat": 39.890895,
     "lng": 32.856008
+  },
+  {
+    "id": "6adbba9c9c56",
+    "title": "Ümitköy Girişi Metro yakını Melis Sitesinde 3+1 Kiralık Daire - 382595",
+    "price": "₺63.000 / ay",
+    "raw_price": "₺63.000",
+    "loc": "ÇANKAYA, ÇAY YOLU",
+    "img": "https://media.cb.com.tr/StockMediaFiles/5729/Luxury-facade-transformation-sky-e6460907_5IQQVWA0TX.jpg",
+    "link": "https://www.cb.com.tr/ankara-cankaya-mutlukent-kiralik/daire/382595",
+    "rooms": "3+1",
+    "area": "155 m2(brüt)",
+    "type": "Kiralık",
+    "status": "Kiralık",
+    "transaction_type": "Kiralık",
+    "property_type": "Daire",
+    "category": "Daire",
+    "lat": 39.90203,
+    "lng": 32.710074
+  },
+  {
+    "id": "3283752c5e2b",
+    "title": "DOLUNEVLER SİTESİ KİRALIK VİLLA - 387336",
+    "price": "₺120.000 / ay",
+    "raw_price": "₺120.000",
+    "loc": "ÇANKAYA, ÇAY YOLU-1 M",
+    "img": "https://media.cb.com.tr/StockMediaFiles/5795/WhatsApp-Image-2026-12-22-at-17-04-34_1O1ZAQZ3S2.jpeg",
+    "link": "https://www.cb.com.tr/ankara-cankaya-prof-dr-ahmet-taner-kislali-kiralik/villa/387336",
+    "rooms": "",
+    "area": "455 m2(brüt)",
+    "type": "Kiralık",
+    "status": "Kiralık",
+    "transaction_type": "Kiralık",
+    "property_type": "Villa",
+    "category": "Villa",
+    "lat": 39.872318,
+    "lng": 32.700545
   }
 ]
