@@ -11594,6 +11594,52 @@ _SEO_ANKARA_DISTRICTS = {
 }
 
 
+def _nexa_slugify_tr(text: str) -> str:
+    """Create clean ASCII SEO slugs from Turkish project names."""
+    s = str(text or "").strip()
+    tr_map = str.maketrans("çÇğĞıİöÖşŞüÜ", "ccggiioossuu")
+    s = s.translate(tr_map).lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "proje"
+
+
+def _load_projects_for_seo() -> list:
+    """Load projects_map.json with normalized SEO slugs."""
+    for rel in ("static/data/projects_map.json", "projects_map.json"):
+        fp = BASE_DIR / rel
+        if fp.exists():
+            try:
+                raw = json.loads(fp.read_text(encoding="utf-8"))
+                if isinstance(raw, list):
+                    for p in raw:
+                        p["slug"] = _nexa_slugify_tr(p.get("name") or p.get("title") or p.get("id"))
+                    return raw
+            except Exception:
+                continue
+    return []
+
+
+@app.route("/proje/<slug>")
+def proje_detay(slug):
+    """SEO-crawlable SSR project detail page with payment/ROI simulator & JSON-LD."""
+    projects = _load_projects_for_seo()
+    key = _nexa_slugify_tr(slug)
+    match = next(
+        (p for p in projects if p.get("slug") == key or str(p.get("id", "")).lower() == (slug or "").strip().lower()),
+        None,
+    )
+    if not match:
+        return f"Proje bulunamadı: {slug}", 404
+    related = [p for p in projects if p.get("id") != match.get("id")][:3]
+    base_url = "https://yigitnarin.com"
+    return _flask_render_template(
+        "proje_detay.html",
+        project=match,
+        related_projects=related,
+        canonical_url=f"{base_url}/proje/{match['slug']}",
+    )
+
+
 @app.route("/bolge/<slug>")
 def bolge_rehberi(slug):
     """SEO-crawlable Ankara district landing pages."""
@@ -11656,6 +11702,14 @@ def sitemap_xml():
     ]
     for slug in _SEO_ANKARA_DISTRICTS:
         urls.append((f"{base_url}/bolge/{slug}", "weekly", "0.85"))
+
+    # Add all SSR project detail pages (/proje/<slug>)
+    seen_prj_slugs = set()
+    for prj in _load_projects_for_seo():
+        ps = prj.get("slug")
+        if ps and ps not in seen_prj_slugs:
+            seen_prj_slugs.add(ps)
+            urls.append((f"{base_url}/proje/{ps}", "weekly", "0.88"))
 
     # Add published intelligence articles if available in DB/cache
     try:

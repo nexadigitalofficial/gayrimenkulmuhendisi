@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{{ project.name }} | {{ project.location or 'Ankara' }} | Yiğit Narin — Coldwell Banker CB VIP</title>
+  <meta name="description" content="{{ project.description }}" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+
+  <!-- OpenGraph / Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta property="og:title" content="{{ project.name }} — {{ project.price_display or 'Fiyat Sorunuz' }} | Coldwell Banker CB VIP" />
+  <meta property="og:description" content="{{ project.description }}" />
+  <meta property="og:image" content="{{ project.thumbnail or project.image or 'https://yigitnarin.com/static/images/hero_bg.jpg' }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ project.name }} | Yiğit Narin" />
+  <meta name="twitter:description" content="{{ project.description }}" />
+  <meta name="twitter:image" content="{{ project.thumbnail or project.image or 'https://yigitnarin.com/static/images/hero_bg.jpg' }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- JSON-LD RealEstateListing & BreadcrumbList Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "RealEstateListing",
+        "name": {{ project.name | tojson }},
+        "description": {{ project.description | tojson }},
+        "url": {{ canonical_url | tojson }},
+        "image": {{ (project.thumbnail or project.image or 'https://yigitnarin.com/static/images/hero_bg.jpg') | tojson }},
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "TRY",
+          "price": {{ (project.price_numeric or 0) | tojson }},
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "RealEstateAgent",
+            "name": "Yiğit Narin — Coldwell Banker CB VIP Ankara",
+            "telephone": "+905324514008",
+            "url": "https://yigitnarin.com"
+          }
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": {{ (project.ilce or project.location or 'Ankara') | tojson }},
+          "addressRegion": "Ankara",
+          "addressCountry": "TR"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://yigitnarin.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Projeler", "item": "https://yigitnarin.com/#portfolio" },
+          { "@type": "ListItem", "position": 3, "name": {{ project.name | tojson }}, "item": {{ canonical_url | tojson }} }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #060a13;
+      --surface: #0c1425;
+      --surface-2: #121e36;
+      --gold: #c9a45c;
+      --gold-light: #ead7ad;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --border: rgba(201, 164, 92, 0.24);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(circle at 20% 0%, #101c34 0%, var(--obsidian) 60%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .pd-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 10, 19, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .pd-brand {
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pd-brand span { color: var(--gold-light); }
+    .pd-back {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .pd-back:hover { border-color: var(--gold-light); background: rgba(201,164,92,0.16); }
+    .pd-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 80px; }
+    .pd-breadcrumb {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted); margin-bottom: 20px;
+    }
+    .pd-breadcrumb a:hover { color: var(--gold-light); }
+    .pd-hero {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: stretch;
+      background: linear-gradient(155deg, rgba(13,22,40,0.96), rgba(6,10,19,0.98));
+      border: 1px solid var(--border); border-radius: 24px; overflow: hidden;
+      box-shadow: 0 26px 70px rgba(0,0,0,0.58);
+    }
+    .pd-media {
+      position: relative; min-height: 360px; background: #070d19;
+    }
+    .pd-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .pd-media-badges {
+      position: absolute; top: 14px; left: 14px; display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .pd-badge {
+      padding: 6px 12px; border-radius: 999px;
+      font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(6,10,19,0.86); border: 1px solid var(--gold); color: var(--gold-light);
+      backdrop-filter: blur(8px);
+    }
+    .pd-badge.gold { background: linear-gradient(135deg, #ead7ad, #c9a45c); color: #060a13; border: none; }
+    .pd-info { padding: 28px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .pd-eyebrow {
+      font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+    }
+    .pd-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 3.6vw, 40px); margin: 6px 0 8px; line-height: 1.15;
+    }
+    .pd-loc { color: #cbd5e1; font-size: 14px; display: flex; align-items: center; gap: 7px; }
+    .pd-loc i { color: var(--gold); }
+    .pd-price-box {
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(201,164,92,0.1); border: 1px solid rgba(201,164,92,0.34);
+    }
+    .pd-price-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-family: 'Outfit', sans-serif; font-weight: 700; }
+    .pd-price-val {
+      font-family: 'Outfit', sans-serif; font-size: clamp(22px, 2.5vw, 30px); font-weight: 800;
+      color: var(--gold-light); font-variant-numeric: tabular-nums; margin-top: 2px;
+    }
+    .pd-desc { font-size: 14.5px; line-height: 1.68; color: #cbd5e1; margin: 0; }
+    .pd-cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pd-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 16px; border-radius: 12px;
+      font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; border: none; transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .pd-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .pd-btn-gold { background: linear-gradient(135deg, #ead7ad, #c9a45c); color: #060a13; }
+    .pd-btn-wa { background: #10b981; color: #04130d; }
+    .pd-btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text); }
+    .pd-section { margin-top: 28px; }
+    .pd-specs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    .pd-spec {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    }
+    .pd-spec-k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: 'Outfit', sans-serif; font-weight: 700; }
+    .pd-spec-v { font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-top: 5px; font-variant-numeric: tabular-nums; }
+    .pd-sim {
+      background: linear-gradient(155deg, rgba(14,24,46,0.95), rgba(7,12,24,0.98));
+      border: 1px solid var(--border); border-radius: 22px; padding: 24px;
+    }
+    .pd-sim h2 { font-family: 'Playfair Display', serif; margin: 0 0 6px; font-size: 24px; }
+    .pd-sim-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; margin-top: 18px; align-items: center; }
+    .pd-field { margin-bottom: 14px; }
+    .pd-field label { display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    .pd-field input[type="range"] { width: 100%; accent-color: var(--gold); }
+    .pd-sim-res {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .pd-kpi {
+      background: rgba(6,10,19,0.75); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 14px;
+    }
+    .pd-kpi small { color: var(--muted); font-size: 11px; display: block; margin-bottom: 4px; }
+    .pd-kpi strong { font-family: 'Outfit', sans-serif; font-size: 19px; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+    .pd-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    .pd-rel-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .pd-rel-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .pd-rel-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+    .pd-rel-body { padding: 14px; }
+    .pd-rel-body h3 { margin: 0 0 4px; font-size: 15px; font-family: 'Playfair Display', serif; }
+    .pd-rel-body p { margin: 0; font-size: 13px; color: var(--gold-light); font-family: 'Outfit', sans-serif; font-weight: 700; }
+    .pd-foot {
+      margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    @media (max-width: 860px) {
+      .pd-hero, .pd-sim-grid { grid-template-columns: 1fr; }
+      .pd-media { min-height: 240px; }
+      .pd-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pd-related-grid { grid-template-columns: 1fr; }
+      .pd-cta-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="pd-nav">
+    <a href="/" class="pd-brand"><i class="fas fa-crown" style="color:#c9a45c;"></i> Yiğit <span>Narin</span></a>
+    <a href="/#portfolio" class="pd-back"><i class="fas fa-arrow-left"></i> Tüm Projeler</a>
+  </nav>
+
+  <main class="pd-wrap">
+    <div class="pd-breadcrumb">
+      <a href="/">Ana Sayfa</a> <span>/</span>
+      <a href="/#portfolio">Prestij Projeleri</a> <span>/</span>
+      <span style="color:#ead7ad;">{{ project.name }}</span>
+    </div>
+
+    <section class="pd-hero">
+      <div class="pd-media">
+        <img src="{{ project.thumbnail or project.image or '/static/images/hero_bg.jpg' }}"
+             alt="{{ project.name }} Ankara Gayrimenkul Projesi"
+             onerror="this.src='/static/images/hero_bg.jpg'" />
+        <div class="pd-media-badges">
+          {% if project.is_launch %}<span class="pd-badge gold">✦ Lansman Projesi</span>{% endif %}
+          {% if project.has_presentation %}<span class="pd-badge"><i class="fas fa-file-pdf"></i> Sunum Aktif</span>{% endif %}
+          {% if project.has_video %}<span class="pd-badge"><i class="fas fa-play"></i> Video</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="pd-info">
+        <div>
+          <span class="pd-eyebrow">Coldwell Banker CB VIP • Yetki Belgesi 0602339</span>
+          <h1 class="pd-title">{{ project.name }}</h1>
+          <div class="pd-loc"><i class="fas fa-location-dot"></i> {{ project.location_full or project.location or 'Ankara' }}</div>
+        </div>
+
+        <div class="pd-price-box">
+          <div class="pd-price-lbl">Güncel Fiyat Aralığı</div>
+          <div class="pd-price-val">{{ project.price_display or project.price or 'Fiyat Sorunuz' }}</div>
+        </div>
+
+        <p class="pd-desc">{{ project.description }}</p>
+
+        <div class="pd-cta-grid">
+          <a class="pd-btn pd-btn-wa" target="_blank" rel="noopener"
+             href="https://wa.me/905324514008?text={{ ('Merhaba Yiğit Bey, ' ~ project.name ~ ' projesi hakkında güncel fiyat listesi ve randevu bilgisi alabilir miyim?') | urlencode }}">
+            <i class="fab fa-whatsapp"></i> WhatsApp Bilgi Al
+          </a>
+          {% if project.drive_pdf_preview %}
+          <a class="pd-btn pd-btn-gold" target="_blank" rel="noopener" href="{{ project.drive_pdf_preview }}">
+            <i class="fas fa-file-pdf"></i> Sunum Dosyasını Aç
+          </a>
+          {% else %}
+          <a class="pd-btn pd-btn-gold" href="/#contact">
+            <i class="fas fa-calendar-check"></i> Yer Gösterme Randevusu
+          </a>
+          {% endif %}
+          {% if project.drive_video_preview %}
+          <a class="pd-btn pd-btn-ghost" target="_blank" rel="noopener" href="{{ project.drive_video_preview }}">
+            <i class="fas fa-play-circle"></i> Tanıtım Videosu
+          </a>
+          {% endif %}
+          <a class="pd-btn pd-btn-ghost" href="/#portfolio">
+            <i class="fas fa-scale-balanced"></i> Projeleri Karşılaştır
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-section pd-specs">
+      <div class="pd-spec">
+        <div class="pd-spec-k">Konum / Aks</div>
+        <div class="pd-spec-v">{{ project.ilce or project.location or 'Ankara' }}</div>
+      </div>
+      <div class="pd-spec">
+        <div class="pd-spec-k">Tip / Kapsam</div>
+        <div class="pd-spec-v">{{ project.room_info or 'Lansman Projesi' }}</div>
+      </div>
+      <div class="pd-spec">
+        <div class="pd-spec-k">Ada / Parsel</div>
+        <div class="pd-spec-v">{% if project.ada_no %}{{ project.ada_no }} / {{ project.parsel_no or '-' }}{% else %}Danışmandan Teyitli{% endif %}</div>
+      </div>
+      <div class="pd-spec">
+        <div class="pd-spec-k">Kategori</div>
+        <div class="pd-spec-v" style="font-size:14.5px;">{{ project.category or 'Markalı Konut' }}</div>
+      </div>
+    </section>
+
+    <!-- Built-in Payment / ROI Simulator -->
+    <section class="pd-section pd-sim">
+      <span class="pd-eyebrow">İnteraktif Yatırım Aracı</span>
+      <h2>Peşinat, Taksit &amp; Amortisman Simülatörü</h2>
+      <p style="margin:0;color:var(--muted);font-size:13.5px;">Proje bütçenize göre örnek peşinat, aylık ödeme ve tahmini kira getirisi senaryosunu anlık hesaplayın.</p>
+      <div class="pd-sim-grid">
+        <div>
+          <div class="pd-field">
+            <label><span>Hedef Fiyat</span><strong id="pdPriceLbl">₺0</strong></label>
+            <input type="range" id="pdPriceRange" min="1500000" max="25000000" step="100000" value="{{ project.price_numeric if project.price_numeric and project.price_numeric >= 1500000 else 4500000 }}" />
+          </div>
+          <div class="pd-field">
+            <label><span>Peşinat Oranı</span><strong id="pdDownLbl">%40</strong></label>
+            <input type="range" id="pdDownRange" min="20" max="80" step="5" value="40" />
+          </div>
+          <div class="pd-field">
+            <label><span>Vade Süresi</span><strong id="pdTermLbl">36 Ay</strong></label>
+            <input type="range" id="pdTermRange" min="12" max="120" step="6" value="36" />
+          </div>
+        </div>
+        <div class="pd-sim-res">
+          <div class="pd-kpi"><small>Peşinat Tutarı</small><strong id="pdDownVal">—</strong></div>
+          <div class="pd-kpi"><small>Kalan Finansman</small><strong id="pdRemVal">—</strong></div>
+          <div class="pd-kpi"><small>Tahmini Aylık Taksit*</small><strong id="pdMonthlyVal">—</strong></div>
+          <div class="pd-kpi"><small>Tahmini Kira Getirisi / Ay</small><strong id="pdRentVal" style="color:#34d399;">—</strong></div>
+        </div>
+      </div>
+      <p style="margin:12px 0 0;font-size:11.5px;color:#64748b;">*Gösterge niteliğindedir; kesin ödeme planı ve güncel kampanya oranları için danışmanınızla teyit ediniz.</p>
+    </section>
+
+    {% if related_projects %}
+    <section class="pd-section">
+      <h2 style="font-family:'Playfair Display',serif;font-size:22px;margin:0;">İlginizi Çekebilecek Diğer Projeler</h2>
+      <div class="pd-related-grid">
+        {% for rp in related_projects %}
+        <a class="pd-rel-card" href="/proje/{{ rp.slug }}">
+          <img src="{{ rp.thumbnail or rp.image or '/static/images/hero_bg.jpg' }}" alt="{{ rp.name }}" onerror="this.src='/static/images/hero_bg.jpg'" />
+          <div class="pd-rel-body">
+            <h3>{{ rp.name }}</h3>
+            <p>{{ rp.price_display or 'Fiyat Sorunuz' }}</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <footer class="pd-foot">
+      <span>© 2026 Yiğit Narin — Coldwell Banker CB VIP Ankara • Yetki Belgesi: 0602339</span>
+      <a href="/" style="color:var(--gold-light);">yigitnarin.com</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const pEl = document.getElementById('pdPriceRange');
+      const dEl = document.getElementById('pdDownRange');
+      const tEl = document.getElementById('pdTermRange');
+      const fmt = (n) => '₺' + Math.round(n).toLocaleString('tr-TR');
+      function calc() {
+        const price = Number(pEl.value);
+        const downPct = Number(dEl.value);
+        const months = Number(tEl.value);
+        const down = price * (downPct / 100);
+        const rem = Math.max(0, price - down);
+        const monthly = months > 0 ? rem / months : 0;
+        const estRent = price / 165; // ~13.8 yıl Ankara prestij aksı ortalaması
+        document.getElementById('pdPriceLbl').textContent = fmt(price);
+        document.getElementById('pdDownLbl').textContent = '%' + downPct;
+        document.getElementById('pdTermLbl').textContent = months + ' Ay';
+        document.getElementById('pdDownVal').textContent = fmt(down);
+        document.getElementById('pdRemVal').textContent = fmt(rem);
+        document.getElementById('pdMonthlyVal').textContent = fmt(monthly);
+        document.getElementById('pdRentVal').textContent = fmt(estRent);
+      }
+      [pEl, dEl, tEl].forEach((el) => el && el.addEventListener('input', calc));
+      calc();
+    })();
+  </script>
+</body>
+</html>

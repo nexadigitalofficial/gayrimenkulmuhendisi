@@ -409,7 +409,7 @@ def _refresh_drive_previews(live_entries=None):
                 "location": "Ankara",
                 "location_full": "Ankara",
                 "il": "Ankara",
-                "ilce": "",
+                "ilce": infer_district_from_name(folder),
                 "mahalle": "",
                 "room_info": "Lansman Projesi",
                 "category": "Markalı Konut & Yatırım Projesi",
@@ -443,6 +443,65 @@ def drive_loop(interval=DEFAULT_INTERVAL):
         except Exception as e:
             logger.warning("drive_loop: %s", e)
         time.sleep(interval)
+
+
+def normalize_tr_price(raw_val, context_text=""):
+    """Normalize Turkish real estate price strings including Excel x1,000 shorthand.
+
+    Examples:
+      '3.450.000 TL' -> 3450000
+      '3.450 ₺' (with unit context like 1+1/2+1/fiyat listesi) -> 3450000
+      '8.150' (when 500 <= val <= 45000 in residential Excel) -> 8150000
+    """
+    if raw_val is None:
+        return 0
+    s = str(raw_val).upper()
+    s = re.sub(r'(TL|TRY|₺|\s)', '', s)
+    if not s:
+        return 0
+    # Strip decimal kurus if present (e.g. 3.450.000,00)
+    if ',' in s and '.' in s:
+        s = s.split(',')[0]
+    elif ',' in s and len(s.split(',')[-1]) in (1, 2):
+        s = s.split(',')[0]
+    digits = re.sub(r'[^\d]', '', s)
+    if not digits:
+        return 0
+    val = int(digits)
+    # Auto-scale x1,000 shorthand used in developer Excel sheets (e.g. 3.450 -> 3.450.000)
+    if 500 <= val <= 45000:
+        ctx = str(context_text).lower()
+        has_real_estate_ctx = any(k in ctx for k in (
+            '1+1', '2+1', '3+1', '4+1', '5+1', 'villa', 'daire', 'konut',
+            'fiyat', 'liste', 'satis', 'satış', 'blok', 'peşin', 'pesin', 'lansman',
+        ))
+        if has_real_estate_ctx or not ctx:
+            val *= 1000
+    return val if val >= 250000 else 0
+
+
+def infer_district_from_name(name):
+    """Infer known Ankara district/corridor from project folder title."""
+    u = str(name or "").upper()
+    mapping = [
+        (("İNCEK", "INCEK"), "İncek / Gölbaşı"),
+        (("ÇAKIRLAR", "CAKIRLAR"), "Yenimahalle"),
+        (("BEYTEPE",), "Çankaya / Beytepe"),
+        (("ÇAYYOLU", "CAYYOLU", "YAŞAMKENT", "YASAMKENT", "ALACAATLI", "ÜMITKÖY", "UMITKOY"), "Çankaya / Çayyolu"),
+        (("BİLKENT", "BILKENT"), "Çankaya / Bilkent"),
+        (("ÇANKAYA", "CANKAYA", "GOP", "CİNNAH", "CINNAH", "ORAN"), "Çankaya"),
+        (("GÖLBAŞI", "GOLBASI"), "Gölbaşı"),
+        (("ETİMESGUT", "ETIMESGUT", "BAĞLICA", "BAGLICA", "ERYAMAN", "YUKARIYURTÇU"), "Etimesgut"),
+        (("KAZAN", "SARAY", "KAHRAMANKAZAN"), "Kahramankazan"),
+        (("SİNCAN", "SINCAN"), "Sincan"),
+        (("KEÇİÖREN", "KECIOREN"), "Keçiören"),
+        (("MAMAK",), "Mamak"),
+        (("PURSAKLAR",), "Pursaklar"),
+    ]
+    for keys, label in mapping:
+        if any(k in u for k in keys):
+            return label
+    return ""
 
 
 def set_folder_url(url):

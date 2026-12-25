@@ -10186,6 +10186,7 @@
   }
 
 </style>
+{% include "partials/_json_ld_schema.html" %}
 </head>
 <body>
   <!-- Top Announcement Bar -->
@@ -10304,6 +10305,7 @@
   <link rel="stylesheet" href="/static/css/nexa-nextgen.css?v=1" />
   <link rel="stylesheet" href="/static/css/nexa-ecosystem.css?v=1" />
   <link rel="stylesheet" href="/static/css/nexa-mobile.css?v=3" />
+  <link rel="stylesheet" href="/static/css/nexa-conversion.css?v=1" />
 
   <!-- Progress Bar -->
   <div class="progress-bar" id="progressBar"></div>
@@ -14070,7 +14072,7 @@
         title: "TCMB Konut Fiyat Endeksi (KFE) Güncel Raporu Açıklandı",
         summary: "Merkez Bankası verilerine göre Türkiye genelinde ve Ankara'da konut fiyat endeksi yıllık reel bazda dengelenme sürecini sürdürüyor.",
         content: "Türkiye Cumhuriyet Merkez Bankası (TCMB) tarafından yayımlanan Konut Fiyat Endeksi (KFE) verilerine göre, konut fiyatları nominal bazda artış eğilimini sürdürürken reel fiyat dinamiklerinde dengelenme göze çarpmaktadır. Ankara genelinde yıllık artış oranı dengeli bir patikada seyrederken, lüks konut segmenti ve yeni nesil konut projelerinde enflasyon üzeri reel getiri korunmaktadır.",
-        image: "https://images.unsplash.com/photo-1541888946425-d0fbb186156a?auto=format&fit=crop&w=800&q=80",
+        image: "/static/images/hero_bg.jpg",
         category: "Finans & Kredi",
         readTime: "3 dk",
         quality_score: 95,
@@ -14158,7 +14160,7 @@
       'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80', // Executive Banking Suite
       'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=800&q=80', // Sustainable Living
       'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=800&q=80', // Penthouse Architecture
-      'https://images.unsplash.com/photo-1541888946425-d0fbb186156a?auto=format&fit=crop&w=800&q=80', // Infrastructure & Engineering
+      '/static/images/hero_bg.jpg', // Infrastructure & Engineering
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'  // Luxury Interior
     ];
 
@@ -16867,7 +16869,7 @@
 
           <!-- Danışman Deck -->
           <div id="nxp-m-agent">
-            <img src="https://media.cb.com.tr/OfficeUserImages/4979/Yig-it-Bey1_3S207WHO46_295X350.png"
+            <img src="/static/yigit_narin_portrait.png"
                  alt="Yiğit Narin"
                  onerror="this.src='/static/yigit_narin_portrait.png'">
             <div>
@@ -21367,5 +21369,6 @@ ${src.length ? `
 
   <script src="/static/js/nexa-nextgen.js?v=1" defer></script>
   <script src="/static/js/nexa-ecosystem.js?v=1" defer></script>
+  <script src="/static/js/nexa-conversion.js?v=1" defer></script>
 </body>
 </html>
