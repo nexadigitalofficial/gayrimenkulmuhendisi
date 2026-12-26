@@ -11640,6 +11640,18 @@ def proje_detay(slug):
     )
 
 
+@app.route("/api/team-links")
+def api_team_links():
+    """Return Coldwell Banker VIP /ekibimiz advisor listing links (cache-first, optional ?live=1)."""
+    try:
+        import nexa_team_extractor
+        force_live = request.args.get("live", "").lower() in ("1", "true", "yes")
+        data = nexa_team_extractor.get_team_links(force_live=force_live)
+        return jsonify(data)
+    except Exception as e:
+        return jsonify({"error": str(e), "advisors": []}), 500
+
+
 @app.route("/bolge/<slug>")
 def bolge_rehberi(slug):
     """SEO-crawlable Ankara district landing pages."""
