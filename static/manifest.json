@@ -1,25 +1,67 @@
 {
-  "name": "Gayrimenkul Mühendisi | Yiğit Narin CB VIP",
+  "id": "/?source=pwa",
+  "name": "Yiğit Narin — Ankara Gayrimenkul & CB VIP",
   "short_name": "Yiğit Narin",
-  "description": "Ankara Gayrimenkul, Portföy & AI Piyasa İstihbarat Platformu",
-  "start_url": "/",
+  "description": "Ankara Prestij Projeleri, İnteraktif Harita, ROI Simülatörü ve VIP Portföy Uygulaması",
+  "lang": "tr-TR",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#070D18",
-  "theme_color": "#070D18",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#060A13",
+  "theme_color": "#060A13",
   "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "categories": ["business", "finance", "lifestyle"],
   "icons": [
     {
-      "src": "https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png",
+      "src": "/static/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "https://i.ibb.co/ksPFvjCt/Yigit-Bey1.png",
+      "src": "/static/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Prestij Projeleri",
+      "short_name": "Projeler",
+      "description": "40 güncel Ankara lansman projesini keşfet",
+      "url": "/#portfolio",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "İnteraktif Harita",
+      "short_name": "Harita",
+      "description": "Ankara prestij koridorlarını haritada gör",
+      "url": "/#harita",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Ücretsiz Değerleme",
+      "short_name": "Değerleme",
+      "description": "3 adımda ücretsiz ekspertiz & değerleme talep et",
+      "url": "/#contact",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Piyasa İstihbaratı",
+      "short_name": "İstihbarat",
+      "description": "Güncel Ankara gayrimenkul analizleri",
+      "url": "/haberler",
+      "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
