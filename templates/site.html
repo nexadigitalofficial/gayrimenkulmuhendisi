@@ -10186,7 +10186,69 @@
   }
 
 </style>
-{% include "partials/_json_ld_schema.html" %}
+<!-- NEXA SEO Structured Data (JSON-LD: RealEstateAgent + WebSite + FAQPage) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "name": "Yiğit Narin — Coldwell Banker CB VIP Ankara",
+      "alternateName": "Gayrimenkul Mühendisi",
+      "url": "https://yigitnarin.com/",
+      "image": "https://yigitnarin.com/static/yigit_narin_portrait.png",
+      "telephone": "+905324514008",
+      "areaServed": [
+        { "@type": "City", "name": "Ankara" },
+        { "@type": "Place", "name": "Çankaya" },
+        { "@type": "Place", "name": "Beytepe" },
+        { "@type": "Place", "name": "İncek" },
+        { "@type": "Place", "name": "Çayyolu" },
+        { "@type": "Place", "name": "Gölbaşı" },
+        { "@type": "Place", "name": "Kahramankazan" }
+      ],
+      "sameAs": [
+        "https://www.cb.com.tr/danismanlar/yigit-narin-23339"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Yiğit Narin | Ankara Gayrimenkul & VIP Portföy Danışmanlığı",
+      "url": "https://yigitnarin.com/",
+      "inLanguage": "tr-TR"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ankara'da devam eden lansman projelerine nasıl ulaşabilirim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yiğit Narin Coldwell Banker CB VIP portföyündeki tüm güncel Ankara lansman projelerini, fiyat aralıklarını ve resmi PDF sunumlarını yigitnarin.com üzerinden inceleyebilir ve WhatsApp ile doğrudan randevu alabilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yetki Belgesi numaranız nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tüm gayrimenkul aracılık faaliyetleri 0602339 numaralı Taşınmaz Ticareti Yetki Belgesi kapsamında Coldwell Banker CB VIP Ankara güvencesiyle yürütülmektedir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ücretsiz gayrimenkul değerleme ve yatırım analizi yapıyor musunuz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Çankaya, Beytepe, İncek, Çayyolu, Gölbaşı ve Kazan-Saray bölgelerinde ücretsiz emsal değerleme, kira amortisman hesabı ve kişiselleştirilmiş yatırım raporu sunulmaktadır."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <!-- Top Announcement Bar -->
@@ -21370,7 +21432,7 @@ ${src.length ? `
 
   <script src="/static/js/nexa-nextgen.js?v=1" defer></script>
   <script src="/static/js/nexa-ecosystem.js?v=1" defer></script>
-  <script src="/static/js/nexa-conversion.js?v=1" defer></script>
+  <script src="/static/js/nexa-conversion.js?v=2" defer></script>
   <script src="/static/js/nexa-app-shell.js?v=1" defer></script>
 </body>
 </html>

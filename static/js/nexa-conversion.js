@@ -56,8 +56,14 @@
       if (pill.dataset.nxSynced) return;
       pill.dataset.nxSynced = '1';
       pill.addEventListener('click', () => {
-        const label = (pill.textContent || '').toLowerCase();
-        const found = CORRIDOR_KEYWORDS.find((c) => label.includes(c.match));
+        const label = (pill.textContent || '')
+          .toLocaleLowerCase('tr-TR')
+          .replace(/i\u0307/g, 'i')
+          .replace(/ı/g, 'i');
+        const found = CORRIDOR_KEYWORDS.find((c) => {
+          const m = c.match.toLocaleLowerCase('tr-TR').replace(/i\u0307/g, 'i').replace(/ı/g, 'i');
+          return label.includes(m);
+        });
         const input = document.getElementById('ecoQuickSearch');
         if (!found || !input) return;
         input.value = found.query;
