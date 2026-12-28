@@ -3,8 +3,8 @@
 //   - Core static CSS/JS/icons/portrait: Cache-First (instant 0ms repeat load)
 //   - Project data JSON/API: Stale-While-Revalidate (works offline + stays fresh)
 //   - HTML navigations: Network-First with cached fallback
-const CACHE_NAME = 'nexa-app-shell-v4';
-const DATA_CACHE = 'nexa-app-data-v4';
+const CACHE_NAME = 'nexa-app-shell-v5';
+const DATA_CACHE = 'nexa-app-data-v5';
 
 const CORE_ASSETS = [
   '/',
@@ -19,6 +19,7 @@ const CORE_ASSETS = [
   '/static/js/nexa-ecosystem.js?v=1',
   '/static/js/nexa-conversion.js?v=2',
   '/static/js/nexa-app-shell.js?v=1',
+  '/static/js/nexa-office-scanner.js?v=1',
   '/static/icons/icon-192.png',
   '/static/yigit_narin_portrait.png',
   '/static/data/projects_map.json'
