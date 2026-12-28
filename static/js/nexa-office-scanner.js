@@ -18,10 +18,10 @@
     overlay.innerHTML = `
       <div class="nx-conv-modal" role="dialog" aria-modal="true" aria-label="Ofis Tara" style="max-width:640px;">
         <button type="button" class="nx-conv-close" id="nxOfisClose" aria-label="Kapat">×</button>
-        <span class="nx-conv-eyebrow">NEXA.OS • PageSpeed JSON + Profil ID + Çoklu Sayfa</span>
+        <span class="nx-conv-eyebrow">NEXA.OS • Chromium → PageSpeed Fallback • Çoklu Sayfa</span>
         <h3 class="nx-conv-title">Ofis Tara <span style="color:#c9a45c;font-size:15px;font-weight:600;">(x Danışman × y İlan)</span></h3>
         <p style="margin:0 0 14px;color:#94a3b8;font-size:12.5px;line-height:1.5;">
-          Ofis veya <code>/ekibimiz</code> linkini girin; sistem tüm danışman <code>userId</code> &amp; profil numaralarını çıkarıp her danışmanın 1, 2, 3… tüm sayfalarını ve mağaza farkını tarayarak tekil ilan linklerini toplar.
+          Ofis veya <code>/ekibimiz</code> linkini girin; sistem önce <strong>Chromium</strong> ile tüm danışmanları (fotoğrafsızlar dahil) okur, engel çıkarsa otomatik <strong>PageSpeed JSON</strong> + profil ID + mağaza fark taramasına düşer.
         </p>
 
         <div class="nx-conv-field">
