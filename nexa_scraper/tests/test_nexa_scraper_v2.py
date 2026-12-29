@@ -311,3 +311,77 @@ def test_fastapi_control_panel_and_dashboards(tmp_path: Path):
     dash = client.get("/dashboard")
     assert dash.status_code == 200
     assert "NEXA Scraper V2" in dash.text
+
+
+# 12. Dynamic JS XHR/fetch network listener & JSON extraction
+def test_dynamic_js_network_listener(tmp_path: Path):
+    import json as _json
+    from app.engines.network_listener import DynamicNetworkListener, extract_records_from_json_payloads
+
+    class _FakeReq:
+        def __init__(self, rtype: str):
+            self.resource_type = rtype
+
+    class _FakeResp:
+        def __init__(self, url: str, status: int, rtype: str, ctype: str, data: dict):
+            self.url = url
+            self.status = status
+            self.request = _FakeReq(rtype)
+            self.headers = {"content-type": ctype}
+            self._body = _json.dumps(data).encode("utf-8")
+
+        async def body(self):
+            return self._body
+
+    listener = DynamicNetworkListener()
+    # Valid XHR JSON response should be captured
+    asyncio.run(
+        listener.handle_response(
+            _FakeResp(
+                "https://spa.example.com/api/advisors",
+                200,
+                "fetch",
+                "application/json; charset=utf-8",
+                {
+                    "data": {
+                        "advisors": [
+                            {
+                                "fullName": "Mert Kaya",
+                                "jobTitle": "Luxury Advisor",
+                                "profileUrl": "/team/mert-kaya",
+                                "avatarUrl": "/img/mert.png",
+                                "businessEmail": "mert@example.com",
+                                "businessPhone": "05321112233",
+                            }
+                        ]
+                    }
+                },
+            )
+        )
+    )
+    # Telemetry/captcha URL should be ignored
+    asyncio.run(
+        listener.handle_response(
+            _FakeResp("https://www.google.com/recaptcha/api2/reload", 200, "xhr", "application/json", {"token": "x"})
+        )
+    )
+    assert len(listener.captured) == 1
+
+    # End-to-end orchestrator merge from captured_json even when HTML shell is empty!
+    async def spa_json_engine(url: str):
+        return EngineResult(
+            engine_name="playwright",
+            url=url,
+            status_code=200,
+            html="<html><body><div id='root'></div></body></html>",
+            rendered_js=True,
+            captured_json=listener.as_dicts(),
+        )
+
+    orch = _make_orchestrator(tmp_path, {"playwright": StubEngine("playwright", True, spa_json_engine)})
+    res = asyncio.run(orch.run_job("https://spa.example.com/team", require_js=True))
+    assert res["job"]["status"] == "completed"
+    assert res["inserted"] == 1
+    assert res["profiles"][0]["full_name"] == "Mert Kaya"
+    assert res["profiles"][0]["business_phone"] == "+905321112233"
+

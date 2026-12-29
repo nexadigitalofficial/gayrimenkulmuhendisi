@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Dict
+from typing import Any, Dict, List
 
 
 class EngineUnavailableError(RuntimeError):
@@ -22,6 +22,7 @@ class EngineResult:
     headers: Dict[str, str] = field(default_factory=dict)
     rendered_js: bool = False
     elapsed_ms: float = 0.0
+    captured_json: List[Dict[str, Any]] = field(default_factory=list)
 
 
 class BaseExtractionEngine(ABC):

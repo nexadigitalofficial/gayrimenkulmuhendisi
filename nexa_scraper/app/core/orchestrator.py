@@ -21,6 +21,7 @@ from app.engines.base import BaseExtractionEngine
 from app.engines.browserless_engine import BrowserlessEngine
 from app.engines.firecrawl_engine import FirecrawlEngine
 from app.engines.httpx_engine import HttpxEngine
+from app.engines.network_listener import extract_records_from_json_payloads
 from app.engines.playwright_engine import PlaywrightEngine
 from app.engines.scrapy_engine import ScrapyEngine
 from app.engines.selenium_engine import SeleniumEngine
@@ -118,8 +119,18 @@ class ScraperOrchestrator:
             results.append(hc)
         return results
 
-    def _process_and_persist_html(self, job_id: str, url: str, domain: str, html: str, engine_name: str) -> Dict[str, Any]:
+    def _process_and_persist_html(
+        self,
+        job_id: str,
+        url: str,
+        domain: str,
+        html: str,
+        engine_name: str,
+        captured_json: Optional[List[Dict[str, Any]]] = None,
+    ) -> Dict[str, Any]:
         raw_records = self.parser.parse(html, base_url=url)
+        if captured_json:
+            raw_records.extend(extract_records_from_json_payloads(captured_json, base_url=url))
         normalized = [self.normalizer.normalize(r, source_domain=domain) for r in raw_records]
         valid, rejected = self.validator.validate_batch(normalized)
         inserted, duplicates = self.repo.save_profiles(job_id, valid)
@@ -295,7 +306,14 @@ class ScraperOrchestrator:
 
         # 8. Extract, normalize, validate, deduplicate, and persist
         assert outcome.result is not None
-        return self._process_and_persist_html(jid, url, domain, outcome.result.html, outcome.engine_name)
+        return self._process_and_persist_html(
+            jid,
+            url,
+            domain,
+            outcome.result.html,
+            outcome.engine_name,
+            captured_json=outcome.result.captured_json,
+        )
 
     async def resume_after_verification(
         self,

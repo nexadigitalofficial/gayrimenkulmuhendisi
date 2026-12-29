@@ -5,6 +5,7 @@ import time
 from typing import Dict
 
 from app.engines.base import BaseExtractionEngine, EngineResult, EngineUnavailableError, TransientEngineError
+from app.engines.network_listener import DynamicNetworkListener
 
 
 class PlaywrightEngine(BaseExtractionEngine):
@@ -31,6 +32,7 @@ class PlaywrightEngine(BaseExtractionEngine):
 
         from playwright.async_api import async_playwright  # type: ignore
 
+        listener = DynamicNetworkListener()
         t0 = time.perf_counter()
         try:
             async with async_playwright() as p:
@@ -41,6 +43,7 @@ class PlaywrightEngine(BaseExtractionEngine):
                         viewport={"width": 1366, "height": 900},
                     )
                     page = await context.new_page()
+                    listener.attach(page)
                     resp = await page.goto(url, wait_until="networkidle", timeout=int(timeout_s * 1000))
                     status = resp.status if resp else 200
                     headers = dict(resp.headers) if resp else {}
@@ -63,6 +66,7 @@ class PlaywrightEngine(BaseExtractionEngine):
             headers=headers,
             rendered_js=True,
             elapsed_ms=round(elapsed, 2),
+            captured_json=listener.as_dicts(),
         )
 
     async def health_check(self) -> Dict[str, object]:
