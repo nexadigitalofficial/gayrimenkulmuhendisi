@@ -1,0 +1,457 @@
+/* ==========================================================================
+   NEXA CINEMATIC LUXURY LAYER v1 ("Ağırbaşlı Kurumsal Sinematik")
+   - Cross-Document View Transitions (@view-transition)
+   - Champagne-Gold Hairline Scroll Progress
+   - Subtle Liquid Glass & Spotlight Border (Desktop, Restrained)
+   - Tabular Numerals for Institutional Financial Precision
+   - MapLibre GL JS 3D Ankara Architectural Map & Mode Toggle
+   - Full prefers-reduced-motion & Mobile Guardrails
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* Top 2px Champagne-Gold Reading Progress Hairline */
+#nexaScrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #9e7b36 0%, #d4af6a 55%, #f4e2ba 100%);
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.92;
+  will-change: transform;
+}
+
+/* Institutional Numeric Alignment (Prices, m2, KPIs never jump) */
+.nx-price,
+.card-price,
+.nx-eco-price,
+.nxa-stat-num,
+.kpi-val,
+.ntm-card-val,
+[data-price-try] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined Liquid Glass Header Polish (Restrained, High-Contrast) */
+@media (min-width: 1024px) {
+  .nxa-nav-island,
+  .navbar.scrolled {
+    backdrop-filter: saturate(165%) blur(18px);
+    -webkit-backdrop-filter: saturate(165%) blur(18px);
+  }
+}
+
+/* Subtle Architectural Spotlight Border on Luxury Cards (Desktop Hover Only) */
+@media (hover: hover) and (pointer: fine) {
+  .nxa-service-card,
+  .nx-eco-card,
+  .ntm-card,
+  .card.nx-spotlight-ready {
+    position: relative;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.38s ease,
+                box-shadow 0.38s ease;
+  }
+
+  .nxa-service-card::after,
+  .nx-eco-card::after,
+  .ntm-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      280px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
+      rgba(212, 175, 106, 0.42),
+      transparent 65%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .nxa-service-card:hover::after,
+  .nx-eco-card:hover::after,
+  .ntm-card:hover::after {
+    opacity: 1;
+  }
+
+  .nxa-service-card:hover,
+  .nx-eco-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(2, 6, 23, 0.42);
+  }
+}
+
+/* Restrained Editorial SplitText Mask Helper */
+.nx-split-line {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* ==========================================================================
+   3D ANKARA ARCHITECTURAL MAP (MapLibre GL JS + OpenFreeMap)
+   ========================================================================== */
+.nxa-map-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(212, 175, 106, 0.38);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nxa-map-mode-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.22s ease, color 0.22s ease;
+  white-space: nowrap;
+}
+
+.nxa-map-mode-btn.active {
+  background: linear-gradient(135deg, #d4af6a 0%, #a8823c 100%);
+  color: #070b14;
+  box-shadow: 0 2px 10px rgba(212, 175, 106, 0.28);
+}
+
+.nxa-map-mode-btn:not(.active):hover {
+  color: #f1f5f9;
+}
+
+#nexa3DMapShell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #070b14;
+  border: 1px solid rgba(212, 175, 106, 0.26);
+  display: none;
+}
+
+#nexa3DMapShell.active {
+  display: block;
+}
+
+#nexa3DMapCanvas {
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+}
+
+/* Floating Architectural Camera Controls inside 3D Map */
+.nxa-3d-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.nxa-3d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 106, 0.42);
+  color: #ead7ad;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nxa-3d-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.nxa-3d-cam-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.nxa-3d-cam-btn:hover {
+  border-color: rgba(212, 175, 106, 0.65);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+/* Project vs Portfolio Filter Pills inside 3D HUD */
+.nxa-3d-filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 106, 0.35);
+}
+
+.nxa-3d-filter-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nxa-3d-filter-btn.active {
+  background: linear-gradient(135deg, #d4af6a, #a8823c);
+  color: #070b14;
+}
+
+.nxa-3d-filter-btn.is-port.active {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+}
+
+/* Rich Photo Cards on 3D Map — Distinct Portfolio vs Project Identity */
+.nxa-3d-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 12px;
+  background: rgba(10, 15, 28, 0.94);
+  color: #f8fafc;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.nxa-3d-card.is-portfolio {
+  border: 1.5px solid #10b981;
+}
+
+.nxa-3d-card.is-portfolio.is-satilik {
+  border-color: #38bdf8;
+}
+
+.nxa-3d-card.is-project {
+  border: 1.5px solid #d4af6a;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 24, 12, 0.94));
+}
+
+.nxa-3d-card:hover {
+  transform: translateY(-3px) scale(1.04);
+  z-index: 50;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+}
+
+.nxa-3d-card-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nxa-3d-card-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+
+.nxa-3d-card-badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nxa-3d-card.is-portfolio .nxa-3d-card-badge { color: #34d399; }
+.nxa-3d-card.is-portfolio.is-satilik .nxa-3d-card-badge { color: #38bdf8; }
+.nxa-3d-card.is-project .nxa-3d-card-badge { color: #d4af6a; }
+
+.nxa-3d-card-val {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.nxa-3d-pop-img {
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #1e293b;
+  display: block;
+}
+
+/* MapLibre Dark Luxury Popup */
+.maplibregl-popup-content {
+  background: rgba(10, 15, 28, 0.96) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(212, 175, 106, 0.45) !important;
+  border-radius: 14px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65) !important;
+  min-width: 230px;
+  font-family: inherit;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgba(10, 15, 28, 0.96) !important;
+  border-bottom-color: rgba(10, 15, 28, 0.96) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #94a3b8 !important;
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+}
+
+.nxa-3d-pop-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #d4af6a;
+  margin-bottom: 4px;
+}
+
+.nxa-3d-pop-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.nxa-3d-pop-meta {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.nxa-3d-pop-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.nxa-3d-pop-btn {
+  flex: 1;
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(135deg, #d4af6a, #a8823c);
+  color: #070b14;
+}
+
+.nxa-3d-pop-btn.sec {
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* MapLibre Dark Glass Controls & Attribution (zero white glare, zero FAB overlap) */
+.maplibregl-ctrl-attrib {
+  background: rgba(7, 11, 20, 0.72) !important;
+  color: #64748b !important;
+  border-radius: 8px !important;
+  font-size: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: #94a3b8 !important;
+}
+.maplibregl-ctrl-group {
+  background: rgba(10, 15, 28, 0.88) !important;
+  border: 1px solid rgba(212, 175, 106, 0.35) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+.maplibregl-ctrl-group button {
+  filter: invert(0.88);
+}
+
+/* Mobile Responsive Guardrails */
+@media (max-width: 768px) {
+  .nxa-map-mode-switch {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+  #nexa3DMapShell,
+  #nexa3DMapCanvas {
+    min-height: 400px;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  #nexaScrollProgress {
+    display: none;
+  }
+  .nxa-service-card,
+  .nx-eco-card,
+  .nxa-3d-pin {
+    transition: none !important;
+    transform: none !important;
+  }
+}
