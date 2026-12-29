@@ -1,0 +1,546 @@
+/* ══════════════════════════════════════════════════════════════════════════
+     NEXA MODULAR ARCHITECTURE • EXECUTIVE BENTO, DRAWERS & ELEVATOR HUD
+  ══════════════════════════════════════════════════════════════════════════ */
+  
+  .nxa-executive-bento-section .section-title {
+    color: #ffffff !important;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .nxa-executive-bento-section .section-subtitle {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 16px;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .nxa-executive-bento-section {
+    position: relative;
+    background: radial-gradient(circle at 50% 20%, rgba(15, 27, 55, 0.7) 0%, #030610 80%);
+    padding: 90px 0 100px 0;
+    overflow: hidden;
+  }
+  .nxa-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .nxa-bento-card {
+    position: relative;
+    background: rgba(10, 20, 42, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 24px;
+    padding: 32px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+  }
+  .nxa-bento-card:hover {
+    border-color: rgba(212, 175, 55, 0.55);
+    box-shadow: 0 20px 45px -10px rgba(212, 175, 55, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+  }
+  .nxa-bento-glow {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+    border-radius: 50%;
+  }
+  .nxa-bento-card-district { grid-column: span 7; }
+  .nxa-bento-card-roi { grid-column: span 5; }
+  .nxa-bento-card-market { grid-column: span 6; }
+  .nxa-bento-card-cinema { grid-column: span 6; }
+
+  .nxa-bento-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .nxa-bento-badge {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nxa-bento-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .nxa-bento-tag.live-pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+    border-color: rgba(74, 222, 128, 0.25);
+  }
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: nxaDotPulse 1.8s infinite;
+  }
+  @keyframes nxaDotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .nxa-bento-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.3px;
+  }
+  .nxa-bento-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0 0 22px 0;
+  }
+  .nxa-bento-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+  }
+  .nxa-bento-card-roi .nxa-bento-kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .nxa-bento-kpi-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .nxa-bento-kpi-item .kpi-val {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+  .nxa-bento-kpi-item .kpi-val.status-elite {
+    color: #fde047;
+    text-shadow: 0 0 10px rgba(253, 224, 71, 0.4);
+  }
+  .nxa-bento-kpi-item .kpi-lbl {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .nxa-bento-micro-stat {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .micro-stat-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nxa-bento-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nxa-bento-btn-primary {
+    flex: 1;
+    min-width: 220px;
+    background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
+    color: #030610;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    transition: all 0.25s ease;
+  }
+  .nxa-bento-btn-primary:hover {
+    background: linear-gradient(135deg, #fde047 0%, #d4af37 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+  }
+  .nxa-bento-btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #e5e7eb;
+    border-radius: 12px;
+    padding: 13px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+  }
+  .nxa-bento-btn-secondary:hover {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: var(--gold);
+    color: #ffffff;
+  }
+  .nxa-bento-link-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 13px 20px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+  }
+  .nxa-bento-link-btn:hover {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: var(--gold);
+    color: #fde047;
+  }
+
+  /* Inline Expandable Wrappers */
+  .nxa-modular-inline-wrap {
+    border-top: 2px dashed rgba(212, 175, 55, 0.3);
+    padding-top: 30px;
+    animation: nxaFadeSlideIn 0.4s ease forwards;
+  }
+  @keyframes nxaFadeSlideIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .nxa-inline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .nxa-inline-close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nxa-inline-close-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #ef4444;
+  }
+
+  /* Slide-Over Drawers */
+  .nxa-drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(3, 6, 16, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 99998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+  .nxa-drawer-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .nxa-slide-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 92%;
+    max-width: 1280px;
+    background: #060b18;
+    border-left: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.8);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+  .nxa-slide-drawer.active {
+    transform: translateX(0);
+  }
+  .nxa-drawer-header {
+    background: rgba(8, 14, 28, 0.95);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+  }
+  .nxa-drawer-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .nxa-drawer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #ffffff;
+    margin: 0;
+  }
+  .nxa-drawer-close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .nxa-drawer-close-btn:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold);
+    color: #fde047;
+  }
+  .nxa-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Master Executive Profile */
+  .nxa-master-profile-section {
+    padding: 90px 0;
+    position: relative;
+    background: #030610;
+  }
+  .nxa-master-profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .nxa-profile-main-photo-wrap {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    margin-bottom: 20px;
+  }
+  .nxa-profile-main-photo {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+  .nxa-profile-photo-badge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(3, 6, 16, 0.95) 0%, transparent 100%);
+    padding: 35px 24px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .badge-brand {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+  .badge-role {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .nxa-profile-sub-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .nxa-profile-sub-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 140px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .nxa-profile-sub-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sub-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(3, 6, 16, 0.85);
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    padding: 6px 10px;
+    text-align: center;
+  }
+  .nxa-profile-lead {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e5e7eb;
+    margin-bottom: 16px;
+  }
+  .nxa-profile-p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 26px;
+  }
+  .nxa-profile-tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .nxa-tech-card {
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .tech-icon {
+    font-size: 22px;
+    color: var(--gold);
+  }
+  .tech-body strong {
+    font-size: 13px;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 3px;
+    letter-spacing: 0.5px;
+  }
+  .tech-body span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+    display: block;
+  }
+  .nxa-profile-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .nxa-stat-box {
+    text-align: center;
+  }
+  .nxa-stat-box .stat-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1.2;
+  }
+  .nxa-stat-box .stat-lbl {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    display: block;
+  }
+
+  
+
+  /* Responsive Rules */
+  @media (max-width: 1100px) {
+    .nxa-bento-card-district,
+    .nxa-bento-card-roi,
+    .nxa-bento-card-market,
+    .nxa-bento-card-cinema {
+      grid-column: span 12;
+    }
+    .nxa-master-profile-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 991px) {
+    .nxa-slide-drawer {
+      width: 100%;
+    }
+    .nxa-bento-kpis {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .nxa-profile-tech-grid {
+      grid-template-columns: 1fr;
+    }
+  }

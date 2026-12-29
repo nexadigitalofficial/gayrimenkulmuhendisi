@@ -1,0 +1,147 @@
+#val-overlay {
+    display:none; position:fixed; inset:0; z-index:9999;
+    background:rgba(0,0,0,.82); backdrop-filter:blur(6px);
+    overflow-y:auto; padding:20px 0;
+  }
+  #val-overlay.open { display:flex; align-items:flex-start; justify-content:center; }
+  #val-modal {
+    background:#0d1117; color:#e6edf3; width:100%; max-width:760px;
+    border-radius:16px; border:1px solid #21262d; margin:auto; overflow:hidden;
+  }
+  .val-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 24px 16px; border-bottom:1px solid #21262d;
+    background:linear-gradient(135deg,#0d1117 0%,#161b22 100%);
+  }
+  .val-header h2 { margin:0; font-size:1.1rem; font-weight:600; color:#e6edf3; }
+  .val-badge {
+    font-size:.65rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    background:#00d4c833; color:#00d4c8; border:1px solid #00d4c855;
+    border-radius:12px; padding:3px 10px; margin-left:10px;
+  }
+  .val-close {
+    background:none; border:none; color:#8b949e; cursor:pointer; font-size:1.3rem;
+    line-height:1; padding:4px 8px; border-radius:6px; transition:background .15s;
+  }
+  .val-close:hover { background:#21262d; color:#e6edf3; }
+  .val-body { padding:24px; }
+  .val-loading {
+    display:flex; flex-direction:column; align-items:center; gap:16px;
+    padding:48px 24px; color:#8b949e; text-align:center;
+  }
+  .val-spinner {
+    width:44px; height:44px; border:3px solid #21262d;
+    border-top-color:#00d4c8; border-radius:50%;
+    animation:val-spin .8s linear infinite;
+  }
+  @keyframes val-spin { to { transform:rotate(360deg); } }
+  .val-loading-title { font-size:1rem; color:#e6edf3; font-weight:500; }
+  .val-loading-sub   { font-size:.85rem; color:#6e7681; max-width:320px; }
+  .val-section { margin-bottom:24px; }
+  .val-section-title {
+    font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:#6e7681; margin-bottom:12px; display:flex; align-items:center; gap:8px;
+  }
+  .val-section-title::after {
+    content: ""; flex:1; height:1px; background:#21262d;
+  }
+  .val-price-card {
+    background:#161b22; border:1px solid #21262d; border-radius:12px;
+    padding:20px 24px; display:grid;
+    grid-template-columns:1fr 1fr 1fr; gap:12px;
+  }
+  .val-price-item .label { font-size:.72rem; color:#6e7681; margin-bottom:4px; }
+  .val-price-item .value { font-size:1.05rem; font-weight:700; color:#e6edf3; }
+  .val-price-item.avg .value { color:#00d4c8; font-size:1.25rem; }
+  .val-sqm-row {
+    display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;
+  }
+  .val-sqm-chip {
+    background:#21262d; border-radius:8px; padding:6px 14px;
+    font-size:.8rem; color:#c9d1d9;
+  }
+  .val-score-row {
+    display:flex; align-items:center; gap:16px;
+    background:#161b22; border:1px solid #21262d; border-radius:12px;
+    padding:16px 20px;
+  }
+  .val-score-ring {
+    position:relative; width:56px; height:56px; flex-shrink:0;
+  }
+  .val-score-ring svg { width:56px; height:56px; transform:rotate(-90deg); }
+  .val-score-ring circle { fill:none; stroke-width:5; stroke-linecap:round; }
+  .val-score-num {
+    position:absolute; inset:0; display:flex; align-items:center;
+    justify-content:center; font-size:1rem; font-weight:700; color:#e6edf3;
+    transform:none; top:0; left:0;
+  }
+  .val-score-info .label { font-size:.8rem; color:#6e7681; }
+  .val-score-info .score-label { font-size:1rem; font-weight:600; color:#e6edf3; margin-bottom:4px; }
+  .val-score-info .reasoning   { font-size:.82rem; color:#8b949e; line-height:1.5; }
+  .val-trend-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    border-radius:20px; padding:4px 12px; font-size:.8rem; font-weight:600;
+    margin-bottom:12px;
+  }
+  .val-trend-badge.up   { background:#00d4c822; color:#00d4c8; }
+  .val-trend-badge.down { background:#f0624c22; color:#f0624c; }
+  .val-trend-badge.flat { background:#8b949e22; color:#8b949e; }
+  .val-pros-cons {
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  }
+  .val-list-card {
+    background:#161b22; border:1px solid #21262d; border-radius:10px;
+    padding:14px 16px;
+  }
+  .val-list-card .list-title {
+    font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .val-list-card.pros .list-title { color:#3fb950; }
+  .val-list-card.cons .list-title { color:#f0624c; }
+  .val-list-card ul { margin:0; padding:0; list-style:none; }
+  .val-list-card li { font-size:.83rem; color:#c9d1d9; padding:3px 0; display:flex; gap:8px; }
+  .val-list-card.pros li::before { content: "✓"; color:#3fb950; flex-shrink:0; }
+  .val-list-card.cons li::before { content: "✕"; color:#f0624c; flex-shrink:0; }
+  .val-factors { display:flex; flex-direction:column; gap:8px; }
+  .val-factor {
+    display:flex; align-items:flex-start; gap:12px;
+    background:#161b22; border:1px solid #21262d; border-radius:8px;
+    padding:10px 14px;
+  }
+  .val-factor-dot {
+    width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px;
+  }
+  .val-factor-dot.positive { background:#3fb950; }
+  .val-factor-dot.negative { background:#f0624c; }
+  .val-factor-dot.neutral  { background:#8b949e; }
+  .val-factor .f-name   { font-size:.85rem; font-weight:600; color:#e6edf3; }
+  .val-factor .f-detail { font-size:.8rem;  color:#8b949e; margin-top:2px; line-height:1.45; }
+  .val-sources { display:flex; flex-wrap:wrap; gap:8px; }
+  .val-source-chip {
+    background:#21262d; border:1px solid #30363d; border-radius:20px;
+    padding:4px 12px; font-size:.75rem; color:#8b949e;
+  }
+  .val-summary {
+    background:linear-gradient(135deg,#00d4c811,#00000000);
+    border:1px solid #00d4c833; border-radius:12px;
+    padding:16px 20px; font-size:.9rem; color:#c9d1d9; line-height:1.65;
+  }
+  .val-disclaimer {
+    font-size:.73rem; color:#484f58; text-align:center;
+    padding-top:16px; border-top:1px solid #21262d; margin-top:8px;
+  }
+  .val-tips { display:flex; flex-direction:column; gap:8px; }
+  .val-tip {
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:.83rem; color:#c9d1d9; line-height:1.5;
+  }
+  .val-tip::before {
+    content: "→"; color:#ff6b2b; flex-shrink:0; font-weight:700;
+  }
+  @media(max-width:600px){
+    .val-price-card { grid-template-columns:1fr 1fr; }
+    .val-pros-cons  { grid-template-columns:1fr; }
+    #val-modal { border-radius:12px 12px 0 0; margin-top:auto; }
+    #val-overlay { align-items:flex-end; padding:0; }
+  }

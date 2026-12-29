@@ -1,0 +1,95 @@
+.top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0a1628 0%, #1a2d4a 40%, #b8941f 70%, #d4af37 100%);
+      padding: 0;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 20px rgba(212,175,55,0.25);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      max-width: 1400px;
+      width: 100%;
+      padding: 0 40px;
+      justify-content: center;
+    }
+
+    .top-bar-text {
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar-text i {
+      color: var(--gold-light);
+      font-size: 12px;
+    }
+
+    .top-bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 20px;
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+    }
+
+    .top-bar-btn:hover {
+      background: rgba(255,255,255,0.25);
+      border-color: rgba(255,255,255,0.6);
+      transform: translateY(-1px);
+    }
+
+    .top-bar-btn .fa-arrow-right {
+      font-size: 11px;
+      transition: transform 0.3s;
+    }
+
+    .top-bar-btn:hover .fa-arrow-right {
+      transform: translateX(3px);
+    }
+
+    /* Nav wrapper'ı top bar kadar aşağı it */
+    .nav-wrapper {
+      top: 44px !important;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        display: none !important;
+      }
+      .nav-wrapper {
+        top: 0 !important;
+        background: rgba(7, 13, 24, 0.94) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important;
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      nav {
+        padding: 12px 20px !important;
+      }
+    }

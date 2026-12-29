@@ -6900,6 +6900,41 @@ _SAFE_JOB_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 MAX_CONCURRENT_JOBS = int(os.environ.get("NEXA_MAX_CONCURRENT_JOBS", "3"))
 _APP_BOOT_TS = time.time()
 
+from nexa_job_store import PersistentJobStore, SlidingWindowRateLimiter, cleanup_old_job_dirs
+import nexa_intelligence_engine as nexa_intel
+
+_JOB_STORE = PersistentJobStore(BASE_DIR / "data" / "nexa_jobs.db")
+_START_RATE_LIMITER = SlidingWindowRateLimiter(
+    max_requests=int(os.environ.get("NEXA_RATE_LIMIT_PER_HOUR", "12")),
+    window_seconds=3600,
+)
+try:
+    cleanup_old_job_dirs(BASE_DIR / "jobs", max_age_days=30)
+except Exception:
+    pass
+
+
+def _client_ip() -> str:
+    fwd = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    return fwd or request.remote_addr or "127.0.0.1"
+
+
+def _check_scan_auth(data: dict):
+    """Optional PIN/Token guard when NEXA_SCAN_AUTH_REQUIRED=1 is set in production."""
+    if os.environ.get("NEXA_SCAN_AUTH_REQUIRED", "0") != "1":
+        return True, ""
+    expected = (os.environ.get("NEXA_ADMIN_PIN") or "").strip()
+    if not expected:
+        return True, ""
+    provided = (
+        request.headers.get("X-NEXA-PIN")
+        or request.headers.get("Authorization", "").replace("Bearer ", "")
+        or str(data.get("pin") or "")
+    ).strip()
+    if provided != expected:
+        return False, "Yetkisiz tarama isteği: Geçerli NEXA PIN / Token gerekli."
+    return True, ""
+
 
 def _is_safe_job_id(job_id: str) -> bool:
     return bool(job_id and _SAFE_JOB_ID_RE.fullmatch(str(job_id)))
@@ -6942,15 +6977,71 @@ def _route_system_health():
         "active_jobs": active_jobs,
         "max_concurrent_jobs": MAX_CONCURRENT_JOBS,
         "total_jobs_in_memory": total_mem_jobs,
+        "job_store": _JOB_STORE.stats(),
+        "rate_limit_per_hour": _START_RATE_LIMITER.max_requests,
         "office_caches": cache_count,
         "pagespeed_key_configured": psi_configured,
         "office_crawler_ready": True,
+        "buy_score_ready": True,
+        "diff_radar_ready": True,
     })
+
+
+@app.route("/api/ai-buy-score", methods=["POST"])
+def _route_ai_buy_score():
+    """NEXA 0-100 Buy-Score & Automated Real-Estate Trap Detector."""
+    data = request.get_json(force=True, silent=True) or {}
+    if isinstance(data.get("listings"), list):
+        return jsonify(nexa_intel.score_listing_batch(data["listings"]))
+    if isinstance(data.get("listing"), dict):
+        return jsonify(nexa_intel.score_listing(data["listing"], median_net_unit=data.get("median_net_tl_m2")))
+    if isinstance(data, dict) and (data.get("title") or data.get("price")):
+        return jsonify(nexa_intel.score_listing(data, median_net_unit=data.get("median_net_tl_m2")))
+    return jsonify({"error": "Geçerli bir 'listing' veya 'listings' listesi gönderin."}), 400
+
+
+@app.route("/api/office-diff/record", methods=["POST"])
+def _route_office_diff_record():
+    """Record a new office snapshot and return price-drop / new / removed listings diff."""
+    data = request.get_json(force=True, silent=True) or {}
+    office_key = (data.get("office_key") or "").strip()
+    listings = data.get("listings")
+    if not office_key or not isinstance(listings, list):
+        return jsonify({"error": "'office_key' ve 'listings' listesi gerekli."}), 400
+    report = nexa_intel.record_and_diff_office_snapshot(
+        office_key=office_key,
+        current_listings=listings,
+        save=bool(data.get("save", True)),
+    )
+    return jsonify(report)
+
+
+@app.route("/api/office-diff/<office_key>")
+def _route_office_diff_get(office_key):
+    """Retrieve latest computed Price-Drop Diff Radar report for an office."""
+    if not _is_safe_job_id(office_key):
+        return jsonify({"error": "Geçersiz office_key"}), 400
+    report = nexa_intel.get_latest_office_diff(office_key)
+    if report is None:
+        return jsonify({"error": "Bu ofis için henüz diff kaydı yok."}), 404
+    return jsonify(report)
 
 
 @app.route("/api/start", methods=["POST"])
 def _route_start():
     data = request.get_json(force=True, silent=True) or {}
+
+    ok_auth, auth_err = _check_scan_auth(data)
+    if not ok_auth:
+        return jsonify({"error": auth_err}), 401
+
+    allowed, remaining, retry_after = _START_RATE_LIMITER.check_and_record(_client_ip())
+    if not allowed:
+        resp = jsonify({"error": f"Saatlik tarama limitine ulaşıldı. {retry_after} sn sonra tekrar deneyin."})
+        resp.status_code = 429
+        resp.headers["Retry-After"] = str(retry_after)
+        return resp
+
     job_type = data.get("job_type", "sahibinden")
 
     with JOBS_LOCK:
@@ -7017,11 +7108,15 @@ def _route_start():
     job = Job(job_id, job_type, params)
     with JOBS_LOCK:
         JOBS[job_id] = job
+    try:
+        _JOB_STORE.upsert(job_id, job_type, job.status, job.to_status_dict(0), target_url=params.get("url", ""))
+    except Exception:
+        pass
 
     t = threading.Thread(target=_run_pipeline, args=(job,), daemon=True)
     t.start()
 
-    return jsonify({"job_id": job_id})
+    return jsonify({"job_id": job_id, "rate_limit_remaining": remaining})
 
 
 @app.route("/api/office-links/<job_id>")
@@ -7049,7 +7144,20 @@ def _route_status(job_id):
         after = 0
     job = JOBS.get(job_id)
     if job is not None:
-        return jsonify(job.to_status_dict(after))
+        st_dict = job.to_status_dict(after)
+        try:
+            _JOB_STORE.upsert(job_id, job.job_type, job.status, job.to_status_dict(0), target_url=job.params.get("url", ""))
+        except Exception:
+            pass
+        return jsonify(st_dict)
+
+    # Persistent SQLite / Redis job store fallback
+    stored = _JOB_STORE.get(job_id)
+    if stored is not None:
+        all_logs = stored.get("all_logs") or stored.get("new_logs") or ""
+        stored["new_logs"] = all_logs[after:] if after < len(all_logs) else ""
+        stored["log_len"] = len(all_logs)
+        return jsonify(stored)
 
     # Multi-worker or server restart disk fallback
     status_file = BASE_DIR / "jobs" / job_id / "status.json"

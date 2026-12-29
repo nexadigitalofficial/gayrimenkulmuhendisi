@@ -1,0 +1,302 @@
+/* ============================================================
+       ÜCRETSİZ DEĞERLEME CTA — BÖLÜM STİLLERİ
+    ============================================================ */
+    .valuation-cta-section {
+      position: relative;
+      padding: 100px 40px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .valuation-cta-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0a1628 0%, #1a2d4a 40%, #0d1f38 70%, #0a1628 100%);
+      z-index: 0;
+    }
+
+    /* Dekoratif altın daireler */
+    .valuation-cta-bg::before,
+    .valuation-cta-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .valuation-cta-bg::before {
+      width: 600px; height: 600px;
+      top: -200px; right: -100px;
+      background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 65%);
+    }
+
+    .valuation-cta-bg::after {
+      width: 400px; height: 400px;
+      bottom: -150px; left: -100px;
+      background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 65%);
+    }
+
+    .valuation-cta-inner {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 70px;
+      align-items: center;
+    }
+
+    /* Sol: Metin */
+    .valuation-cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: rgba(212,175,55,0.15);
+      border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 50px;
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .valuation-cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 22px;
+      letter-spacing: -1px;
+    }
+
+    .valuation-cta-highlight {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .valuation-cta-desc {
+      color: var(--gray-light);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .valuation-cta-desc strong {
+      color: var(--gold-light);
+    }
+
+    .valuation-cta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .valuation-cta-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.85);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .valuation-cta-list li i {
+      color: var(--gold);
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Sağ: CTA Kutusu */
+    .valuation-cta-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 28px;
+      padding: 40px 36px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .valuation-cta-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4), 0 0 60px rgba(212,175,55,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .valuation-cta-box-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .valuation-cta-icon-wrap {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      color: var(--deep-navy);
+      margin: 0 auto 18px;
+      box-shadow: 0 8px 25px rgba(212,175,55,0.4);
+    }
+
+    .valuation-cta-box-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .valuation-cta-box-header p {
+      color: var(--gray-light);
+      font-size: 14px;
+    }
+
+    /* Butonlar */
+    .valuation-cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .valuation-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-family: 'Raleway', sans-serif;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .valuation-btn > i:first-child {
+      font-size: 22px;
+      flex-shrink: 0;
+      width: 28px;
+      text-align: center;
+    }
+
+    .valuation-btn span {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .valuation-btn span strong {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .valuation-btn span small {
+      font-size: 12px;
+      opacity: 0.75;
+      font-weight: 500;
+    }
+
+    .valuation-btn-arrow {
+      font-size: 13px !important;
+      opacity: 0.6;
+      width: auto !important;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .valuation-btn:hover .valuation-btn-arrow {
+      transform: translateX(4px);
+      opacity: 1;
+    }
+
+    .valuation-btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--deep-navy);
+      box-shadow: 0 8px 25px rgba(212,175,55,0.35);
+    }
+
+    .valuation-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px rgba(212,175,55,0.5);
+    }
+
+
+    /* Alt güven çubuğu */
+    .valuation-trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 20px 0 4px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .valuation-trust-item {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .valuation-trust-item strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+
+    .valuation-trust-item span {
+      font-size: 12px;
+      color: var(--gray-light);
+      font-weight: 600;
+    }
+
+    .valuation-trust-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    @media (max-width: 1100px) {
+      .valuation-cta-inner {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      .valuation-cta-box {
+        max-width: 520px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .valuation-cta-section {
+        padding: 70px 20px;
+      }
+      .valuation-cta-box {
+        padding: 30px 22px;
+      }
+      .valuation-cta-desc {
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .valuation-cta-title {
+        font-size: 28px;
+        letter-spacing: -0.5px;
+      }
+      .valuation-btn span strong {
+        font-size: 14px;
+      }
+      .valuation-trust-item strong {
+        font-size: 17px;
+      }
+    }
