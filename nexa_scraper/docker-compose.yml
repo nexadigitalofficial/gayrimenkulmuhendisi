@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nexa
+      POSTGRES_PASSWORD: nexa_dev_password
+      POSTGRES_DB: nexa_scraper_v2
+    ports:
+      - "5432:5432"
+    volumes:
+      - nexa_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexa -d nexa_scraper_v2"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  browserless:
+    image: ghcr.io/browserless/chromium:latest
+    ports:
+      - "3000:3000"
+    environment:
+      CONCURRENT: 5
+      TOKEN: ${BROWSERLESS_TOKEN:-nexa_local_browserless_token}
+
+  nexa-scraper:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      NEXA_ENV: production
+      DATABASE_URL: postgresql+psycopg://nexa:nexa_dev_password@postgres:5432/nexa_scraper_v2
+      REDIS_URL: redis://redis:6379/0
+      NEXA_ENGINE_PRIORITY: httpx,playwright,selenium,scrapy,browserless,firecrawl
+      NEXA_RESPECT_ROBOTS: "true"
+      BROWSERLESS_URL: ${BROWSERLESS_URL:-http://browserless:3000}
+      BROWSERLESS_TOKEN: ${BROWSERLESS_TOKEN:-nexa_local_browserless_token}
+      FIRECRAWL_API_URL: ${FIRECRAWL_API_URL:-https://api.firecrawl.dev/v1/scrape}
+      FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      browserless:
+        condition: service_started
+
+volumes:
+  nexa_pg_data:
