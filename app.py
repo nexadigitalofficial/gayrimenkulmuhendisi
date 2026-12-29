@@ -6896,11 +6896,70 @@ def _route_orbit_report():
     return "<h1>Rapor henüz oluşturulmadı. Lütfen arayüzden Orbit analizini başlatın.</h1>", 404
 
 
+_SAFE_JOB_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+MAX_CONCURRENT_JOBS = int(os.environ.get("NEXA_MAX_CONCURRENT_JOBS", "3"))
+_APP_BOOT_TS = time.time()
+
+
+def _is_safe_job_id(job_id: str) -> bool:
+    return bool(job_id and _SAFE_JOB_ID_RE.fullmatch(str(job_id)))
+
+
+def _validate_public_http_url(url: str):
+    """Reject non-http(s), loopback, link-local, metadata, and RFC1918 private targets (SSRF protection)."""
+    import ipaddress
+    from urllib.parse import urlparse
+
+    if not url or not re.match(r"^https?://", url, re.I):
+        return False, "Geçerli bir http(s) linki girin."
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").strip().lower()
+    if not host or "." not in host and host != "localhost":
+        return False, "Geçerli bir alan adı girin."
+    if host in ("localhost", "localhost.localdomain", "metadata.google.internal"):
+        return False, "Yerel veya dahili hedefler güvenlik politikası gereği engellendi."
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_reserved:
+            return False, "Özel / yerel IP adresleri güvenlik politikası gereği engellendi."
+    except ValueError:
+        pass
+    return True, ""
+
+
+@app.route("/api/system-health")
+def _route_system_health():
+    """Real industrial telemetry for NEXA.OS HUD & monitoring."""
+    with JOBS_LOCK:
+        active_jobs = sum(1 for j in JOBS.values() if j.status in ("queued", "running"))
+        total_mem_jobs = len(JOBS)
+    cache_dir = BASE_DIR / "data" / "office_caches"
+    cache_count = len(list(cache_dir.glob("*.json"))) if cache_dir.exists() else 0
+    psi_configured = bool(os.environ.get("PAGESPEED_API_KEY") or os.environ.get("GOOGLE_PAGESPEED_API_KEY"))
+    return jsonify({
+        "status": "healthy",
+        "uptime_s": int(time.time() - _APP_BOOT_TS),
+        "active_jobs": active_jobs,
+        "max_concurrent_jobs": MAX_CONCURRENT_JOBS,
+        "total_jobs_in_memory": total_mem_jobs,
+        "office_caches": cache_count,
+        "pagespeed_key_configured": psi_configured,
+        "office_crawler_ready": True,
+    })
+
+
 @app.route("/api/start", methods=["POST"])
 def _route_start():
     data = request.get_json(force=True, silent=True) or {}
     job_type = data.get("job_type", "sahibinden")
-    
+
+    with JOBS_LOCK:
+        active_cnt = sum(1 for j in JOBS.values() if j.status in ("queued", "running"))
+    if active_cnt >= MAX_CONCURRENT_JOBS:
+        return jsonify({
+            "error": f"Aynı anda en fazla {MAX_CONCURRENT_JOBS} aktif tarama çalıştırılabilir. Lütfen mevcut işin bitmesini bekleyin."
+        }), 429
+
     def _num(key, default, cast=float):
         try:
             return cast(data.get(key, default))
@@ -6910,8 +6969,9 @@ def _route_start():
     params = {}
     if job_type == "sahibinden":
         url = (data.get("url") or "").strip()
-        if not url or not re.match(r"^https?://", url):
-            return jsonify({"error": "Geçerli bir http(s) linki girin."}), 400
+        ok_url, err_msg = _validate_public_http_url(url)
+        if not ok_url:
+            return jsonify({"error": err_msg}), 400
         params = {
             "url": url,
             "headless": bool(data.get("headless", True)),
@@ -6927,14 +6987,14 @@ def _route_start():
             "is_single": bool(data.get("is_single", False)),
             "prefer_uc": bool(data.get("prefer_uc", True)),
             "crawl_all": bool(data.get("crawl_all", True)),
-            "max_pages": int(_num("max_pages", 10, float)),
+            "max_pages": max(0, min(50, int(_num("max_pages", 10, float)))),
             "office_team_mode": bool(data.get("office_team_mode", False)) or ("/ekibimiz" in url.lower()),
             "links_only": bool(data.get("links_only", False)),
             "gemini_api_key": (data.get("gemini_api_key") or os.environ.get("GEMINI_API_KEY", "")).strip(),
         }
     elif job_type == "cb":
         params = {
-            "max_pages": int(_num("max_pages", 5, float)),
+            "max_pages": max(1, min(30, int(_num("max_pages", 5, float)))),
             "no_ai": True,
             "ollama": "",
             "model": ""
@@ -6967,6 +7027,8 @@ def _route_start():
 @app.route("/api/office-links/<job_id>")
 def _route_office_links(job_id):
     """Return structured JSON of all x*y advisor listing links collected in an office crawl job."""
+    if not _is_safe_job_id(job_id):
+        return jsonify({"error": "Geçersiz job_id"}), 400
     job = JOBS.get(job_id)
     json_path = (job.dir / "office_team_listings.json") if job else (JOBS_DIR / job_id / "office_team_listings.json")
     if not json_path.exists():
@@ -6979,7 +7041,12 @@ def _route_office_links(job_id):
 
 @app.route("/api/status/<job_id>")
 def _route_status(job_id):
-    after = int(request.args.get("after", 0))
+    if not _is_safe_job_id(job_id):
+        return jsonify({"error": "Geçersiz job_id"}), 400
+    try:
+        after = max(0, int(request.args.get("after", 0)))
+    except (TypeError, ValueError):
+        after = 0
     job = JOBS.get(job_id)
     if job is not None:
         return jsonify(job.to_status_dict(after))
@@ -7002,6 +7069,8 @@ def _route_status(job_id):
 
 @app.route("/api/stop/<job_id>", methods=["POST"])
 def _route_stop(job_id):
+    if not _is_safe_job_id(job_id):
+        return jsonify({"error": "Geçersiz job_id"}), 400
     job = JOBS.get(job_id)
     if job is None:
         return jsonify({"error": "job bulunamadı"}), 404
@@ -7011,6 +7080,8 @@ def _route_stop(job_id):
 
 @app.route("/jobs/<job_id>/<path:filename>")
 def _route_serve_job_file(job_id, filename):
+    if not _is_safe_job_id(job_id):
+        return jsonify({"error": "Geçersiz job_id"}), 400
     job = JOBS.get(job_id)
     if job is not None:
         return send_from_directory(job.dir, filename)

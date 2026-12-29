@@ -10508,6 +10508,9 @@
           <a href="/dashboard" class="nxa-nav-terminal-btn" title="NEXA.OS Komuta Paneli">
             <i class="fas fa-terminal"></i>NEXA.OS
           </a>
+          <button type="button" class="nxa-nav-terminal-btn" onclick="if(window.openNexaOfficeScanner)window.openNexaOfficeScanner()" title="NEXA.OS Ofis & Ekip Tarayıcı (x×y)" style="border-color:rgba(201,164,92,0.55);color:#ead7ad;cursor:pointer;">
+            <i class="fas fa-building-user"></i>Ofis Tara
+          </button>
         </div>
       </div>
 
@@ -20509,12 +20512,30 @@ ${src.length ? `
         </div>
       </div>
 
+      <div class="ntm-waveform-box" style="margin-bottom:14px;border-color:rgba(201,164,92,0.35);background:linear-gradient(135deg,rgba(201,164,92,0.08),rgba(15,23,42,0.85));">
+        <div class="ntm-wave-header" style="margin-bottom:8px;">
+          <span><i class="fas fa-building-user" style="color:var(--gold);margin-right:6px;"></i>NEXA.OS // OFİS TARA MODÜLÜ (x DANIŞMAN × y İLAN)</span>
+          <span class="ntm-wave-live" id="ntmOfficeHealthBadge" style="color:#34d399;">● ENGINE READY</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="font-size:12px;color:#cbd5e1;line-height:1.5;max-width:460px;">
+            Herhangi bir Sahibinden ofisinin <code>/ekibimiz</code> kadrosunu ve tüm danışman ilanlarını <strong>Chromium → PageSpeed 4-Kategori + Faz 2.5 Mağaza Delta</strong> katmanıyla tarayın, CSV/HTML rapor alın.
+          </div>
+          <button type="button" class="ntm-recalibrate-btn" onclick="if(window.openNexaOfficeScanner)window.openNexaOfficeScanner()" style="background:linear-gradient(135deg,#c9a45c,#a37d35);color:#0b1120;border:none;font-weight:800;white-space:nowrap;">
+            <i class="fas fa-radar"></i> Ofis Tara Başlat
+          </button>
+        </div>
+      </div>
+
       <div class="ntm-footer">
         <div class="ntm-founder-note">
           <i class="fas fa-shield-halved" style="color:var(--gold); font-size:16px;"></i>
           <span><strong>Coldwell Banker CB VIP</strong> ekosistemi için <strong>Yiğit Narin</strong> tarafından geliştirilmiş ileri nesil yapay zeka & PropTech altyapısı.</span>
         </div>
-        <div class="ntm-action">
+        <div class="ntm-action" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/dashboard" class="ntm-recalibrate-btn" style="text-decoration:none;">
+            <i class="fas fa-terminal"></i> NEXA.OS Panel
+          </a>
           <button class="ntm-recalibrate-btn" onclick="recalibrateNexaTelemetry()">
             <i class="fas fa-rotate"></i> Teşhisi Yenile
           </button>
@@ -20529,6 +20550,7 @@ ${src.length ? `
       if (modal) {
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        recalibrateNexaTelemetry();
       }
     }
     function closeNexaDiagnostics() {
@@ -20538,14 +20560,27 @@ ${src.length ? `
         document.body.style.overflow = '';
       }
     }
-    function recalibrateNexaTelemetry() {
+    async function recalibrateNexaTelemetry() {
       const latEl = document.getElementById('ntmLatencyVal');
+      const badgeEl = document.getElementById('ntmOfficeHealthBadge');
       if (latEl) {
-        latEl.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="color:#00f2fe;"></i> Kalibre ediliyor...';
-        setTimeout(() => {
-          const ms = Math.floor(Math.random() * 6) + 11;
+        latEl.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="color:#00f2fe;"></i> Ölçülüyor...';
+      }
+      const t0 = performance.now();
+      try {
+        const r = await fetch('/api/system-health', { cache: 'no-store' });
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        const h = r.ok ? await r.json() : null;
+        if (latEl) {
           latEl.innerHTML = '<i class="fas fa-bolt" style="color:#f59e0b;"></i> ' + ms + ' ms';
-        }, 600);
+        }
+        if (badgeEl && h) {
+          badgeEl.textContent = `● READY (${h.active_jobs}/${h.max_concurrent_jobs} AKTİF · ${h.office_caches} ÖNBELLEK)`;
+        }
+      } catch (_) {
+        if (latEl) {
+          latEl.innerHTML = '<i class="fas fa-triangle-exclamation" style="color:#ef4444;"></i> Çevrimdışı';
+        }
       }
     }
     window.addEventListener('keydown', function(e) {
@@ -21435,6 +21470,6 @@ ${src.length ? `
   <script src="/static/js/nexa-ecosystem.js?v=1" defer></script>
   <script src="/static/js/nexa-conversion.js?v=2" defer></script>
   <script src="/static/js/nexa-app-shell.js?v=1" defer></script>
-  <script src="/static/js/nexa-office-scanner.js?v=1" defer></script>
+  <script src="/static/js/nexa-office-scanner.js?v=2" defer></script>
 </body>
 </html>
