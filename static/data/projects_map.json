@@ -1,5 +1,53 @@
 [
   {
+    "id": "cbvip-prj-41",
+    "db_id": 61,
+    "title": "AREN ORAN",
+    "name": "AREN ORAN",
+    "folder_name": "AREN ORAN",
+    "folder_path": "projeler/AREN ORAN",
+    "drive_folder_id": "1rXWXH6B9vCeYXwnIoaEHn2zcbzXG9qk8",
+    "has_presentation": true,
+    "has_video": true,
+    "media_mode": "cloud_preview",
+    "presentations": [
+      {
+        "filename": "1.BODRUM KAT PLANI.pdf",
+        "url": "/stream/pdf/cbvip-prj-41",
+        "drive_id": "1UnF_9YH_hNWZvcA-dVrC6573Tc0ozbtD"
+      }
+    ],
+    "videos": [
+      {
+        "filename": "TANITIM - AREN ORAN.mp4",
+        "url": "/stream/video/cbvip-prj-41",
+        "drive_id": "1FYAs3LeMIC-ATKlHQ6D7_2swg5FSMmcH"
+      }
+    ],
+    "drive_pdf_preview": "https://drive.google.com/file/d/1UnF_9YH_hNWZvcA-dVrC6573Tc0ozbtD/preview",
+    "drive_video_preview": "https://drive.google.com/file/d/1FYAs3LeMIC-ATKlHQ6D7_2swg5FSMmcH/preview",
+    "drive_pdf_id": "1UnF_9YH_hNWZvcA-dVrC6573Tc0ozbtD",
+    "drive_vid_id": "1FYAs3LeMIC-ATKlHQ6D7_2swg5FSMmcH",
+    "thumbnail": "https://drive.google.com/thumbnail?id=14gnlle6cEOPpvCMDfyek5GwBMaL9E4Dh&sz=w1000",
+    "image": "https://drive.google.com/thumbnail?id=14gnlle6cEOPpvCMDfyek5GwBMaL9E4Dh&sz=w1000",
+    "drive_thumbnail": "https://drive.google.com/thumbnail?id=14gnlle6cEOPpvCMDfyek5GwBMaL9E4Dh&sz=w1000",
+    "tanitim_cloud_url": "/stream/video/cbvip-prj-41",
+    "price_display": "Fiyat Sorunuz",
+    "price": "Fiyat Sorunuz",
+    "price_numeric": 0,
+    "down_payment": "",
+    "location": "Ankara",
+    "location_full": "Ankara",
+    "il": "Ankara",
+    "ilce": "Çankaya",
+    "mahalle": "",
+    "room_info": "Lansman Projesi",
+    "category": "Markalı Konut & Yatırım Projesi",
+    "description": "AREN ORAN — Coldwell Banker CB VIP Ankara yetkili proje portföyü. Güncel fiyat listesi ve özel lansman koşulları için iletişime geçiniz.",
+    "sales_highlights": "Google Drive'dan otomatik senkronize edildi. Güncel sunum ve tanıtım medyası aktif.",
+    "is_launch": true
+  },
+  {
     "id": "cbvip-prj-40",
     "db_id": 60,
     "title": "WM YAŞAM",
