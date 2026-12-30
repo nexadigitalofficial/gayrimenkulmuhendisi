@@ -431,8 +431,28 @@
   filter: invert(0.88);
 }
 
-/* Mobile Responsive Guardrails */
+/* Cosmetic Polish: Compare Button Clear of SUNUM PDF Badge + Crisp Sort Select Height */
+.nxc-compare-btn {
+  top: 50px !important;
+  right: 12px !important;
+}
+
+#ecoSortSelect.nx-eco-select {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  line-height: 1.2 !important;
+  padding: 0 28px 0 12px !important;
+  vertical-align: middle !important;
+}
+
+/* Mobile Responsive Guardrails & Horizontal Overflow Shield */
 @media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: clip !important;
+    max-width: 100vw !important;
+  }
   .nxa-map-mode-switch {
     margin-left: 0;
     margin-top: 8px;

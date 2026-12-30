@@ -239,8 +239,10 @@
         }
       } else {
         syncSidebarForKind('portfolio');
-        if (window.map && typeof window.map.invalidateSize === 'function') {
-          setTimeout(() => window.map.invalidateSize(), 60);
+        const lfMap = window.nexaMap || window.map;
+        if (lfMap && typeof lfMap.invalidateSize === 'function') {
+          setTimeout(() => { try { lfMap.invalidateSize(true); } catch (_) {} }, 80);
+          setTimeout(() => { try { lfMap.invalidateSize(true); } catch (_) {} }, 320);
         }
       }
     }
@@ -558,7 +560,7 @@
 
     const FALLBACK_IMG = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=240&q=70';
 
-    function addCardMarker({ kind, idx, lat, lng, img, badge, value, title, subtitle, detailHref, isSatilik }) {
+    function addCardMarker({ kind, idx, lat, lng, img, badge, value, popupMeta, title, subtitle, detailHref, isSatilik }) {
       if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
       const el = document.createElement('div');
       el.className = `nxa-3d-card ${kind === 'portfolio' ? 'is-portfolio' : 'is-project'}${isSatilik ? ' is-satilik' : ''}`;
@@ -572,11 +574,12 @@
       `;
 
       const waText = encodeURIComponent(`Merhaba Yiğit Bey, 3D Ankara haritasında incelediğim "${title}" (${subtitle}) hakkında detaylı bilgi alabilir miyim?`);
+      const metaLine = popupMeta || value;
       const popupHtml = `
         <img class="nxa-3d-pop-img" src="${img || FALLBACK_IMG}" alt="${title.replace(/"/g, '')}" onerror="this.style.display='none'" />
         <div class="nxa-3d-pop-tag">${kind === 'portfolio' ? 'VIP PORTFÖY' : 'PRESTİJ PROJE'} • ${subtitle}</div>
         <div class="nxa-3d-pop-title">${title}</div>
-        <div class="nxa-3d-pop-meta">${value}</div>
+        <div class="nxa-3d-pop-meta">${metaLine}</div>
         <div class="nxa-3d-pop-actions">
           <a class="nxa-3d-pop-btn" href="${detailHref}" ${detailHref.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>İncele</a>
           <a class="nxa-3d-pop-btn sec" href="https://wa.me/905324041982?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
@@ -645,6 +648,7 @@
         img: p.thumbnail || p.image || p.drive_thumbnail,
         badge: 'PROJE',
         value: name,
+        popupMeta: pPrice,
         title: name,
         subtitle: dist,
         detailHref: slug ? `/proje/${encodeURIComponent(slug)}` : '/sunum',
@@ -666,9 +670,50 @@
     apply3DLayerFilter('all');
   }
 
+  /* Global Escape Key Guard (closes Taksit Simulator & Ofis Tara modals cleanly) + Counter Safety */
+  function initUxBugGuards() {
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      ['nxSimModalOverlay', 'nxOfficeScanOverlay'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.classList.contains('open')) el.classList.remove('open');
+      });
+    });
+
+    // Ensure .counter[data-target] elements never remain stuck at 0+
+    const counters = document.querySelectorAll('.counter[data-target]');
+    if (counters.length) {
+      const revealCounters = () => {
+        counters.forEach((el) => {
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          if (!Number.isFinite(target) || target <= 0) return;
+          if (parseInt(el.textContent, 10) === target) return;
+          el.textContent = String(target);
+        });
+      };
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              const target = parseInt(en.target.getAttribute('data-target'), 10);
+              if (Number.isFinite(target) && target > 0) en.target.textContent = String(target);
+              obs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.05 });
+        counters.forEach((c) => obs.observe(c));
+      } else {
+        revealCounters();
+      }
+      // Guarantee non-zero after 3s even if user jumped via anchor
+      setTimeout(revealCounters, 3000);
+    }
+  }
+
   function boot() {
     initScrollProgress();
     initSpotlightCards();
+    initUxBugGuards();
     mount3DMapControls();
     // Defer Lenis/GSAP slightly after first paint so LCP is never blocked
     if ('requestIdleCallback' in window) {

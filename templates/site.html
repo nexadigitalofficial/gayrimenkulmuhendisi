@@ -212,7 +212,7 @@
   <link rel="stylesheet" href="/static/css/nexa-mobile.css?v=3" />
   <link rel="stylesheet" href="/static/css/nexa-conversion.css?v=1" />
   <link rel="stylesheet" href="/static/css/nexa-app-shell.css?v=1" />
-  <link rel="stylesheet" href="/static/css/nexa-cinematic.css?v=3" />
+  <link rel="stylesheet" href="/static/css/nexa-cinematic.css?v=5" />
 
   <!-- Progress Bar -->
   <div class="progress-bar" id="progressBar"></div>
@@ -327,32 +327,30 @@
           Yiğit <span style="color:var(--gold);">Narin</span>
         </a>
 
-        <!-- Desktop Horizontal Nav Links (Architectural Streamlined Hierarchy) -->
-        <div class="nxa-desktop-nav-links">
-          <a href="#portfolio" class="nxa-nav-item"><i class="fas fa-crown" style="color:var(--gold);"></i>Portföy &amp; Projeler</a>
+        <!-- Desktop Horizontal Nav Links (Architectural Streamlined Hierarchy — Zero Clip at 1440px) -->
+        <div class="nxa-desktop-nav-links" style="gap:4px;">
+          <a href="#portfolio" class="nxa-nav-item"><i class="fas fa-crown" style="color:var(--gold);"></i>Portföy</a>
           <a href="#harita" class="nxa-nav-item"><i class="fas fa-map-marker-alt"></i>Harita</a>
           <a href="#marketDashboardSection" class="nxa-nav-item"><i class="fas fa-chart-line"></i>Endeks</a>
-          <a href="#services" class="nxa-nav-item">Hizmetler</a>
-          <a href="#testimonials" class="nxa-nav-item">Referanslar</a>
-          <a href="/ilanlar" class="nxa-nav-item"><i class="fas fa-th-list"></i>Tüm İlanlar</a>
-          <a href="/sunum" class="nxa-nav-item"><i class="fas fa-folder-open"></i>31 Proje</a>
+          <a href="/ilanlar" class="nxa-nav-item"><i class="fas fa-th-list"></i>İlanlar</a>
+          <a href="/sunum" class="nxa-nav-item"><i class="fas fa-folder-open"></i><span class="js-project-count">41</span> Proje</a>
           <a href="/intelligence" class="nxa-nav-item">İstihbarat</a>
         </div>
 
         <!-- Desktop Right Action -->
-        <div class="nxa-expanded-action" style="display:flex;align-items:center;gap:8px;">
+        <div class="nxa-expanded-action" style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
           <div class="nxa-currency-switcher" role="group" aria-label="Para Birimi Seçimi">
             <button type="button" class="nxa-curr-btn active" data-currency="TRY" onclick="setSiteCurrency('TRY')">₺</button>
             <button type="button" class="nxa-curr-btn" data-currency="USD" onclick="setSiteCurrency('USD')">$</button>
             <button type="button" class="nxa-curr-btn" data-currency="EUR" onclick="setSiteCurrency('EUR')">€</button>
           </div>
-          <a href="#contact" class="nxa-nav-cta-gold" title="60 Saniyede Ücretsiz Emsal & Değerleme">
-            <i class="fas fa-calculator"></i>Ücretsiz Değerleme
+          <a href="#contact" class="nxa-nav-cta-gold" title="60 Saniyede Ücretsiz Emsal & Değerleme" style="padding:7px 11px;font-size:12px;">
+            <i class="fas fa-calculator"></i>Değerleme
           </a>
-          <a href="/dashboard" class="nxa-nav-terminal-btn" title="NEXA.OS Komuta Paneli">
+          <a href="/dashboard" class="nxa-nav-terminal-btn" title="NEXA.OS Komuta Paneli" style="padding:7px 10px;font-size:12px;">
             <i class="fas fa-terminal"></i>NEXA.OS
           </a>
-          <button type="button" class="nxa-nav-terminal-btn" onclick="if(window.openNexaOfficeScanner)window.openNexaOfficeScanner()" title="NEXA.OS Ofis & Ekip Tarayıcı (x×y)" style="border-color:rgba(201,164,92,0.55);color:#ead7ad;cursor:pointer;">
+          <button type="button" class="nxa-nav-terminal-btn" onclick="if(window.openNexaOfficeScanner)window.openNexaOfficeScanner()" title="NEXA.OS Ofis & Ekip Tarayıcı (x×y)" style="border-color:rgba(201,164,92,0.55);color:#ead7ad;cursor:pointer;padding:7px 10px;font-size:12px;">
             <i class="fas fa-building-user"></i>Ofis Tara
           </button>
         </div>
@@ -3642,13 +3640,13 @@
     </div>
   </div>
 
-  <script src="/static/js/site-extracted-8.js?v=1"></script>
+  <script src="/static/js/site-extracted-8.js?v=2"></script>
 
   <script src="/static/js/nexa-nextgen.js?v=1" defer></script>
   <script src="/static/js/nexa-ecosystem.js?v=1" defer></script>
   <script src="/static/js/nexa-conversion.js?v=2" defer></script>
   <script src="/static/js/nexa-app-shell.js?v=1" defer></script>
   <script src="/static/js/nexa-office-scanner.js?v=2" defer></script>
-  <script src="/static/js/nexa-cinematic.js?v=7" defer></script>
+  <script src="/static/js/nexa-cinematic.js?v=9" defer></script>
 </body>
 </html>

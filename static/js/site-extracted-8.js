@@ -97,6 +97,20 @@
     return (!val || isNaN(val) || val < 1000) ? null : val;
   }
 
+  function _parseTryRange(raw) {
+    if (!raw) return null;
+    const str = String(raw).trim();
+    if (str.includes('$') || str.includes('€') || str.toUpperCase().includes('USD') || str.toUpperCase().includes('EUR')) return null;
+    const parts = str.split(/\s*[-–—]\s*/).filter(Boolean);
+    if (parts.length >= 2) {
+      const a = _parseTryAmount(parts[0]);
+      const b = _parseTryAmount(parts[1]);
+      if (a && b) return [a, b];
+    }
+    const single = _parseTryAmount(str);
+    return single ? [single] : null;
+  }
+
   function _formatCurrencyValue(tryVal, currency, isCompact, isMonthly) {
     const rate = window.NEXA_FX[currency] || 1;
     const converted = tryVal / rate;
@@ -118,18 +132,22 @@
     document.querySelectorAll('[data-price-try]').forEach(el => {
       const raw = el.getAttribute('data-price-try') || '';
       const isCompact = el.getAttribute('data-compact') === '1';
+      const isMonthly = raw.toLowerCase().includes('/ay');
+      const vals = _parseTryRange(raw);
       if (curr === 'TRY') {
-        if (isCompact) {
-          const v = _parseTryAmount(raw);
-          el.textContent = v ? _formatCurrencyValue(v, 'TRY', true, raw.includes('/ay')) : raw;
+        if (isCompact && vals) {
+          el.textContent = vals.length === 2
+            ? `${_formatCurrencyValue(vals[0], 'TRY', true, false)} – ${_formatCurrencyValue(vals[1], 'TRY', true, isMonthly)}`
+            : _formatCurrencyValue(vals[0], 'TRY', true, isMonthly);
         } else {
           el.textContent = raw;
         }
         return;
       }
-      const tryVal = _parseTryAmount(raw);
-      if (tryVal) {
-        el.textContent = _formatCurrencyValue(tryVal, curr, isCompact, raw.toLowerCase().includes('/ay'));
+      if (vals) {
+        el.textContent = vals.length === 2
+          ? `${_formatCurrencyValue(vals[0], curr, isCompact, false)} – ${_formatCurrencyValue(vals[1], curr, isCompact, isMonthly)}`
+          : _formatCurrencyValue(vals[0], curr, isCompact, isMonthly);
       }
     });
   };
