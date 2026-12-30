@@ -107,15 +107,17 @@ def clean_ai_reply(text):
 
 def _read_api_keys():
     keys = []
-    env_keys = os.getenv("GEMINI_API_KEYS", "")
-    if env_keys:
-        keys += [k.strip() for k in env_keys.split(",") if k.strip()]
+    for env_name in ("GEMINI_API_KEYS", "GEMINI_API_KEY"):
+        val = os.getenv(env_name, "")
+        if val:
+            keys += [k.strip().strip('"').strip("'") for k in val.split(",") if k.strip()]
     env_file = NEXA_ROOT / ".env"
     if env_file.exists():
         for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
             line = line.strip()
-            if line.startswith("GEMINI_API_KEYS="):
-                keys += [k.strip() for k in line.split("=", 1)[1].split(",") if k.strip()]
+            if line.startswith("GEMINI_API_KEYS=") or line.startswith("GEMINI_API_KEY="):
+                raw_val = line.split("=", 1)[1].strip()
+                keys += [k.strip().strip('"').strip("'") for k in raw_val.split(",") if k.strip()]
     if not keys:
         try:
             from app.core.config import settings
@@ -434,6 +436,7 @@ def _ollama_fallback(prompt):
                 model = tags[0].get("name") or model
         except Exception:
             pass
+        prompt = _trim_middle(prompt, MAX_PROMPT_CHARS)
         resp = httpx.post("http://localhost:11434/api/generate",
                           json={"model": model, "prompt": prompt, "stream": False},
                           timeout=15.0)
@@ -556,6 +559,64 @@ def get_project_summary(name):
     return _load_summaries().get(name, {}).get("summary") or ""
 
 
+_SPECIFIC_QUESTION_KEYWORDS = (
+    "ödeme", "odeme", "taksit", "peşinat", "pesinat", "vade", "kredi", "teslim",
+    "fiyat", "kaç para", "kac para", "metrekare", "m2", "kat plan", "oda",
+    "tapu", "ada", "parsel", "tkgm", "aidat", "sosyal", "otopark", "havuz",
+    "metro", "tramvay", "hastane", "okul", "üniversite", "universite", "ulaşım",
+    "ulasim", "otoyol", "havalimanı", "avm", "uzak", "mesafe", "nerede", "konum",
+    "çevre", "cevre", "karşılaştır", "karsilastir", "fark", "avantaj", "kira",
+)
+
+
+def _offline_project_rag_answer(project, msg, is_location_query):
+    """Gemini/Ollama erişilemediğinde tekil proje için soruya özel DB + RAG chunk yanıtı üretir."""
+    name = project.get("name") or "Proje"
+    loc = (project.get("location") or f"{project.get('ilce') or ''} / {project.get('il') or 'Ankara'}").strip(" /")
+    price = project.get("price_display") or "Güncel fiyat listesi için danışınız"
+    rooms = project.get("room_info") or "Belirtilmedi"
+    area = project.get("net_gross_area") or "Belirtilmedi"
+    ada = project.get("ada_no") or "-"
+    parsel = project.get("parsel_no") or "-"
+    summary = get_project_summary(name)
+
+    ml = msg.lower()
+    sections = []
+    if is_location_query:
+        sections.append(f"### {name} — Konum, Ulaşım & Çevre Analizi")
+        sections.append(f"- **Kayıtlı Lokasyon:** {loc or 'Ankara'}")
+        if ada != "-" or parsel != "-":
+            sections.append(f"- **Ada / Parsel:** {ada} / {parsel} (TKGM Doğrulama: {'Evet' if project.get('tkgm_verified') else 'Kontrol Ediliyor'})")
+        # Soruya en ilgili belge parçalarını çek
+        ctx = build_project_context(project["id"], query=msg)
+        doc_lines = [ln for ln in ctx.splitlines() if ln.startswith("[") and not ln.startswith("[AD]") and not ln.startswith("[EKOSİSTEM]") and not ln.startswith("[GAYRİMENKUL") and not ln.startswith("[FİYAT") and not ln.startswith("[ODA") and not ln.startswith("[NET") and not ln.startswith("[LOKASYON") and not ln.startswith("[ADA") and not ln.startswith("[AÇIKLAMA")]
+        if doc_lines:
+            sections.append("\n**Proje Belgelerinden Lokasyon & Çevre Notları:**")
+            for dl in doc_lines[:3]:
+                sections.append(f"- {dl[:260]}")
+        sections.append("\n_Kesin metro/hastane mesafeleri ve yerinde konum pin paylaşımı için danışmanımız anlık harita raporu iletecektir._")
+    elif any(k in ml for k in ("ödeme", "odeme", "taksit", "peşinat", "pesinat", "fiyat", "vade", "teslim")):
+        sections.append(f"### {name} — Fiyat, Ödeme Planı & Teslim Bilgileri")
+        sections.append(f"- **Fiyat Bandı:** {price}")
+        sections.append(f"- **Daire Tipleri / Alan:** {rooms} | {area}")
+        if summary:
+            sections.append(f"\n**Kayıtlı Ödeme & Proje Özeti:**\n{summary}")
+        else:
+            ctx = build_project_context(project["id"], query=msg)
+            doc_lines = [ln for ln in ctx.splitlines() if ln.startswith("[") and ("FİYAT" in ln.upper() or "ÖDEME" in ln.upper() or "SUNUM" in ln.upper())]
+            for dl in doc_lines[:3]:
+                sections.append(f"- {dl[:260]}")
+    else:
+        sections.append(f"### {name} — Proje Detay Analizi")
+        sections.append(f"- **Lokasyon:** {loc or 'Ankara'}")
+        sections.append(f"- **Fiyat Bandı:** {price} | **Tip:** {rooms} | **Alan:** {area}")
+        if summary:
+            sections.append(f"\n{summary}")
+
+    sections.append(f"\n{CONTACT_LINE}")
+    return clean_ai_reply("\n".join(sections))
+
+
 def cognitive_chat(user_message, project=None, history=None):
     """
     NEXA PRIME seviyesinde bilişsel cevap üretir.
@@ -566,10 +627,17 @@ def cognitive_chat(user_message, project=None, history=None):
     msg = (user_message or "").strip()
     if not msg:
         return None
-    is_location_query = any(kw in msg.lower() for kw in _LOCATION_KEYWORDS)
+    ml = msg.lower()
+    is_location_query = any(kw in ml for kw in _LOCATION_KEYWORDS)
+    is_specific_query = is_location_query or any(kw in ml for kw in _SPECIFIC_QUESTION_KEYWORDS)
 
-    # P8: 5 dk TTL'li yanıt önbelleği — aynı soru Gemini'yi tekrar meşgul etmez
-    cache_key = ("P:" + project["name"]) if project else ("G:" + msg.lower().strip())
+    # P8: 5 dk TTL'li yanıt önbelleği — soru + proje + son bağlam bazlı (asla farklı soruyu ezmez)
+    hist_sig = ""
+    if history and isinstance(history, list):
+        last_h = history[-1]
+        last_t = (last_h.get("text") or last_h.get("content") or "") if isinstance(last_h, dict) else str(last_h)
+        hist_sig = f"|H:{last_t[:40].lower().strip()}"
+    cache_key = (f"P:{project['name']}|{ml}{hist_sig}") if project else (f"G:{ml}{hist_sig}")
     with _cache_lock:
         hit = _reply_cache.get(cache_key)
         if hit and time.time() - hit[1] < REPLY_TTL:
@@ -597,16 +665,11 @@ def cognitive_chat(user_message, project=None, history=None):
             history_block = "ÖNCEKİ SOHBET (aynı ziyaretçi, bağlam için kullan; çelişiyorsa son mesaja uy):\n" + "\n".join(turns) + "\n\n"
 
     if project:
-        cached = get_project_summary(project["name"])
-        if cached:
-            return _cached(clean_ai_reply(f"**{project['name']} — Proje Özeti**\n\n{cached}\n\n{CONTACT_LINE}"))
-        try:
-            s = build_project_summary(project)
-            if s:
-                _save_summaries(_merge_summary(project["name"], project["id"], s))
-                return _cached(clean_ai_reply(f"**{project['name']} — Proje Özeti**\n\n{s}\n\n{CONTACT_LINE}"))
-        except Exception:
-            pass
+        # Sadece genel özet istendiğinde (spesifik soru yoksa ve takip sorusu değilse) statik özeti kullan
+        if not is_specific_query and not history:
+            cached = get_project_summary(project["name"])
+            if cached:
+                return _cached(clean_ai_reply(f"**{project['name']} — Proje Özeti**\n\n{cached}\n\n{CONTACT_LINE}"))
         context = build_project_context(project["id"], query=msg)
         geo = ""
         if is_location_query or not context:
@@ -644,7 +707,7 @@ Cevabı 450 kelimeyi aşmadan akıcı ve kurumsal bir Türkçe ile yaz.
             f"- {n}: {d.get('summary', '')}" for n, d in summaries.items() if d.get("summary"))
         prompt_summaries = f"""
 ÖNCEDEN ÜRETİLMİŞ PROJE ÖZETLERİ (bu blok doğrudan kullanılabilir, eksik proje varsa aşağıdaki RAG bağlamından tamamla):
-{summ_block[:6000] if summ_block else '(henüz üretilmemiş — RAG bağlamından yararlan)'}
+{summ_block[:12000] if summ_block else '(henüz üretilmemiş — RAG bağlamından yararlan)'}
 """
         system = f"""
 Sen Nexa — Coldwell Banker VIP Ekosistemi'nin Baş Portföy & Yatırım Stratejisti AI Danışmanısın (NEXA PRIME v2).
@@ -668,9 +731,6 @@ Kurallar:
 7. Sonuna şu iletişim satırını YALNIZCA BİR KEZ ekle: {CONTACT_LINE}
 Cevabı 500 kelimeyi aşmadan kusursuz Türkçe yaz.
 """
-        # Y5/B9: dev global bağlam (42K+) Ollama 8K context'e sığmayabilir; ortadan kırp.
-        # Gemini 1M destekliyor, bu yüzden kırpma yalnızca taşma riskini önleyen güvenlik bandı.
-        system = _trim_middle(system, MAX_PROMPT_CHARS)
     try:
         reply = _gemini_generate(system)
         if reply and len(reply.strip()) > 20:
@@ -678,6 +738,9 @@ Cevabı 500 kelimeyi aşmadan kusursuz Türkçe yaz.
             return _cached(cleaned)
     except Exception as e:
         logger.error("Cognitive generation failed: %s", e)
+    # Gemini/Ollama erişilemezse tekil projede soruya özel DB+RAG yanıtı dön
+    if project:
+        return _cached(_offline_project_rag_answer(project, msg, is_location_query))
     return None
 
 

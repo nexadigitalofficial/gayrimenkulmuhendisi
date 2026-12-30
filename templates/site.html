@@ -3017,21 +3017,28 @@
       <div class="hero-ai-modal-body" id="heroAiModalBody">
         <div id="heroAiLoading" style="text-align:center; padding:30px 20px;">
           <i class="fas fa-circle-notch fa-spin" style="font-size:28px; color:var(--gold);"></i>
-          <p style="margin-top:12px; font-size:14px; color:var(--gray-light);">36 proje ve piyasa veritabanı analiz ediliyor...</p>
+          <p style="margin-top:12px; font-size:14px; color:var(--gray-light);">41 proje ve piyasa veritabanı analiz ediliyor...</p>
         </div>
         <div id="heroAiResultContent" style="display:none;">
+          <div id="heroAiThread" style="display:none; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid rgba(212,175,55,0.18);"></div>
           <div class="ai-res-text" id="heroAiResText"></div>
           <div style="margin-top:14px;">
             <h4 style="font-size:14px; color:var(--gold-light); margin-bottom:10px; font-family:'Outfit', sans-serif;"><i class="fas fa-gem"></i> Eşleşen VIP Projeler &amp; Portföy:</h4>
             <div class="ai-project-grid" id="heroAiPrjGrid"></div>
           </div>
+          <form id="heroAiFollowUpForm" onsubmit="event.preventDefault(); sendHeroAiFollowUp();" style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(212,175,55,0.22); display:flex; gap:8px; align-items:center;">
+            <input type="text" id="heroAiFollowUpInput" placeholder="Takip sorusu sorun (örn: Peki ödeme planı veya metro mesafesi nasıl?)" autocomplete="off" style="flex:1; background:rgba(15,23,42,0.85); border:1px solid rgba(212,175,55,0.35); color:#f8fafc; border-radius:12px; padding:10px 14px; font-size:13px; outline:none;">
+            <button type="submit" id="heroAiFollowUpBtn" style="background:linear-gradient(135deg, #d4af37, #b58d24); color:#0a1628; border:none; border-radius:12px; padding:10px 16px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;">
+              <i class="fas fa-paper-plane"></i> Sor
+            </button>
+          </form>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ── HERO AI DISCOVERY RESULTS ENGINE ── -->
-  <script src="/static/js/site-extracted-5.js?v=1"></script>
+  <script src="/static/js/site-extracted-5.js?v=2"></script>
 
 
   <!-- ── NEXA DISTRICT ATLAS INTERACTIVE SCRIPT ── -->

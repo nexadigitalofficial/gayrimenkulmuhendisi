@@ -1,4 +1,14 @@
-function openHeroAiModal() {
+    let _heroAiHistory = [];
+
+    function _escapeHeroHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openHeroAiModal() {
       const overlay = document.getElementById('heroAiModalOverlay');
       if (overlay) {
         overlay.style.display = 'flex';
@@ -21,8 +31,23 @@ function openHeroAiModal() {
     function quickHeroAiSearch(queryText) {
       const input = document.getElementById('heroAiQueryInput');
       if (input) input.value = queryText;
-      handleHeroAiSearch(queryText);
+      _heroAiHistory = [];
+      handleHeroAiSearch(queryText, false);
     }
+
+    function sendHeroAiFollowUp() {
+      const fInput = document.getElementById('heroAiFollowUpInput');
+      if (!fInput) return;
+      const q = (fInput.value || '').trim();
+      if (!q) {
+        fInput.focus();
+        return;
+      }
+      fInput.value = '';
+      handleHeroAiSearch(q, true);
+    }
+    window.sendHeroAiFollowUp = sendHeroAiFollowUp;
+    window.handleHeroAiSearch = handleHeroAiSearch;
 
     function renderHeroAiMarkdown(text) {
       if (!text || typeof text !== 'string') return '';
@@ -73,20 +98,23 @@ function openHeroAiModal() {
 
       function formatInline(txt) {
         if (!txt) return '';
-        let t = txt.trim();
+        let t = _escapeHeroHtml(txt.trim());
         // Bold
         t = t.replace(/\*\*([^\*]+)\*\*/g, '<strong style="color:var(--gold-light);">$1</strong>');
-        // Italic
+        // Italic (*...* and _..._)
         t = t.replace(/\*([^\*]+)\*/g, '<em>$1</em>');
+        t = t.replace(/(^|[\s(])_([^_]+)_(?=[\s.,!?:;)]|$)/g, '$1<em>$2</em>');
         // Markdown Links [Label](url)
-        t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, url) => {
+        t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, (match, label, url) => {
           if (url.includes('wa.me') || label.includes('0532') || label.includes('WhatsApp')) {
             return `<a href="${url}" target="_blank" rel="noopener" class="ai-wa-cta"><i class="fab fa-whatsapp" style="color:#25D366;"></i> ${label}</a>`;
           }
           return `<a href="${url}" target="_blank" rel="noopener" style="color:var(--gold); font-weight:700; text-decoration:underline;">${label}</a>`;
         });
-        // Standalone phone number
-        t = t.replace(/\b0532\s*451\s*40\s*08\b/g, '<a href="https://wa.me/905324514008?text=' + encodeURIComponent('Merhaba Yiğit Bey, Nexa AI arama sonucu hakkında görüşmek istiyorum.') + '" target="_blank" class="ai-wa-cta"><i class="fab fa-whatsapp" style="color:#25D366;"></i> 0532 451 40 08</a>');
+        // Standalone phone number (only when not already inside an anchor tag)
+        if (!t.includes('class="ai-wa-cta"')) {
+          t = t.replace(/\b0532\s*451\s*40\s*08\b/g, '<a href="https://wa.me/905324514008?text=' + encodeURIComponent('Merhaba Yiğit Bey, Nexa AI arama sonucu hakkında görüşmek istiyorum.') + '" target="_blank" rel="noopener" class="ai-wa-cta"><i class="fab fa-whatsapp" style="color:#25D366;"></i> 0532 451 40 08</a>');
+        }
         return t;
       }
 
@@ -133,7 +161,7 @@ function openHeroAiModal() {
       return outHtml;
     }
 
-    async function handleHeroAiSearch(overrideQuery) {
+    async function handleHeroAiSearch(overrideQuery, isFollowUp) {
       const input = document.getElementById('heroAiQueryInput');
       let query = (overrideQuery || (input ? input.value : '')).trim();
 
@@ -146,12 +174,17 @@ function openHeroAiModal() {
         query = "Ankara Çankaya ve Beytepe lüks projeler";
       }
 
+      if (!isFollowUp) {
+        _heroAiHistory = [];
+      }
+
       openHeroAiModal();
 
       const loadingEl = document.getElementById('heroAiLoading');
       const resultWrapEl = document.getElementById('heroAiResultContent');
       const resTextEl = document.getElementById('heroAiResText');
       const prjGridEl = document.getElementById('heroAiPrjGrid');
+      const threadEl = document.getElementById('heroAiThread');
 
       if (loadingEl) loadingEl.style.display = 'block';
       if (resultWrapEl) resultWrapEl.style.display = 'none';
@@ -162,13 +195,30 @@ function openHeroAiModal() {
         const response = await fetch('/api/nexa-ai-chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: query })
+          body: JSON.stringify({ message: query, history: _heroAiHistory.slice(-8) })
         });
 
         const data = await response.json();
 
         if (!data || !data.success) {
           throw new Error(data?.response || 'Analiz yanıtı alınamadı.');
+        }
+
+        _heroAiHistory.push({ role: 'user', text: query });
+        _heroAiHistory.push({ role: 'assistant', text: (data.response || '').slice(0, 600) });
+        if (_heroAiHistory.length > 12) _heroAiHistory = _heroAiHistory.slice(-12);
+
+        if (threadEl) {
+          if (_heroAiHistory.length > 2) {
+            const pastQs = _heroAiHistory.filter(h => h.role === 'user').slice(0, -1);
+            threadEl.style.display = 'block';
+            threadEl.innerHTML = '<div style="font-size:11.5px; color:#94a3b8;"><i class="fas fa-history" style="color:var(--gold); margin-right:6px;"></i>Önceki sorular: ' +
+              pastQs.map(h => `<span style="background:rgba(212,175,55,0.12); color:var(--gold-light); padding:2px 8px; border-radius:8px; margin-right:6px; display:inline-block;">${_escapeHeroHtml(h.text)}</span>`).join('') +
+              '</div>';
+          } else {
+            threadEl.style.display = 'none';
+            threadEl.innerHTML = '';
+          }
         }
 
         if (resTextEl) resTextEl.innerHTML = renderHeroAiMarkdown(data.response || '');

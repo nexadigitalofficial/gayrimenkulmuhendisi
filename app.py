@@ -12229,7 +12229,8 @@ def api_admin_sync_projects():
 
 @app.route("/api/nexa-ai-chat", methods=["POST"])
 def api_nexa_ai_chat():
-    client_ip = flask_request.remote_addr or "?"
+    xff = (flask_request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    client_ip = xff or flask_request.remote_addr or "?"
     if not _nexa_check_rate_limit(client_ip):
         _nexa_telemetry({"event": "rate_limited", "ip": client_ip})
         return jsonify({"success": False,
@@ -12246,27 +12247,33 @@ def api_nexa_ai_chat():
         history = []
 
     t0 = time.time()
-    cards, mode, reply_text = [], "heuristic", "Nexa AI Analizi tamamlandı."
+    cards, mode, reply_text, lead_score = [], "heuristic", "Nexa AI Analizi tamamlandı.", 3
     if _NEXA_IMPORT_OK:
         try:
-            result = process_nexa_query(message)
+            result = process_nexa_query(message, history=history)
             cards = result.get("projects", [])
             reply_text = result.get("response", reply_text)
+            lead_score = result.get("lead_score", 3)
+            if result.get("guardrail"):
+                mode = "guardrail"
         except Exception as e:
             _nexa_telemetry({"event": "engine_error", "ip": client_ip, "err": str(e)[:200]})
             return jsonify({"success": False,
                             "response": "Sistem kısa süreliğine meşgul. Lütfen bir dakika sonra tekrar deneyin."}), 500
-        try:
-            named = extract_keywords_and_projects(message)
-            project = None
-            if len(named) == 1:
-                project = _nexa_find_project(named[0])
-            rag_reply = _nexa_cognitive_chat(message, project=project, history=history)
-            if rag_reply:
-                mode = "cognitive-rag"
-                reply_text = rag_reply
-        except Exception:
-            pass
+        if mode != "guardrail":
+            try:
+                named = extract_keywords_and_projects(message)
+                project = None
+                if len(named) == 1:
+                    project = _nexa_find_project(named[0])
+                elif not named and history and len(cards) == 1:
+                    project = _nexa_find_project(cards[0].get("title", ""))
+                rag_reply = _nexa_cognitive_chat(message, project=project, history=history)
+                if rag_reply:
+                    mode = "cognitive-rag"
+                    reply_text = rag_reply
+            except Exception:
+                pass
     else:
         reply_text = ("Nexa AI modülü şu anda yüklenemedi; "
                       "detaylı bilgi için Yiğit Bey ile WhatsApp'tan iletişime geçin.")
@@ -12281,6 +12288,7 @@ def api_nexa_ai_chat():
         "success": True,
         "response": reply_text,
         "projects": cards,
+        "lead_score": lead_score,
         "mode": mode,
         "elapsed_ms": int((time.time() - t0) * 1000),
     }
@@ -17040,66 +17048,62 @@ def api_crm_social_planner_generate_post():
 @app.route("/api/project/chat", methods=["POST"])
 @app.route("/api/chat", methods=["POST"])
 def nexa_project_chat():
-    """Yiğit Narin CB VIP Projeleri için Gemini destekli RAG Chatbot API."""
-    data = flask_request.json or {}
-    user_msg = data.get("message") or data.get("prompt") or data.get("query") or ""
-    project_id = data.get("project_id") or data.get("projectId") or ""
-    
-    if not user_msg:
-        return jsonify({"ok": False, "reply": "Lütfen bir soru veya mesaj yazın."}), 400
+    """Yiğit Narin CB VIP Projeleri için birleşik NEXA PRIME V2 RAG Chatbot API."""
+    xff = (flask_request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    client_ip = xff or flask_request.remote_addr or "?"
+    if not _nexa_check_rate_limit(client_ip):
+        return jsonify({"ok": False, "success": False, "reply": "Çok hızlı soru gönderiyorsunuz. Lütfen birkaç saniye bekleyin."}), 429
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip() or GEMINI_API_KEY
-    if not api_key:
-        return jsonify({
-            "ok": True,
-            "reply": "Coldwell Banker CB VIP Ankara portföyündeki 22 seçkin proje hakkında detaylı bilgi, kat planları ve güncel fiyat listesi için Yiğit Narin ile WhatsApp üzerinden doğrudan iletişime geçebilirsiniz: +90 532 000 00 00"
-        })
+    data = flask_request.get_json(silent=True) or {}
+    user_msg = (data.get("message") or data.get("prompt") or data.get("query") or "").strip()
+    project_id = (data.get("project_id") or data.get("projectId") or "").strip()
+    history = data.get("history") or []
+    if not isinstance(history, list) or len(history) > 20:
+        history = []
+
+    if not user_msg:
+        return jsonify({"ok": False, "success": False, "reply": "Lütfen bir soru veya mesaj yazın."}), 400
+    if len(user_msg) > 2000:
+        return jsonify({"ok": False, "success": False, "reply": "Soru çok uzun (en fazla 2000 karakter)."}), 400
 
     try:
-        from google import genai
-        from google.genai import types
-
-        # Load project summaries if available
-        summaries_path = os.path.join("static", "data", "nexa_project_summaries.json")
-        project_context = ""
-        if os.path.exists(summaries_path):
-            with open(summaries_path, "r", encoding="utf-8") as f:
-                summaries = json.load(f)
-                if project_id and project_id in summaries:
-                    project_context = json.dumps(summaries[project_id], ensure_ascii=False)
-                else:
-                    project_context = json.dumps(summaries, ensure_ascii=False)[:3000]
-
-        client = genai.Client(api_key=api_key)
-        system_prompt = f"""
-        Sen NexaPrime'sın — Coldwell Banker CB VIP Ankara & Yiğit Narin'in Resmi Yapay Zeka Proje ve Gayrimenkul Yatırım Danışmanısın.
-        Danışman: Yiğit Narin (Broker & PropTech Uzmanı).
-        İletişim: +90 532 000 00 00 | yigit.narin@cb.com.tr
-        Portföyümüzde Ankara'nın 22 prestijli projesi (Beytepe, İncek, Çayyolu, Yaşamkent, Saray, Çakırlar vb.) yer almaktadır.
-        
-        Mevcut Proje Bilgileri:
-        {project_context}
-
-        Kullanıcının sorusuna son derece profesyonel, nazik, net ve güven verici Türkçe ile yanıt ver. Fiyatlar ve detaylar için Yiğit Narin'e yönlendir.
-        """
-
-        resp = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=f"{system_prompt}\n\nKullanıcı Sorusu: {user_msg}",
-            config=types.GenerateContentConfig(
-                temperature=0.7,
-                max_output_tokens=600
+        cards, mode, reply_text = [], "heuristic", ""
+        if _NEXA_IMPORT_OK:
+            result = process_nexa_query(user_msg, history=history)
+            cards = result.get("projects", [])
+            reply_text = result.get("response", "")
+            if result.get("guardrail"):
+                mode = "guardrail"
+            else:
+                project = _nexa_find_project(project_id) if project_id else None
+                if not project:
+                    named = extract_keywords_and_projects(user_msg)
+                    if len(named) == 1:
+                        project = _nexa_find_project(named[0])
+                rag_reply = _nexa_cognitive_chat(user_msg, project=project, history=history)
+                if rag_reply:
+                    mode = "cognitive-rag"
+                    reply_text = rag_reply
+            reply_text = _nexa_clean_ai_reply(reply_text)
+        if not reply_text:
+            reply_text = (
+                "Coldwell Banker CB VIP Ankara portföyündeki güncel projeler, kat planları ve fiyat listesi için "
+                "Yiğit Narin ile WhatsApp üzerinden doğrudan iletişime geçebilirsiniz: 0532 451 40 08"
             )
-        )
-
-        reply_text = (resp.text or "").strip()
-        return jsonify({"ok": True, "reply": reply_text})
-
-    except Exception as e:
-        print(f"nexa_project_chat hatası: {e}")
         return jsonify({
             "ok": True,
-            "reply": f"Proje sunumu ve detaylı bilgi için Yiğit Narin ile iletişime geçebilirsiniz. (Hata: {e})"
+            "success": True,
+            "reply": reply_text,
+            "response": reply_text,
+            "projects": cards,
+            "mode": mode,
+        })
+    except Exception as e:
+        _nexa_telemetry({"event": "legacy_chat_error", "ip": client_ip, "err": str(e)[:200]})
+        return jsonify({
+            "ok": True,
+            "success": True,
+            "reply": "Proje sunumu ve detaylı bilgi için Yiğit Narin ile WhatsApp (0532 451 40 08) üzerinden iletişime geçebilirsiniz."
         })
 
 @app.route("/api/nexa/projects", methods=["GET"])

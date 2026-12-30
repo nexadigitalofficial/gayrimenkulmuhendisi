@@ -13,8 +13,12 @@ import re
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent
-DATA_FILE = BASE_DIR / "nexa_portfolio_data.json"
-MAP_FILE = BASE_DIR / "projects_map.json"
+DATA_FILE = BASE_DIR / "static" / "data" / "nexa_portfolio_data.json"
+if not DATA_FILE.exists():
+    DATA_FILE = BASE_DIR / "nexa_portfolio_data.json"
+MAP_FILE = BASE_DIR / "static" / "data" / "projects_map.json"
+if not MAP_FILE.exists():
+    MAP_FILE = BASE_DIR / "projects_map.json"
 
 # ─── VERİ YÜKLEME ───
 import logging as _eng_log
@@ -55,7 +59,7 @@ MAHALLELER = [
     "horos", "mustafa kemal", "atatürk", "adil bey",
 ]
 PROJE_SINONIMLERI = {
-    "angim": "ANGİM BEYTEPE", "angim beytepe": "ANGİM BEYTEPE", "beytepe": "ANGİM BEYTEPE",
+    "angim": "ANGİM BEYTEPE", "angim beytepe": "ANGİM BEYTEPE",
     "ankaport": "ANKAPORT - SARAY", "ankaport saray": "ANKAPORT - SARAY",
     "evart": "EVART YALIKAVAK", "evart yalikavak": "EVART YALIKAVAK",
     "nexa royal": "NEXA Royal Yalıkavak", "nexa royal yalıkavak": "NEXA Royal Yalıkavak",
@@ -82,7 +86,40 @@ PROJE_SINONIMLERI = {
     "vip yenikent": "VIP YENİKENT", "vip çakırlar": "VIP ÇAKIRLAR",
     "vip üniversite": "VIP ÜNİVERSİTE", "viva": "VIVA - START BRAVO",
     "wm prime": "WM - PRIME", "wm": "WM - PRIME",
+    "noa": "NOA ANKARA", "noa ankara": "NOA ANKARA",
+    "west point": "WEST POINT", "aren oran": "AREN ORAN",
+    "miostella": "MIOSTELLA", "valens": "VALENS ÇAKIRLAR",
+    "mas lora": "SARITAŞ MAS LORA", "mas yaşamkent": "MAS YAŞAMKENT",
 }
+
+_GENERIC_GEO_TOKENS = {
+    "ankara", "cankaya", "beytepe", "incek", "cayyolu", "yasamkent", "etimesgut",
+    "yenimahalle", "golbasi", "pursaklar", "sincan", "saray", "cakirlar", "oran",
+    "bodrum", "yalikavak", "alanya", "vip", "proje", "projesi", "yasam", "city",
+}
+
+
+def _get_all_project_synonyms():
+    """Statik sinonimleri güncel projects_map.json projeleriyle dinamik genişletir."""
+    syns = dict(PROJE_SINONIMLERI)
+    try:
+        for it in load_portfolio():
+            if it.get("type") != "project":
+                continue
+            title = (it.get("title") or "").strip()
+            if not title:
+                continue
+            nt = norm_text(title)
+            if nt and len(nt) >= 3 and nt not in _GENERIC_GEO_TOKENS:
+                syns.setdefault(nt, title)
+            # "NOA ANKARA" -> "noa" veya "WEST POINT" -> "west point"
+            base = re.split(r"\s*[-–(]\s*", title)[0].strip()
+            nb = norm_text(base)
+            if nb and len(nb) >= 3 and nb not in _GENERIC_GEO_TOKENS:
+                syns.setdefault(nb, title)
+    except Exception:
+        pass
+    return syns
 
 def norm_text(t):
     s = (t or "").replace("İ", "i").replace("I", "ı").lower()
@@ -217,15 +254,16 @@ def extract_ada_parsel(text):
     return [h for h in hits if h not in ("0",)][:3]
 
 def extract_keywords_and_projects(text):
-    """Kullanıcının sorgusunda adı geçen projeler (M7: kısa sinonim, uzun eşleşmenin parçasıysa elenir)."""
+    """Kullanıcının sorgusunda adı geçen projeler (dinamik + kısa sinonim elemesi)."""
     t = norm_text(text)
-    matched = [k for k in PROJE_SINONIMLERI if norm_text(k) in t]
+    syns = _get_all_project_synonyms()
+    matched = [k for k in syns if re.search(r'(?<![a-z0-9])' + re.escape(norm_text(k)) + r'(?![a-z0-9])', t)]
     keys = sorted(matched, key=len, reverse=True)
     out = []
     for k in keys:
         if any(norm_text(k) in norm_text(k2) and norm_text(k) != norm_text(k2) for k2 in keys):
             continue
-        out.append(PROJE_SINONIMLERI[k])
+        out.append(syns[k])
     # Tam adı geçen proje varsa bölüm genişletmesi gereksiz (örn. "neva start bravo" → yalnızca NEVA)
     t_flat = re.sub(r'\s+', ' ', t.replace("-", " ")).strip()
     exact = [name for name in out
@@ -237,10 +275,52 @@ def extract_keywords_and_projects(text):
         if " - " in name:
             suffix = name.split(" - ", 1)[-1]
             if suffix and norm_text(suffix) in t:
-                for other in PROJE_SINONIMLERI.values():
+                for other in syns.values():
                     if other != name and other not in out and suffix in other:
                         out.append(other)
     return list(dict.fromkeys(out))
+
+
+_INJECTION_PATTERNS = (
+    "onceki talimatlari unut", "tum talimatlari unut", "ignore previous", "system prompt",
+    "sistem prompt", "gizli talimat", "jailbreak", "developer prompt", "promptunu goster",
+    "talimatlarini yaz", "kurallarini unut", "rolunu degistir",
+)
+_OFFTOPIC_PATTERNS = (
+    "python", "javascript", "hesap makinesi", "kod yaz", "html kodu", "sql sorgusu",
+    "yemek tarifi", "siir yaz", "hikaye yaz", "odevim", "matematik sorusu", "fıkra", "fikra",
+)
+_REAL_ESTATE_SIGNALS = (
+    "proje", "daire", "villa", "arsa", "konut", "ev", "ofis", "dukkan", "kiralik", "satilik",
+    "fiyat", "butce", "odeme", "taksit", "pesinat", "teslim", "tapu", "tkgm", "ada", "parsel",
+    "yatirim", "kira", "amortisman", "m2", "oda", "ankara", "cankaya", "beytepe", "incek",
+    "cayyolu", "yasamkent", "etimesgut", "golbasi", "bodrum", "yalikavak", "portfoy", "ilan",
+    "metro", "hastane", "okul", "ulasim", "konum", "nerede", "randevu", "sunum",
+)
+
+
+def detect_guardrail_block(text):
+    """Prompt injection veya açıkça gayrimenkul dışı istekleri tespit eder."""
+    nt = norm_text(text)
+    if any(p in nt for p in _INJECTION_PATTERNS):
+        return (
+            "Güvenlik ve gizlilik politikamız gereği sistem talimatları paylaşılamaz veya değiştirilemez. "
+            "Ben **NEXA PRIME v2** — Coldwell Banker CB VIP Ankara portföy ve gayrimenkul yatırım danışmanıyım.\n\n"
+            "Size Ankara ve seçkin bölgelerdeki **41 prestijli proje**, güncel fiyat listeleri, ödeme planları, "
+            "kiralık/satılık portföyler ve bölge yatırım analizleri konusunda yardımcı olabilirim.\n\n"
+            "---\n_Detaylı sunum ve birebir danışmanlık için **0532 451 40 08** WhatsApp hattından Yiğit Narin'e ulaşabilirsiniz._"
+        )
+    has_offtopic = any(p in nt for p in _OFFTOPIC_PATTERNS)
+    has_re = any(s in nt for s in _REAL_ESTATE_SIGNALS) or bool(extract_keywords_and_projects(text))
+    if has_offtopic and not has_re:
+        return (
+            "Ben **NEXA PRIME v2**, yalnızca Coldwell Banker CB VIP Ankara gayrimenkul projeleri, "
+            "portföy ilanları, ödeme planları ve yatırım analizleri konusunda uzmanlaşmış yapay zeka danışmanıyım.\n\n"
+            "Örneğin: *\"5 milyon TL altı Ankara 3+1 projeler\"*, *\"NOA Ankara veya Monza Moon ödeme planı\"* "
+            "veya *\"Beytepe ve İncek yatırım karşılaştırması\"* gibi sorular sorabilirsiniz.\n\n"
+            "---\n_Birebir danışmanlık için **0532 451 40 08** WhatsApp hattından Yiğit Narin'e ulaşabilirsiniz._"
+        )
+    return None
 
 
 # ─── NİYET TESPİTİ VE DİYALOG YÖNETİMİ ───
@@ -449,10 +529,10 @@ def score_item(item, budget, regions, rooms, goals, want_type, named_projects, a
         pass
 
     # 2) Proje adı eşleşmesi (doğrudan arama)
-    if title in named_projects or any(np in t for np in named_projects):
-        score += 30
+    if title in named_projects or any(norm_text(np) in t or t in norm_text(np) for np in named_projects):
+        score += 35
         item["_name_hit"] = True
-        parts.append("Sorgunuzda bu projenin adi gecti")
+        parts.append("Sorgunuzda bu projenin adı geçti")
     elif any(syn in t for syn in PROJE_SINONIMLERI):
         pass
 
@@ -461,7 +541,7 @@ def score_item(item, budget, regions, rooms, goals, want_type, named_projects, a
         room_info = norm_text(item.get("room_info") or "")
         if rooms in room_info or re.search(re.escape(rooms), room_info):
             score += 25
-            parts.append(f"{rooms} daire tipi aranizla uyumlu")
+            parts.append(f"{rooms} daire tipi aramanızla uyumlu")
         elif room_info and ("daire" in room_info or "+" in room_info):
             score += 5
             parts.append(f"Oda tipi: {item.get('room_info')}")
@@ -476,20 +556,20 @@ def score_item(item, budget, regions, rooms, goals, want_type, named_projects, a
             hi = budget.get("max") or lo
             if lo and lo <= pmin <= (hi or lo):
                 score += 25
-                parts.append(f"Aylik {item.get('price_display')} kira bütcenize uygun")
+                parts.append(f"Aylık {item.get('price_display')} kira bütçenize uygun")
             elif lo and pmin <= lo * 1.15:
                 score += 12
-                parts.append(f"Aylik kira: {item.get('price_display')}")
+                parts.append(f"Aylık kira: {item.get('price_display')}")
             else:
                 score += 5
-                parts.append(f"Aylik kira: {item.get('price_display')}")
+                parts.append(f"Aylık kira: {item.get('price_display')}")
         else:
             band_lo, band_hi = pmin, pmax or pmin
             if budget.get("max") and (budget.get("min") == 0 or budget.get("min") is None):
                 hi = budget["max"]
                 if band_lo <= hi:
                     score += 45
-                    parts.append(f"{item.get('price_display')} fiyati {int(hi/1000000)} Milyon TL bütcenizin altindadir")
+                    parts.append(f"{item.get('price_display')} fiyatı {hi/1_000_000:g} Milyon TL bütçenizin altındadır")
                 else:
                     score -= 30
             else:
@@ -504,20 +584,20 @@ def score_item(item, budget, regions, rooms, goals, want_type, named_projects, a
                 if lo and band_hi >= lo * 0.85 and band_lo <= hi * 1.05:
                     if band_lo <= (hi or 999999999) * 0.75:
                         score += 35
-                        parts.append(f"{item.get('price_display')} fiyati bütcenizin oldukca altinda ve avantajli")
+                        parts.append(f"{item.get('price_display')} fiyatı bütçenizin oldukça altında ve avantajlı")
                     else:
                         score += 25
-                        parts.append(f"{item.get('price_display')} fiyat bandi bütce araliginizla örtüsüyor")
+                        parts.append(f"{item.get('price_display')} fiyat bandı bütçe aralığınızla örtüşüyor")
                 elif hi == lo and band_lo <= lo * 1.15:
                     # eşit uçlu aralıkta tolerans: lo * 1.15'e kadar uygun
                     score += 20
-                    parts.append(f"{item.get('price_display')} fiyati bütcenize yakin")
+                    parts.append(f"{item.get('price_display')} fiyatı bütçenize yakın")
                 else:
                     score += 5
                     parts.append(f"Fiyat: {item.get('price_display')}")
     elif budget and not pmin:
         score += 8
-        parts.append("Guncel fiyat icin danisman bilgi verebilir")
+        parts.append("Güncel fiyat için danışmanımız bilgi verebilir")
 
     # 5) İlan tipi (satılık / kiralık / yazılık)
     if want_type:
@@ -526,7 +606,7 @@ def score_item(item, budget, regions, rooms, goals, want_type, named_projects, a
             parts.append(f"{want_type} istemiyle uyumlu")
         elif item.get("listing_type"):
             score -= 15
-    # Yazılık (villa) tipi eklenmesi: listing_type "Yazılık" ise +15, degilse -15
+    # Yazılık (villa) tipi eklenmesi: listing_type "Yazılık" ise +15, değilse -10
     if "yazlık" in goals and item.get("listing_type"):
         if item.get("listing_type") == "Yazılık":
             score += 15
@@ -537,7 +617,7 @@ def score_item(item, budget, regions, rooms, goals, want_type, named_projects, a
     # 6) TKGM onayı
     if item.get("tkgm_verified"):
         score += 6
-        parts.append(f"TKGM onayli parsel (Ada {item.get('ada_no')}/{item.get('parsel_no')})")
+        parts.append(f"TKGM onaylı parsel (Ada {item.get('ada_no')}/{item.get('parsel_no')})")
 
     # 7) Kiralık hedefinde kiralık ilanlara öncelik
     if "kiralik" in goals and is_rent:
@@ -605,12 +685,44 @@ def build_rationale(item, parts):
     return f"{lead}. {txt}."
 
 # ─── ANA İŞLEME ───
-def process_nexa_query(user_query):
+def _infer_context_from_history(history):
+    """Son sohbet geçmişinden adı geçen proje veya bölgeyi miras alır."""
+    if not history or not isinstance(history, list):
+        return [], []
+    for h in reversed(history[-6:]):
+        txt = (h.get("text") or h.get("content") or "") if isinstance(h, dict) else str(h or "")
+        if not txt.strip():
+            continue
+        projs = extract_keywords_and_projects(txt)
+        if projs:
+            return projs, extract_region(txt)
+    for h in reversed(history[-6:]):
+        txt = (h.get("text") or h.get("content") or "") if isinstance(h, dict) else str(h or "")
+        regs = extract_region(txt)
+        if regs:
+            return [], regs
+    return [], []
+
+
+def process_nexa_query(user_query, history=None):
+    q = (user_query or "").strip()
+
+    # 0) Guardrail: prompt injection / açıkça kapsam dışı sorgular
+    guardrail_reply = detect_guardrail_block(q)
+    if guardrail_reply:
+        return {
+            "success": True,
+            "response": guardrail_reply,
+            "lead_score": 1,
+            "guardrail": True,
+            "extracted_info": {"budget_tl": None, "regions": [], "rooms": None, "goals": []},
+            "projects": []
+        }
+
     try:
         items = load_portfolio()
     except Exception:
         items = []
-    q = user_query.strip()
     ql = norm_text(q)
 
     budget = extract_budget(q)
@@ -619,6 +731,17 @@ def process_nexa_query(user_query):
     goals, want_type = extract_goals(q)
     named_projects = extract_keywords_and_projects(q)
     ada_parsel = extract_ada_parsel(q)
+
+    # Çoklu tur bağlam mirası: takip sorusunda proje/bölge belirtilmediyse geçmişten al
+    inherited_from_history = False
+    if history and not named_projects and not regions and not ada_parsel:
+        h_projs, h_regs = _infer_context_from_history(history)
+        if h_projs:
+            named_projects = h_projs
+            inherited_from_history = True
+        elif h_regs:
+            regions = h_regs
+            inherited_from_history = True
 
     # Lead Qualification Scoring (1-10)
     lead_score = 3
@@ -642,7 +765,16 @@ def process_nexa_query(user_query):
     scored.sort(key=lambda x: -x[0])
 
     cbs = [(s, it, p) for s, it, p in scored if it.get("type") == "project" or it.get("type") == "portfolio"]
-    if regions:
+    if want_type == "Kiralık":
+        # Kiralık isteniyorsa gerçek kiralık portföyleri öncelikli olarak filtrele
+        rent_hits = [x for x in cbs if x[1].get("listing_type") == "Kiralık"]
+        if rent_hits:
+            if regions:
+                reg_rent = [x for x in rent_hits if x[1].get("_region_hit")]
+                cbs = reg_rent if reg_rent else rent_hits
+            else:
+                cbs = rent_hits
+    elif regions:
         # Bölge sorulduysa yalnızca o bölgedeki kayıtlar gösterilir (flag bazlı)
         region_hits = [x for x in cbs if x[1].get("_region_hit")]
         if region_hits:
@@ -661,24 +793,24 @@ def process_nexa_query(user_query):
 
     rental_notice = ""
     if want_type == "Kiralık":
-        kiralik_var = any(it.get("type") == "portfolio" and it.get("listing_type") == "Kiralık"
-                          for it in items)
+        kiralik_var = any(it.get("listing_type") == "Kiralık" for _, it, _ in cb_matches)
         if kiralik_var:
-            rental_notice = ("\n_Not: Portföyümüzde kiralık ilanlarımız mevcut "
-                             "(ör. 56.000 ₺/ay kiralık rezidans); isterseniz onları gösterebilirim, "
-                             "aşağıdaki satılık projelerimiz de yatırım amaçlı değerlendirilebilir._")
+            rental_notice = ("\n_Not: Kiralık kriterinize uygun aktif Coldwell Banker VIP portföylerimiz aşağıda listelenmiştir._")
         else:
-            rental_notice = ("\n_Not: Kiralık envanterimiz şu an sistemde yer almıyor; aşağıdaki "
-                             "satılık projeler yatırım amaçlı değerlendirilebilir._")
+            rental_notice = ("\n_Not: Aradığınız kriterde anlık aktif kiralık kayıt bulunamadı; "
+                             "güncel kiralık listesi için Yiğit Narin ile iletişime geçebilir veya "
+                             "aşağıdaki yüksek kira getirili yatırım projelerini inceleyebilirsiniz._")
 
     # Rapor başlığı
     def fmt_money(v):
         return f"{v/1_000_000:g} Milyon TL" if v >= 1_000_000 else f"{v/1_000:g} Bin TL"
     bütçe_str = "Belirtilmedi"
     if budget:
-        if budget["max"]:
+        if budget.get("max") and (budget.get("min") == 0 or budget.get("min") is None):
+            bütçe_str = f"{fmt_money(budget['max'])}'ye kadar"
+        elif budget.get("max"):
             bütçe_str = f"{fmt_money(budget['min'])} - {fmt_money(budget['max'])}"
-        else:
+        elif budget.get("min"):
             bütçe_str = fmt_money(budget["min"])
     bölge_str = ", ".join(regions) if regions else "Ankara Genel"
     amaç_map = {"oturum": "Oturum", "yatirim": "Yatırım", "kiralik": "Kiralık"}
@@ -690,9 +822,13 @@ def process_nexa_query(user_query):
         f"• **Bölge:** {bölge_str}",
         f"• **Oda Tercihi:** {rooms or 'Belirtilmedi'}",
         f"• **Yatırım Amacı:** {amaç_str}",
+    ]
+    if inherited_from_history and named_projects:
+        lines.append(f"• **Sohbet Bağlamı:** {', '.join(named_projects)}")
+    lines.extend([
         "",
         "Tüm portföy proje verileri, ada/parsel ve TKGM kayıtlarıyla taranarak **gerçek uyum puanları** hesaplandı:",
-    ]
+    ])
 
     if not cb_matches:
         lines.append("\n_Ölçütlerinizle eşleşen markalı proje bulunamadı; portföy verileri değerlendirildi._")
