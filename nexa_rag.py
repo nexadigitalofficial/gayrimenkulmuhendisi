@@ -603,9 +603,17 @@ def _offline_project_rag_answer(project, msg, is_location_query):
             sections.append(f"\n**Kayıtlı Ödeme & Proje Özeti:**\n{summary}")
         else:
             ctx = build_project_context(project["id"], query=msg)
-            doc_lines = [ln for ln in ctx.splitlines() if ln.startswith("[") and ("FİYAT" in ln.upper() or "ÖDEME" in ln.upper() or "SUNUM" in ln.upper())]
-            for dl in doc_lines[:3]:
-                sections.append(f"- {dl[:260]}")
+            meta_prefixes = ("[AD]", "[EKOSİSTEM]", "[GAYRİMENKUL", "[FİYAT", "[ODA", "[NET", "[LOKASYON", "[ADA", "[AÇIKLAMA", "[BELGE]")
+            doc_lines = [
+                ln for ln in ctx.splitlines()
+                if ln.startswith("[") and not any(ln.startswith(mp) for mp in meta_prefixes)
+                and ("FİYAT" in ln.upper() or "ÖDEME" in ln.upper() or "SUNUM" in ln.upper())
+            ]
+            if doc_lines:
+                for dl in doc_lines[:3]:
+                    sections.append(f"- {dl[:260]}")
+            elif project.get("description"):
+                sections.append(f"\n{project['description']}")
     else:
         sections.append(f"### {name} — Proje Detay Analizi")
         sections.append(f"- **Lokasyon:** {loc or 'Ankara'}")
