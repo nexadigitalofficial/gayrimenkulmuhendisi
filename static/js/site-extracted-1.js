@@ -1197,7 +1197,11 @@
 
     function resolveIntelImage(post, index) {
       const raw = post.image || post.image_url || '';
-      if (raw && !raw.includes('photo-1600607687939-ce8a6c25118c') && !raw.includes('photo-1560518883-ce09059eeffa')) {
+      const titleLow = (post.title || '').toLowerCase();
+      if (titleLow.includes('güneybatı aksında') || !raw || raw.includes('photo-1560518883') || raw.includes('photo-1600607687939') || raw.includes('photo-1486406146926')) {
+        return '/static/img/nexa_intelligence_cover.jpg';
+      }
+      if (raw) {
         return raw;
       }
       const cat = (post.category || '').toLowerCase();

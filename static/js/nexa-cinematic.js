@@ -516,7 +516,7 @@
           else projCnt += 1;
           const parts = (g.rec.subtitle || 'Ankara').split(/[·,]/).map((s) => s.trim()).filter(Boolean);
           // Skip room/area specs like "3+1", "150 m2(brüt)" and pick real neighborhood/district name
-          const areaRaw = parts.find((p) => !/^\d+(\.\d+)?\s*\+\s*\d|m2|m²|brüt|net/i.test(p)) || parts[parts.length - 1] || 'Ankara';
+          const areaRaw = parts.find((p) => !/^\d+(\.\d+)?\s*\+\s*\d|m2|m²|brüt|net/i.test(p)) || 'Çankaya';
           if (areaRaw && areaRaw.length <= 24) {
             areaFreq[areaRaw] = (areaFreq[areaRaw] || 0) + 1;
           }
