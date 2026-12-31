@@ -269,7 +269,7 @@ class IntelligencePipeline:
                     title=title,
                     summary=summary,
                     content=content,
-                    image_url=raw_articles[0].image_url or "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80",
+                    image_url=raw_articles[0].image_url or "/static/img/nexa_intelligence_cover.jpg",
                     category=topics[0].name if topics else "Piyasa Analizi",
                     read_time=read_time,
                     status=ContentStatus.PUBLISHED,

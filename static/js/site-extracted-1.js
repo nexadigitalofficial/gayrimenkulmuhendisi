@@ -532,7 +532,7 @@
       function buildPopupHtml(listing) {
         const badgeClass = listing.type === 'Kiralık' ? 'badge-kiralik' : 'badge-satilik';
         const waMsg = encodeURIComponent(`✦ [NEXA HARİTA VIP TALEBİ]\nReferans: ${listing.title}\nFiyat: ${listing.price || '—'}\nDetaylı sunum dosyası ve yer görme randevusu almak istiyorum.`);
-        const imgSrc = listing.img || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=400&q=70';
+        const imgSrc = listing.img || '/static/img/nexa_intelligence_cover.jpg';
 
         // Dinamik Mekansal Yakınlık İstihbaratı (Haversine Zekası)
         const prox = (listing.lat && listing.lng) ? getProximityIntelligence(listing.lat, listing.lng) : null;
@@ -542,7 +542,7 @@
             <div class="popup-img-wrap">
               <img class="popup-img" src="${imgSrc}" 
                    alt="${listing.title}"
-                   onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=400&q=70'">
+                   onerror="this.src='/static/img/nexa_intelligence_cover.jpg'">
               <div class="popup-img-scrim"></div>
               <span class="popup-badge ${badgeClass}">${listing.type}</span>
             </div>
@@ -607,7 +607,7 @@
             <img class="map-listing-thumb" 
                  src="${listing.img || 'https://via.placeholder.com/64'}" 
                  alt="${listing.title}"
-                 onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=64&q=60'">
+                 onerror="this.src='/static/img/nexa_intelligence_cover.jpg'">
             <div class="map-listing-info">
               <div class="map-listing-title">${listing.title}</div>
               <div class="map-listing-price">${listing.price || '—'}</div>
@@ -638,7 +638,7 @@
           listings = [
             { title:"Ankara'da Lüks 4+1 Dublex", price:"8.500.000 TL", type:"Satılık", rooms:"4+1", area:"220 m²", link:"#contact", img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=280&q=80", lat:39.940, lng:32.865 },
             { title:"Premium Site İçi 3+1", price:"35.000 TL/ay", type:"Kiralık", rooms:"3+1", area:"165 m²", link:"#contact", img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=280&q=80", lat:39.925, lng:32.845 },
-            { title:"Ankara Merkezi Satılık Daire", price:"5.200.000 TL", type:"Satılık", rooms:"3+1", area:"145 m²", link:"#contact", img:"https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=280&q=80", lat:39.930, lng:32.870 },
+            { title:"Ankara Merkezi Satılık Daire", price:"5.200.000 TL", type:"Satılık", rooms:"3+1", area:"145 m²", link:"#contact", img:"/static/img/nexa_intelligence_cover.jpg", lat:39.930, lng:32.870 },
             { title:"Yeni Yapı 2+1 Lüks Daire", price:"22.000 TL/ay", type:"Kiralık", rooms:"2+1", area:"115 m²", link:"#contact", img:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=280&q=80", lat:39.915, lng:32.880 },
             { title:"Ankara'da Satılık Villa", price:"18.500.000 TL", type:"Satılık", rooms:"5+2", area:"380 m²", link:"#contact", img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=280&q=80", lat:39.950, lng:32.835 },
             { title:"Lüks Rezidans Dairesi", price:"6.800.000 TL", type:"Satılık", rooms:"3+1", area:"155 m²", link:"#contact", img:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=280&q=80", lat:39.935, lng:32.850 }
@@ -1180,6 +1180,7 @@
 
     // Curated Ultra-HD Imagery for Intelligence Articles (Prevents Identical Image Clones)
     const CURATED_INTEL_IMAGES = [
+      '/static/img/nexa_intelligence_cover.jpg', // NEXA Intelligence Ankara Dusk Skyline (Primary)
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80', // Financial Skyscraper
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80', // Modern Luxury Villa
       'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80', // Market Charts & Terminal
@@ -1703,14 +1704,14 @@
       
       // Upgrade Coldwell Banker thumbnail (_331X224) to ultra-crisp 2K/3K/4K original resolution
       function resolveUltraHdCover(url) {
-        if (!url) return 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85';
+        if (!url) return '/static/img/nexa_intelligence_cover.jpg';
         if (url.includes('cb.com.tr') || url.includes('StockMediaFiles')) {
           return url.replace(/_\d+[xX]\d+(\.[a-zA-Z0-9]+)$/, '$1');
         }
         return url;
       }
 
-      const rawImgSrc = listing.img || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85';
+      const rawImgSrc = listing.img || '/static/img/nexa_intelligence_cover.jpg';
       const imgSrc = resolveUltraHdCover(rawImgSrc);
       const isKiralik = listing.type === 'Kiralık';
       const badgeClass = isKiralik ? 'nxc-badge-kiralik-luxury' : 'nxc-badge-satilik-luxury';
@@ -1740,7 +1741,7 @@
             src="${imgSrc}"
             alt="${title}"
             loading="lazy"
-            onerror="if (this.src !== '${rawImgSrc}') { this.src = '${rawImgSrc}'; } else { this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85'; }"
+            onerror="if (this.src !== '${rawImgSrc}') { this.src = '${rawImgSrc}'; } else { this.src='/static/img/nexa_intelligence_cover.jpg'; }"
           >
           <div class="nxc-img-overlay"></div>
           
@@ -1872,7 +1873,7 @@
           title: "Ankara Merkezi Satılık Daire",
           price: "5.200.000 TL",
           loc: "Ankara, Çankaya",
-          img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80",
+          img: "/static/img/nexa_intelligence_cover.jpg",
           type: "Satılık",
           rooms: "3+1",
           area: "145 m²"

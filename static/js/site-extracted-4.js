@@ -228,7 +228,7 @@
 
         card.innerHTML = `
           <div class="card-img-wrapper" id="site-card-img-${p.id}">
-            <img src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'">
+            <img src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.src='/static/img/nexa_intelligence_cover.jpg'">
             <span class="nxc-badge" style="position:absolute; top:10px; left:10px; background:var(--gold); color:var(--deep-navy); font-weight:800; font-size:10px; padding:3px 9px; border-radius:20px; font-family:'Outfit',sans-serif;">
               ✦ LANSMAN PROJESİ
             </span>
@@ -569,7 +569,7 @@
       const price = escapeHtml(p ? (p.price_display || 'Fiyat Sorunuz') : 'Fiyat Sorunuz');
 
       wrapper.innerHTML = `
-        <img src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80'">
+        <img src="${imgSrc}" alt="${title}" loading="lazy" onerror="this.src='/static/img/nexa_intelligence_cover.jpg'">
         <span class="nxc-badge" style="position:absolute; top:10px; left:10px; background:var(--gold); color:var(--deep-navy); font-weight:800; font-size:10px; padding:3px 9px; border-radius:20px; font-family:'Outfit',sans-serif;">
           ✦ LANSMAN PROJESİ
         </span>

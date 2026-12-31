@@ -36,7 +36,7 @@
 
       track.innerHTML = images.map(function(src, i){
         return '<div class="nxp-slide">' +
-          '<img src="' + esc(src) + '" alt="Fotoğraf ' + (i+1) + '" loading="eager" draggable="false" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80\'">' +
+          '<img src="' + esc(src) + '" alt="Fotoğraf ' + (i+1) + '" loading="eager" draggable="false" onerror="this.onerror=null;this.src=\'/static/img/nexa_intelligence_cover.jpg\'">' +
           '<div class="nxp-slide-overlay"></div>' +
         '</div>';
       }).join('');
@@ -705,7 +705,7 @@
 
       // Set initial skeleton info
       var heroImg = document.getElementById('nxp-p-hero-img');
-      if (heroImg) heroImg.src = img || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80';
+      if (heroImg) heroImg.src = img || '/static/img/nexa_intelligence_cover.jpg';
       var badgeTx = document.getElementById('nxp-p-badge-tx');
       if (badgeTx) badgeTx.textContent = isRental ? 'KİRALIK' : 'SATILIK';
       var badgeRooms = document.getElementById('nxp-p-badge-rooms');
