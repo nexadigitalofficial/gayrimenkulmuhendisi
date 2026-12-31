@@ -32,6 +32,7 @@
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/nexa-crm-hub.css?v=1">
 
     <style>
         /* ── DESIGN TOKENS (Nexa CRM Pro v2 — Audit uygulama) ─────── */
@@ -1755,6 +1756,14 @@
                 <button @click="activeView = 'buyer'" :class="{ active: activeView === 'buyer' }" class="sidebar-item">
                     <i class="fas fa-user-check"></i> Alıcı Paneli
                 </button>
+                <button id="navBtnCrmBuyerPortal" @click="activeView = 'buyer_portal'" onclick="if(window.NexaCrmHub)window.NexaCrmHub.mountBuyerPortal()" :class="{ active: activeView === 'buyer_portal' }" class="sidebar-item" style="color: #34d399; background: linear-gradient(135deg, rgba(16,185,129,0.14) 0%, rgba(212,175,106,0.10) 100%); border: 1px solid rgba(16,185,129,0.38); margin-top: 4px;">
+                    <i class="fas fa-bullseye" style="width:16px; color:#34d399;"></i> Alıcı Paneli &amp; Eşleştirme
+                    <span class="sidebar-item-badge" style="background:#10b981; color:#0b0f17; font-size:10px;">VIP</span>
+                </button>
+                <button id="navBtnCrmNexaOs" @click="activeView = 'nexa_os'" onclick="if(window.NexaCrmHub)window.NexaCrmHub.mountNexaOs()" :class="{ active: activeView === 'nexa_os' }" class="sidebar-item" style="color: #f3dc9b; background: linear-gradient(135deg, rgba(212,175,106,0.15) 0%, rgba(14,165,233,0.10) 100%); border: 1px solid rgba(212,175,106,0.40); margin-top: 4px;">
+                    <i class="fas fa-compass" style="width:16px; color:#d4af6a;"></i> NEXA.OS &amp; Ofis Tara
+                    <span class="sidebar-item-badge" style="background:#d4af6a; color:#0b0f17; font-size:10px;">OS</span>
+                </button>
                 <button @click="activeView = 'my_listings'; loadMyListings();" :class="{ active: activeView === 'my_listings' }" class="sidebar-item" style="color: var(--gold);">
                     <i class="fas fa-crown" style="width:16px"></i> İlanlarım
                 </button>
@@ -1826,6 +1835,8 @@
                     <span v-else-if="activeView === 'proactive_radar'">🚨 Proaktif Pazar Radarı & Fiyat İndirimi Alarmları</span>
                 <span v-else-if="activeView === 'social_autopilot'">Sosyal Medya Autopilot & İçerik Stüdyosu</span>
                     <span v-else-if="activeView === 'buyer'">Alıcı Paneli</span>
+                    <span v-else-if="activeView === 'buyer_portal'">🎯 Alıcı Paneli, WhatsApp &amp; Telegram Eşleştirme Merkezi</span>
+                    <span v-else-if="activeView === 'nexa_os'">🧭 NEXA.OS Komuta Merkezi &amp; Ofis Tara</span>
                     <span v-else-if="activeView === 'tasks_notes'">📝 İş Takip, Görevler & Notlar (Gemini AI Ses)</span>
                 </span>
                 <div class="header-metric-strip">
@@ -1907,6 +1918,12 @@
                         <button @click="activeView = 'buyer'; showMenu=false" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 flex items-center gap-3 text-sm">
                             <i class="fas fa-user-check" style="color: #a855f7"></i><span>Alıcı Paneli</span>
                         </button>
+                        <button @click="activeView = 'buyer_portal'; showMenu=false" onclick="if(window.NexaCrmHub)window.NexaCrmHub.mountBuyerPortal()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 flex items-center gap-3 text-sm" style="color: #34d399; font-weight:700;">
+                            <i class="fas fa-bullseye" style="color: #34d399"></i><span>Alıcı Paneli &amp; Eşleştirme</span>
+                        </button>
+                        <button @click="activeView = 'nexa_os'; showMenu=false" onclick="if(window.NexaCrmHub)window.NexaCrmHub.mountNexaOs()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 flex items-center gap-3 text-sm" style="color: #f3dc9b; font-weight:700;">
+                            <i class="fas fa-compass" style="color: #d4af6a"></i><span>NEXA.OS &amp; Ofis Tara</span>
+                        </button>
                         <button onclick="window.location.href='/dashboard'" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 flex items-center gap-3 text-sm" style="color: var(--brand)">
                             <i class="fas fa-globe" style="color: var(--brand)"></i><span>NEXA OS'e Dön</span>
                         </button>
@@ -1930,6 +1947,12 @@
 
             <!-- ── ANA SAYFA İÇERİĞİ ────────────────────────────── -->
             <main class="main-content">
+
+            <!-- ── NEXA.OS & OFİS TARA KOMUTA MERKEZİ (nexa-crm-hub.js) ── -->
+            <div v-show="activeView === 'nexa_os'" id="crmNexaOsView" class="nxh-root space-y-6 fade-in"></div>
+
+            <!-- ── ALICI PANELİ, WHATSAPP & TELEGRAM MERKEZİ (nexa-crm-hub.js) ── -->
+            <div v-show="activeView === 'buyer_portal'" id="crmBuyerPortalView" class="nxh-root space-y-6 fade-in"></div>
 
             <!-- ── İLANLARIM (MY LISTINGS) ── -->
             <div v-if="activeView === 'my_listings'" class="space-y-6">
@@ -15447,5 +15470,6 @@ ${comments}`;
     });
   })();
 </script>
+<script src="/static/js/nexa-crm-hub.js?v=1" defer></script>
 </body>
 </html>

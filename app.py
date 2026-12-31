@@ -7083,7 +7083,19 @@ def _route_vip_tracker_run():
     def _bg():
         try:
             import nexa_vip_daily_tracker as _vip_tr
-            _vip_tr.run_daily_vip_track(max_workers=3, max_pages=8, always_notify=always_notify)
+            _track_res = _vip_tr.run_daily_vip_track(max_workers=3, max_pages=8, always_notify=always_notify)
+            # Ensure buyer match sweep runs after CB VIP scan finishes (idempotent via notification dedupe)
+            _sweep_done = (
+                isinstance(_track_res, dict)
+                and isinstance((_track_res.get("diff") or {}).get("buyer_match_sweep"), dict)
+                and bool((_track_res.get("diff") or {}).get("buyer_match_sweep", {}).get("ok"))
+            )
+            if not _sweep_done:
+                try:
+                    import nexa_buyer_matcher as _bm
+                    _bm.run_cb_vip_match_sweep(notify_telegram=True)
+                except Exception as _bm_err:
+                    print(f"[WARN] Post-VIP-scan buyer match sweep failed: {_bm_err}", flush=True)
         except Exception as exc:
             _VIP_TRACKER_RUNNING["last_error"] = str(exc)[:200]
         finally:
@@ -19221,6 +19233,224 @@ def mobile_download_page():
 </body>
 </html>"""
     return html
+
+
+# ==============================================================================
+# NEXA BUYER PORTAL, CB VIP MATCHING ENGINE & TELEGRAM ALERT ROUTES
+# ==============================================================================
+try:
+    import nexa_buyer_matcher as _nexa_buyer_matcher
+    _nexa_buyer_matcher.init_buyer_db()
+except Exception as _bm_init_err:
+    _nexa_buyer_matcher = None
+    print(f"[WARN] nexa_buyer_matcher init failed: {_bm_init_err}", flush=True)
+
+
+def _get_buyer_matcher():
+    global _nexa_buyer_matcher
+    if _nexa_buyer_matcher is None:
+        import nexa_buyer_matcher as _bm
+        _bm.init_buyer_db()
+        _nexa_buyer_matcher = _bm
+    return _nexa_buyer_matcher
+
+
+@app.route("/alici-paneli", methods=["GET"])
+@app.route("/alici-talep", methods=["GET"])
+def _route_alici_paneli():
+    """Standalone WhatsApp-shareable NEXA Luxury Buyer Portal."""
+    return render_template("alici_paneli.html")
+
+
+@app.route("/api/buyer-portal/submit", methods=["POST"])
+def _route_buyer_portal_submit():
+    """Yeni alıcı talebini kaydeder, CB VIP portföyleriyle eşleştirir ve Telegram'a bildirir."""
+    try:
+        bm = _get_buyer_matcher()
+        payload = request.get_json(force=True, silent=True) or {}
+        full_name = str(
+            payload.get("full_name") or payload.get("name") or payload.get("ad_soyad") or ""
+        ).strip()
+        if not full_name:
+            return jsonify({"ok": False, "error": "Ad Soyad alanı zorunludur."}), 400
+
+        notify_tg = bool(payload.get("notify_telegram", True))
+        result = bm.create_buyer_request(payload, notify_telegram=notify_tg)
+        if not result.get("ok"):
+            return jsonify(result), 400
+        return jsonify(result), 201
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/buyer-portal/requests", methods=["GET"])
+def _route_buyer_portal_requests():
+    """Tüm alıcı taleplerini canlı CB VIP eşleşmeleri, ilan sayısı ve Telegram durumu ile döndürür."""
+    try:
+        bm = _get_buyer_matcher()
+        listings = bm.load_cb_vip_listings()
+        buyers = bm.list_buyer_requests(include_matches=True, listings=listings)
+        tg_status = bm.get_telegram_config()
+        return jsonify({
+            "ok": True,
+            "requests": buyers,
+            "buyers": buyers,
+            "count": len(buyers),
+            "cb_vip_listing_count": len(listings),
+            "telegram_status": tg_status,
+        })
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/buyer-portal/requests/<buyer_id>", methods=["PATCH"])
+@app.route("/api/buyer-portal/requests/<buyer_id>/update", methods=["POST"])
+def _route_buyer_portal_update(buyer_id):
+    """Mevcut alıcı talebinin durum veya kriter alanlarını günceller."""
+    try:
+        bm = _get_buyer_matcher()
+        patch = request.get_json(force=True, silent=True) or {}
+        res = bm.update_buyer_request(buyer_id, patch)
+        if not res.get("ok"):
+            return jsonify(res), 404
+        return jsonify(res)
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/buyer-portal/requests/<buyer_id>", methods=["DELETE"])
+def _route_buyer_portal_delete(buyer_id):
+    """Alıcı talebini ve bildirim geçmişini siler."""
+    try:
+        bm = _get_buyer_matcher()
+        res = bm.delete_buyer_request(buyer_id)
+        if not res.get("ok"):
+            return jsonify(res), 404
+        return jsonify(res)
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/buyer-portal/notify/<buyer_id>", methods=["POST"])
+def _route_buyer_portal_notify(buyer_id):
+    """Belirli bir alıcının en yüksek skorlu CB VIP eşleşmelerini Telegram'a manuel iletir."""
+    try:
+        bm = _get_buyer_matcher()
+        res = bm.send_buyer_matches_to_telegram(buyer_id)
+        if not res.get("ok") and "bulunamadı" in str(res.get("error") or "").lower():
+            return jsonify(res), 404
+        return jsonify(res)
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/buyer-portal/match-sweep", methods=["POST"])
+def _route_buyer_portal_match_sweep():
+    """Tüm aktif alıcıları CB VIP havuzuyla eşleştirir; opsiyonel trigger_scan ile canlı tarama başlatır."""
+    try:
+        bm = _get_buyer_matcher()
+        body = request.get_json(force=True, silent=True) or {}
+        raw_min = body.get("min_score")
+        min_score = None
+        if raw_min is not None and str(raw_min).strip() != "":
+            try:
+                min_score = max(1, min(100, int(raw_min)))
+            except (TypeError, ValueError):
+                min_score = None
+
+        notify_tg = bool(body.get("notify_telegram", True))
+        trigger_scan = bool(body.get("trigger_scan", False))
+        scan_status = "not_requested"
+
+        if trigger_scan:
+            with _VIP_TRACKER_LOCK:
+                if _VIP_TRACKER_RUNNING["active"]:
+                    scan_status = "already_running"
+                else:
+                    _VIP_TRACKER_RUNNING["active"] = True
+                    _VIP_TRACKER_RUNNING["started_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                    _VIP_TRACKER_RUNNING["last_error"] = ""
+                    scan_status = "started"
+
+            if scan_status == "started":
+                def _bg_sweep_scan():
+                    try:
+                        import nexa_vip_daily_tracker as _vip_tr
+                        _vip_tr.run_daily_vip_track(max_workers=3, max_pages=8, always_notify=False)
+                    except Exception as exc:
+                        _VIP_TRACKER_RUNNING["last_error"] = str(exc)[:200]
+                    finally:
+                        with _VIP_TRACKER_LOCK:
+                            _VIP_TRACKER_RUNNING["active"] = False
+                threading.Thread(target=_bg_sweep_scan, daemon=True).start()
+
+        res = bm.run_cb_vip_match_sweep(min_score=min_score, notify_telegram=notify_tg)
+        res["scan_triggered"] = trigger_scan
+        res["scan_status"] = scan_status
+        return jsonify(res)
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/buyer-portal/telegram/status", methods=["GET"])
+def _route_buyer_portal_telegram_status():
+    """Telegram bot yapılandırma durumunu (maskeli token ile) döndürür."""
+    try:
+        bm = _get_buyer_matcher()
+        cfg = bm.get_telegram_config()
+        return jsonify({"ok": True, **cfg, "telegram": cfg})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/buyer-portal/telegram/config", methods=["POST"])
+def _route_buyer_portal_telegram_config():
+    """Telegram bot token, chat_id ve min_match_score ayarlarını SQLite'a kaydeder."""
+    try:
+        bm = _get_buyer_matcher()
+        body = request.get_json(force=True, silent=True) or {}
+        bot_token = body.get("bot_token") if "bot_token" in body else body.get("telegram_bot_token")
+        chat_id = body.get("chat_id") if "chat_id" in body else body.get("telegram_chat_id")
+        min_score = body.get("min_match_score")
+        if min_score is not None and str(min_score).strip() != "":
+            try:
+                min_score = int(min_score)
+            except (TypeError, ValueError):
+                min_score = None
+        else:
+            min_score = None
+        res = bm.save_telegram_config(
+            bot_token=bot_token,
+            chat_id=chat_id,
+            min_match_score=min_score,
+        )
+        cfg = res.get("config") or bm.get_telegram_config()
+        return jsonify({"ok": True, "config": cfg, "telegram": cfg})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/buyer-portal/telegram/test", methods=["POST"])
+def _route_buyer_portal_telegram_test():
+    """Yapılandırılmış Telegram botuna test mesajı gönderir."""
+    try:
+        bm = _get_buyer_matcher()
+        res = bm.send_telegram_test()
+        return jsonify(res)
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+if limiter is not None:
+    for _bp_exempt_fn in (
+        _route_alici_paneli,
+        _route_buyer_portal_requests,
+        _route_buyer_portal_telegram_status,
+    ):
+        try:
+            limiter.exempt(_bp_exempt_fn)
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":

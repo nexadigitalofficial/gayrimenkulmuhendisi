@@ -500,14 +500,37 @@ def run_daily_vip_track(
     notify_res = dispatch_notifications(diff, md_text, always_notify=always_notify)
     diff["notifications"] = notify_res
 
-    # Kalıcı kayıt
+    # Kalıcı kayıt (önce snapshot kaydedilir ki buyer matcher güncel CB VIP ilanlarını okusun)
     LATEST_SNAPSHOT_FILE.write_text(json.dumps(curr_snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
     day_file = HISTORY_DIR / f"{curr_snapshot['date']}.json"
     day_file.write_text(json.dumps(curr_snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Post-scan hook: Aktif alıcı taleplerini yeni CB VIP portföy havuzu ile eşleştir & Telegram bildirimi gönder
+    buyer_match_sweep: Dict[str, Any] = {"ok": False, "skipped": True}
+    try:
+        import nexa_buyer_matcher as _buyer_matcher
+        sweep_res = _buyer_matcher.run_cb_vip_match_sweep(notify_telegram=True)
+        buyer_match_sweep = {
+            "ok": bool(sweep_res.get("ok", True)),
+            "min_score": sweep_res.get("min_score"),
+            "buyers_checked": sweep_res.get("buyers_checked", 0),
+            "listings_checked": sweep_res.get("listings_checked", 0),
+            "new_matches_count": sweep_res.get("new_matches_count", 0),
+            "alerts_sent": sweep_res.get("alerts_sent", 0),
+            "details": sweep_res.get("details", []),
+        }
+    except Exception as _sweep_err:
+        buyer_match_sweep = {
+            "ok": False,
+            "error": str(_sweep_err)[:240],
+        }
+        print(f"[WARN] Buyer match sweep hook failed: {_sweep_err}", flush=True)
+
+    diff["buyer_match_sweep"] = buyer_match_sweep
     LATEST_DIFF_JSON.write_text(json.dumps(diff, ensure_ascii=False, indent=2), encoding="utf-8")
     LATEST_DIFF_MD.write_text(md_text, encoding="utf-8")
 
-    return {"snapshot": curr_snapshot, "diff": diff, "markdown": md_text}
+    return {"snapshot": curr_snapshot, "diff": diff, "markdown": md_text, "buyer_match_sweep": buyer_match_sweep}
 
 
 def get_latest_tracker_status() -> Dict[str, Any]:

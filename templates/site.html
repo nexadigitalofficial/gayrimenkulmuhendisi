@@ -349,12 +349,9 @@
           <a href="#contact" class="nxa-nav-cta-gold" title="60 Saniyede Ücretsiz Emsal & Değerleme" style="padding:7px 11px;font-size:12px;">
             <i class="fas fa-calculator"></i>Değerleme
           </a>
-          <a href="/dashboard" class="nxa-nav-terminal-btn" title="NEXA.OS Komuta Paneli" style="padding:7px 10px;font-size:12px;">
-            <i class="fas fa-terminal"></i>NEXA.OS
+          <a href="/alici-paneli" class="nxa-nav-alici-btn" title="Kişisel Alıcı Talep &amp; Akıllı CB VIP Eşleştirme Paneli" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;font-size:12px;font-weight:700;color:#f3d799;background:linear-gradient(135deg,rgba(201,164,92,0.18),rgba(10,16,30,0.92));border:1px solid rgba(201,164,92,0.68);border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 0 16px rgba(201,164,92,0.18);transition:all .22s ease;">
+            <span>🎯</span><span>Alıcı Paneli</span>
           </a>
-          <button type="button" class="nxa-nav-terminal-btn" onclick="if(window.openNexaOfficeScanner)window.openNexaOfficeScanner()" title="NEXA.OS Ofis & Ekip Tarayıcı (x×y)" style="border-color:rgba(201,164,92,0.55);color:#ead7ad;cursor:pointer;padding:7px 10px;font-size:12px;">
-            <i class="fas fa-building-user"></i>Ofis Tara
-          </button>
         </div>
       </div>
 
@@ -391,8 +388,7 @@
           <button type="button" class="nxa-curr-btn" data-currency="EUR" onclick="setSiteCurrency('EUR')">€</button>
         </div>
       </div>
-      <a href="/dashboard" class="nxa-drawer-nexa-btn"><i class="fas fa-terminal" style="margin-right:8px;"></i>>_ NEXA.OS</a>
-      <a href="javascript:void(0)" onclick="if(window.openNexaOfficeScanner)window.openNexaOfficeScanner()" class="nxa-drawer-nexa-btn" style="margin-top:8px;border-color:rgba(201,164,92,0.55);"><i class="fas fa-building-user" style="margin-right:8px;"></i>Ofis Tara (x×y)</a>
+      <a href="/alici-paneli" class="nxa-drawer-alici-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px 16px;border-radius:12px;border:1px solid rgba(201,164,92,0.68);background:linear-gradient(135deg,rgba(201,164,92,0.2),rgba(10,16,30,0.95));color:#f3d799;font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 4px 18px rgba(201,164,92,0.16);">🎯 Alıcı Paneli</a>
     </div>
 
   <!-- Ultra-Luxury Live Market Intelligence Ticker (Bloomberg / PropTech HUD) -->
@@ -1968,6 +1964,561 @@
     </div>
   </section>
 
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       KİŞİSEL ALICI TALEP & AKILLI CB VIP EŞLEŞTİRME PANELİ
+  ══════════════════════════════════════════════════════════════════════════ -->
+  <style>
+    .nxa-nav-alici-btn:hover {
+      background: linear-gradient(135deg, rgba(201,164,92,0.34), rgba(15,23,42,0.96)) !important;
+      border-color: rgba(243,215,153,0.95) !important;
+      box-shadow: 0 0 22px rgba(201,164,92,0.38) !important;
+      transform: translateY(-1px);
+    }
+    #alici-paneli-section {
+      position: relative;
+      padding: 88px 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 15% 15%, rgba(201, 164, 92, 0.12), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 85% 85%, rgba(201, 164, 92, 0.09), transparent 65%),
+        linear-gradient(180deg, #060a13 0%, #0a101e 50%, #060a13 100%);
+      border-top: 1px solid rgba(201, 164, 92, 0.22);
+      border-bottom: 1px solid rgba(201, 164, 92, 0.22);
+      overflow: hidden;
+    }
+    .nxa-bp-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .nxa-bp-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(13, 19, 34, 0.96), rgba(7, 11, 20, 0.98));
+      border: 1px solid rgba(201, 164, 92, 0.36);
+      border-radius: 28px;
+      padding: 44px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 215, 153, 0.18);
+    }
+    .nxa-bp-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 38px;
+      align-items: start;
+    }
+    .nxa-bp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 164, 92, 0.45);
+      background: rgba(201, 164, 92, 0.12);
+      color: #f3d799;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .nxa-bp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3.1vw, 38px);
+      line-height: 1.18;
+      color: #ffffff;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+    .nxa-bp-title span {
+      background: linear-gradient(135deg, #f6e2b3, #c9a45c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nxa-bp-lead {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 0 0 26px;
+    }
+    .nxa-bp-steps {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .nxa-bp-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(201, 164, 92, 0.2);
+    }
+    .nxa-bp-step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: #090e1a;
+      background: linear-gradient(135deg, #f3d799, #c9a45c);
+    }
+    .nxa-bp-step h4 {
+      margin: 0 0 4px;
+      color: #f8fafc;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+    }
+    .nxa-bp-step p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .nxa-bp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nxa-bp-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e7c985, #c9a45c);
+      color: #090e1a;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(201, 164, 92, 0.28);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .nxa-bp-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(201, 164, 92, 0.4);
+    }
+    .nxa-bp-btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .nxa-bp-btn-wa:hover {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.8);
+      transform: translateY(-1px);
+    }
+    .nxa-bp-form-box {
+      background: rgba(8, 13, 24, 0.88);
+      border: 1px solid rgba(201, 164, 92, 0.3);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .nxa-bp-form-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #f3d799;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nxa-bp-form-sub {
+      color: #94a3b8;
+      font-size: 12.5px;
+      margin: 0 0 18px;
+    }
+    .nxa-bp-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .nxa-bp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nxa-bp-field.full {
+      grid-column: 1 / -1;
+    }
+    .nxa-bp-field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.03em;
+    }
+    .nxa-bp-field input,
+    .nxa-bp-field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(201, 164, 92, 0.28);
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .nxa-bp-field input:focus,
+    .nxa-bp-field select:focus {
+      border-color: #d4af6a;
+      box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.16);
+    }
+    .nxa-bp-submit {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #e7c985, #c9a45c);
+      color: #090e1a;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .nxa-bp-submit:hover { transform: translateY(-1px); }
+    .nxa-bp-submit:disabled { opacity: 0.65; cursor: wait; }
+    .nxa-bp-result {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(201, 164, 92, 0.45);
+    }
+    .nxa-bp-result.error {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(248, 113, 113, 0.5);
+    }
+    .nxa-bp-code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(9, 14, 26, 0.9);
+      border: 1px dashed rgba(201, 164, 92, 0.6);
+      margin: 10px 0 12px;
+    }
+    .nxa-bp-match-list {
+      display: grid;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .nxa-bp-match-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(201, 164, 92, 0.22);
+      text-decoration: none;
+      color: #f8fafc;
+    }
+    .nxa-bp-match-item:hover {
+      border-color: rgba(201, 164, 92, 0.65);
+    }
+    .nxa-bp-score {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #090e1a;
+      background: linear-gradient(135deg, #f3d799, #c9a45c);
+    }
+    @media (max-width: 960px) {
+      .nxa-bp-card { padding: 26px 20px; }
+      .nxa-bp-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 560px) {
+      .nxa-bp-form-grid { grid-template-columns: 1fr; }
+      .nxa-bp-actions { flex-direction: column; }
+      .nxa-bp-btn-primary, .nxa-bp-btn-wa { width: 100%; }
+    }
+  </style>
+
+  <section id="alici-paneli-section" aria-labelledby="aliciPaneliTitle">
+    <div class="nxa-bp-shell">
+      <div class="nxa-bp-card">
+        <div class="nxa-bp-grid">
+          <!-- Left: Luxury Value Prop & 3-Step VIP Process -->
+          <div>
+            <div class="nxa-bp-badge">
+              <i class="fas fa-crosshairs"></i> CB VIP Akıllı Eşleştirme Paneli
+            </div>
+            <h2 class="nxa-bp-title" id="aliciPaneliTitle">
+              Kişisel Alıcı Talep &amp; <span>Akıllı CB VIP Eşleştirme Paneli</span>
+            </h2>
+            <p class="nxa-bp-lead">
+              İlan sitelerinde saatlerce arama yapmak yerine kriterlerinizi tek seferde kaydedin; Coldwell Banker CB VIP canlı portföy havuzu sizin için otomatik taransın ve en yüksek eşleşme skorlu fırsatlar anında önünüze gelsin.
+            </p>
+
+            <div class="nxa-bp-steps">
+              <div class="nxa-bp-step">
+                <div class="nxa-bp-step-num">1</div>
+                <div>
+                  <h4>Kriterlerinizi 45 Saniyede Girin</h4>
+                  <p>İşlem tipi, tercih ettiğiniz Ankara bölgeleri, bütçe aralığı ve oda tercihinizi hızlıca belirleyin.</p>
+                </div>
+              </div>
+              <div class="nxa-bp-step">
+                <div class="nxa-bp-step-num">2</div>
+                <div>
+                  <h4>Coldwell Banker VIP Canlı Portföy Havuzu Otomatik Taranır</h4>
+                  <p>Akıllı eşleştirme motorumuz aktif CB VIP portföylerini bütçe, lokasyon ve oda uyumuna göre anlık skorlar.</p>
+                </div>
+              </div>
+              <div class="nxa-bp-step">
+                <div class="nxa-bp-step-num">3</div>
+                <div>
+                  <h4>Size Uyan Mülk Çıktığında Yiğit Narin Anında Sizinle İletişime Geçer</h4>
+                  <p>Yeni bir eşleşen fırsat eklendiğinde takip kodunuzla birlikte öncelikli VIP sunum için doğrudan bilgilendirilirsiniz.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="nxa-bp-actions">
+              <a href="/alici-paneli" class="nxa-bp-btn-primary">
+                <span>🚀 Detaylı Alıcı Panelini Aç</span>
+              </a>
+              <button type="button" id="nxaBpShareWaBtn" class="nxa-bp-btn-wa">
+                <span>💬 WhatsApp ile Linki Paylaş</span>
+              </button>
+            </div>
+            <div id="nxaBpShareStatus" style="margin-top:10px;font-size:12px;color:#34d399;min-height:18px;"></div>
+          </div>
+
+          <!-- Right: Quick-Start Interactive Buyer Form -->
+          <div class="nxa-bp-form-box">
+            <h3 class="nxa-bp-form-title">
+              <span>🎯</span> Hızlı Alıcı Talebi Oluştur
+            </h3>
+            <p class="nxa-bp-form-sub">Kayıt sonrası anlık takip kodunuz ve eşleşen CB VIP ilanları hemen ekranda görünür.</p>
+
+            <form id="nxaQuickBuyerForm" autocomplete="on">
+              <div class="nxa-bp-form-grid">
+                <div class="nxa-bp-field">
+                  <label for="nxaBpTx">İşlem Tipi</label>
+                  <select id="nxaBpTx" name="transaction_type" required>
+                    <option value="satilik" selected>Satılık</option>
+                    <option value="kiralik">Kiralık</option>
+                    <option value="yatirim">Yatırımlık</option>
+                  </select>
+                </div>
+                <div class="nxa-bp-field">
+                  <label for="nxaBpRegion">Tercih Edilen Bölge</label>
+                  <select id="nxaBpRegion" name="location" required>
+                    <option value="Beytepe">Beytepe</option>
+                    <option value="İncek">İncek</option>
+                    <option value="Çayyolu">Çayyolu</option>
+                    <option value="Yaşamkent">Yaşamkent</option>
+                    <option value="Çankaya">Çankaya</option>
+                    <option value="Oran">Oran</option>
+                    <option value="Ümitköy">Ümitköy</option>
+                    <option value="Gölbaşı">Gölbaşı</option>
+                    <option value="Bilkent">Bilkent</option>
+                    <option value="Ankara Geneli">Ankara Geneli</option>
+                  </select>
+                </div>
+                <div class="nxa-bp-field">
+                  <label for="nxaBpBudget">Maksimum Bütçe (TL)</label>
+                  <input type="text" id="nxaBpBudget" name="max_price" inputmode="numeric" placeholder="Örn: 18.000.000" required />
+                </div>
+                <div class="nxa-bp-field">
+                  <label for="nxaBpRooms">Oda / Tip Tercihi</label>
+                  <select id="nxaBpRooms" name="rooms" required>
+                    <option value="3+1">3+1</option>
+                    <option value="4+1" selected>4+1</option>
+                    <option value="5+1">5+1</option>
+                    <option value="2+1">2+1</option>
+                    <option value="Villa">Müstakil Villa</option>
+                    <option value="Ticari">Ticari / Ofis</option>
+                  </select>
+                </div>
+                <div class="nxa-bp-field">
+                  <label for="nxaBpName">Ad Soyad</label>
+                  <input type="text" id="nxaBpName" name="full_name" placeholder="Adınız Soyadınız" required />
+                </div>
+                <div class="nxa-bp-field">
+                  <label for="nxaBpPhone">WhatsApp Telefon</label>
+                  <input type="tel" id="nxaBpPhone" name="whatsapp_phone" placeholder="05XX XXX XX XX" required />
+                </div>
+              </div>
+
+              <button type="submit" id="nxaBpSubmitBtn" class="nxa-bp-submit">
+                <i class="fas fa-sparkles"></i> Talebi Kaydet &amp; CB VIP Eşleşmelerini Gör
+              </button>
+            </form>
+
+            <div id="nxaBpResultBox" class="nxa-bp-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const form = document.getElementById('nxaQuickBuyerForm');
+      const resultBox = document.getElementById('nxaBpResultBox');
+      const submitBtn = document.getElementById('nxaBpSubmitBtn');
+      const shareBtn = document.getElementById('nxaBpShareWaBtn');
+      const shareStatus = document.getElementById('nxaBpShareStatus');
+      const esc = window.escapeHtml || function (s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      };
+
+      function parsePriceTL(raw) {
+        const digits = String(raw || '').replace(/[^\d]/g, '');
+        return digits ? parseInt(digits, 10) : 0;
+      }
+
+      function formatTL(num) {
+        const n = Number(num || 0);
+        if (!n) return 'Fiyat Bilgisi İçin İletişime Geçin';
+        return new Intl.NumberFormat('tr-TR').format(n) + ' ₺';
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          const portalUrl = window.location.origin + '/alici-paneli';
+          const text = 'Yiğit Narin — Coldwell Banker CB VIP Kişisel Alıcı Talep & Akıllı Eşleştirme Paneli: ' + portalUrl;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(portalUrl).catch(function () {});
+          }
+          if (shareStatus) {
+            shareStatus.textContent = '✓ Alıcı Paneli linki kopyalandı ve WhatsApp paylaşımı açılıyor...';
+          }
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        });
+      }
+
+      if (!form || !resultBox || !submitBtn) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const tx = document.getElementById('nxaBpTx').value;
+        const region = document.getElementById('nxaBpRegion').value;
+        const maxPrice = parsePriceTL(document.getElementById('nxaBpBudget').value);
+        const roomVal = document.getElementById('nxaBpRooms').value;
+        const fullName = (document.getElementById('nxaBpName').value || '').trim();
+        const phone = (document.getElementById('nxaBpPhone').value || '').trim();
+
+        if (!fullName || !phone) {
+          resultBox.className = 'nxa-bp-result error';
+          resultBox.style.display = 'block';
+          resultBox.innerHTML = '<div style="color:#fca5a5;font-size:13px;font-weight:600;">Lütfen Ad Soyad ve WhatsApp telefon bilgilerinizi eksiksiz girin.</div>';
+          return;
+        }
+
+        const propTypes = roomVal === 'Villa' ? ['Villa'] : (roomVal === 'Ticari' ? ['Ofis', 'Ticari'] : ['Daire']);
+        const payload = {
+          full_name: fullName,
+          phone: phone,
+          whatsapp_phone: phone,
+          preferred_contact: 'whatsapp',
+          transaction_type: tx,
+          property_types: propTypes,
+          locations: region === 'Ankara Geneli' ? [] : [region],
+          custom_location: region === 'Ankara Geneli' ? 'Ankara' : '',
+          min_price: 0,
+          max_price: maxPrice,
+          rooms: (roomVal === 'Ticari') ? [] : [roomVal],
+          source: 'website'
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> CB VIP Portföyleri Taranıyor...';
+        resultBox.style.display = 'none';
+
+        try {
+          const resp = await fetch('/api/buyer-portal/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data || data.ok === false) {
+            throw new Error((data && (data.error || data.message)) || 'Talep kaydedilemedi.');
+          }
+
+          const code = data.tracking_code || (data.buyer && data.buyer.tracking_code) || 'NXA-VIP';
+          const matches = Array.isArray(data.matches) ? data.matches : [];
+
+          let matchesHtml = '';
+          if (matches.length > 0) {
+            matchesHtml = '<div style="font-size:12px;color:#f3d799;font-weight:700;margin-bottom:8px;">✨ Anlık Eşleşen CB VIP Portföyleri (' + matches.length + '):</div><div class="nxa-bp-match-list">';
+            matches.slice(0, 4).forEach(function (m) {
+              const item = m.listing || m;
+              const title = esc(item.title || 'CB VIP Portföyü');
+              const loc = esc(item.location || item.district || 'Ankara');
+              const price = formatTL(item.price_tl || item.price);
+              const score = Math.round(Number(m.score || 0));
+              const url = item.url || '/ilanlar';
+              matchesHtml += '<a class="nxa-bp-match-item" href="' + esc(url) + '" target="_blank" rel="noopener">'
+                + '<div style="min-width:0;">'
+                + '<div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + title + '</div>'
+                + '<div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">' + loc + ' · ' + esc(price) + '</div>'
+                + '</div>'
+                + '<span class="nxa-bp-score">%' + score + ' Uyum</span>'
+                + '</a>';
+            });
+            matchesHtml += '</div>';
+          } else {
+            matchesHtml = '<div style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">Kriterleriniz CB VIP radarına kaydedildi. Yeni eşleşen portföy eklendiğinde Yiğit Narin size WhatsApp üzerinden öncelikli bilgi verecektir.</div>';
+          }
+
+          resultBox.className = 'nxa-bp-result';
+          resultBox.style.display = 'block';
+          resultBox.innerHTML =
+            '<div style="font-size:13.5px;font-weight:700;color:#6ee7b7;"><i class="fas fa-check-circle"></i> Alıcı Talebiniz Başarıyla Kaydedildi!</div>'
+            + '<div class="nxa-bp-code-bar">'
+            + '<div><span style="font-size:11px;color:#94a3b8;display:block;">VIP Takip Kodunuz</span><strong style="font-size:15px;color:#f3d799;letter-spacing:0.06em;">' + esc(code) + '</strong></div>'
+            + '<a href="/alici-paneli" style="font-size:12px;color:#f3d799;text-decoration:underline;font-weight:600;">Detaylı Paneli Gör →</a>'
+            + '</div>'
+            + matchesHtml;
+        } catch (err) {
+          resultBox.className = 'nxa-bp-result error';
+          resultBox.style.display = 'block';
+          resultBox.innerHTML = '<div style="color:#fca5a5;font-size:13px;font-weight:600;"><i class="fas fa-exclamation-triangle"></i> ' + esc(err.message || 'Bağlantı hatası oluştu.') + '</div>';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-sparkles"></i> Talebi Kaydet &amp; CB VIP Eşleşmelerini Gör';
+        }
+      });
+    })();
+  </script>
+
   <!-- Contact Section -->
   <!-- ── CONTACT SECTION ─────────────────────────────────────── -->
   <section class="contact-section" id="contact">
@@ -2230,6 +2781,7 @@
         <ul class="footer-links">
           <li><a href="#home">Ana Sayfa</a></li>
           <li><a href="#portfolio">Portföy</a></li>
+          <li><a href="/alici-paneli">Alıcı Talep Paneli</a></li>
           <li><a href="#services">Hizmetler</a></li>
           <li><a href="#testimonials">Referanslar</a></li>
         </ul>
@@ -3050,144 +3602,6 @@
   <!-- NEXA Dynamic Island Interactive Morphing Engine (Refined Y-Axis Exit) -->
   <script src="/static/js/site-extracted-7.js?v=1"></script>
 
-  <!-- ══ NEXA.OS LIVE TELEMETRY MODAL (TESLA/SPACEX FUTURISTIC HUD) ══ -->
-  <div class="nexa-telemetry-overlay" id="nexaDiagnosticsModal" onclick="closeNexaDiagnostics()">
-    <div class="nexa-telemetry-modal" onclick="event.stopPropagation()">
-      <div class="ntm-topbar">
-        <div class="ntm-header-left">
-          <span class="ntm-live-dot"></span>
-          <span class="ntm-title">NEXA.OS INTELLIGENCE CORE // LIVE TELEMETRY</span>
-          <span class="ntm-ver">v4.2-PROD</span>
-        </div>
-        <button class="ntm-close-btn" onclick="closeNexaDiagnostics()" aria-label="Kapat">✕</button>
-      </div>
-
-      <div class="ntm-grid">
-        <div class="ntm-card">
-          <div class="ntm-card-lbl">COGNITIVE ENGINE</div>
-          <div class="ntm-card-val"><i class="fas fa-brain" style="color:#00f2fe;"></i> GEMINI 2.5 FLASH</div>
-          <div class="ntm-card-sub">Hybrid 4-Stage Cognitive RAG + Local Chunks</div>
-        </div>
-        <div class="ntm-card">
-          <div class="ntm-card-lbl">SPATIAL CADASTRE MESH</div>
-          <div class="ntm-card-val"><i class="fas fa-satellite" style="color:#10b981;"></i> 16 SATELLITE NODES</div>
-          <div class="ntm-card-sub">TKGM Ada/Parsel Linked · Overpass POI Radar</div>
-        </div>
-        <div class="ntm-card">
-          <div class="ntm-card-lbl">NETWORK LATENCY</div>
-          <div class="ntm-card-val" id="ntmLatencyVal"><i class="fas fa-bolt" style="color:#f59e0b;"></i> 14 ms</div>
-          <div class="ntm-card-sub">Zero-Trust Cloud Edge Pipeline</div>
-        </div>
-        <div class="ntm-card">
-          <div class="ntm-card-lbl">VALUATION MATRIX</div>
-          <div class="ntm-card-val"><i class="fas fa-chart-line" style="color:#a855f7;"></i> %99.4 CONFIDENCE</div>
-          <div class="ntm-card-sub">TCMB Hedonik + TÜİK Ankara Emlak İndeksi</div>
-        </div>
-      </div>
-
-      <div class="ntm-waveform-box">
-        <div class="ntm-wave-header">
-          <span>NEURAL THREAD FREQUENCY MONITOR</span>
-          <span class="ntm-wave-live">● REALTIME STREAMING</span>
-        </div>
-        <div class="ntm-bars" id="ntmWaveBars">
-          <div class="ntm-bar" style="animation-delay:0.1s"></div>
-          <div class="ntm-bar" style="animation-delay:0.4s"></div>
-          <div class="ntm-bar" style="animation-delay:0.2s"></div>
-          <div class="ntm-bar" style="animation-delay:0.6s"></div>
-          <div class="ntm-bar" style="animation-delay:0.3s"></div>
-          <div class="ntm-bar" style="animation-delay:0.5s"></div>
-          <div class="ntm-bar" style="animation-delay:0.15s"></div>
-          <div class="ntm-bar" style="animation-delay:0.7s"></div>
-          <div class="ntm-bar" style="animation-delay:0.25s"></div>
-          <div class="ntm-bar" style="animation-delay:0.45s"></div>
-          <div class="ntm-bar" style="animation-delay:0.35s"></div>
-          <div class="ntm-bar" style="animation-delay:0.65s"></div>
-          <div class="ntm-bar" style="animation-delay:0.55s"></div>
-          <div class="ntm-bar" style="animation-delay:0.18s"></div>
-          <div class="ntm-bar" style="animation-delay:0.48s"></div>
-          <div class="ntm-bar" style="animation-delay:0.28s"></div>
-        </div>
-      </div>
-
-      <div class="ntm-waveform-box" style="margin-bottom:14px;border-color:rgba(201,164,92,0.35);background:linear-gradient(135deg,rgba(201,164,92,0.08),rgba(15,23,42,0.85));">
-        <div class="ntm-wave-header" style="margin-bottom:8px;">
-          <span><i class="fas fa-building-user" style="color:var(--gold);margin-right:6px;"></i>NEXA.OS // OFİS TARA MODÜLÜ (x DANIŞMAN × y İLAN)</span>
-          <span class="ntm-wave-live" id="ntmOfficeHealthBadge" style="color:#34d399;">● ENGINE READY</span>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-          <div style="font-size:12px;color:#cbd5e1;line-height:1.5;max-width:460px;">
-            Herhangi bir Sahibinden ofisinin <code>/ekibimiz</code> kadrosunu ve tüm danışman ilanlarını <strong>Chromium → PageSpeed 4-Kategori + Faz 2.5 Mağaza Delta</strong> katmanıyla tarayın, CSV/HTML rapor alın.
-          </div>
-          <button type="button" class="ntm-recalibrate-btn" onclick="if(window.openNexaOfficeScanner)window.openNexaOfficeScanner()" style="background:linear-gradient(135deg,#c9a45c,#a37d35);color:#0b1120;border:none;font-weight:800;white-space:nowrap;">
-            <i class="fas fa-radar"></i> Ofis Tara Başlat
-          </button>
-        </div>
-      </div>
-
-      <div class="ntm-footer">
-        <div class="ntm-founder-note">
-          <i class="fas fa-shield-halved" style="color:var(--gold); font-size:16px;"></i>
-          <span><strong>Coldwell Banker CB VIP</strong> ekosistemi için <strong>Yiğit Narin</strong> tarafından geliştirilmiş ileri nesil yapay zeka & PropTech altyapısı.</span>
-        </div>
-        <div class="ntm-action" style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="/dashboard" class="ntm-recalibrate-btn" style="text-decoration:none;">
-            <i class="fas fa-terminal"></i> NEXA.OS Panel
-          </a>
-          <button class="ntm-recalibrate-btn" onclick="recalibrateNexaTelemetry()">
-            <i class="fas fa-rotate"></i> Teşhisi Yenile
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function openNexaDiagnostics() {
-      const modal = document.getElementById('nexaDiagnosticsModal');
-      if (modal) {
-        modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-        recalibrateNexaTelemetry();
-      }
-    }
-    function closeNexaDiagnostics() {
-      const modal = document.getElementById('nexaDiagnosticsModal');
-      if (modal) {
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
-      }
-    }
-    async function recalibrateNexaTelemetry() {
-      const latEl = document.getElementById('ntmLatencyVal');
-      const badgeEl = document.getElementById('ntmOfficeHealthBadge');
-      if (latEl) {
-        latEl.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="color:#00f2fe;"></i> Ölçülüyor...';
-      }
-      const t0 = performance.now();
-      try {
-        const r = await fetch('/api/system-health', { cache: 'no-store' });
-        const ms = Math.max(1, Math.round(performance.now() - t0));
-        const h = r.ok ? await r.json() : null;
-        if (latEl) {
-          latEl.innerHTML = '<i class="fas fa-bolt" style="color:#f59e0b;"></i> ' + ms + ' ms';
-        }
-        if (badgeEl && h) {
-          badgeEl.textContent = `● READY (${h.active_jobs}/${h.max_concurrent_jobs} AKTİF · ${h.office_caches} ÖNBELLEK)`;
-        }
-      } catch (_) {
-        if (latEl) {
-          latEl.innerHTML = '<i class="fas fa-triangle-exclamation" style="color:#ef4444;"></i> Çevrimdışı';
-        }
-      }
-    }
-    window.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeNexaDiagnostics();
-    });
-  </script>
-
-
-
 
   <!-- ══════════════════════════════════════════════════════════════════════════
        OFF-CANVAS SLIDE-OVER DRAWERS (LÜKS MODÜLER ÇEKMECELER)
@@ -3655,7 +4069,6 @@
   <script src="/static/js/nexa-ecosystem.js?v=1" defer></script>
   <script src="/static/js/nexa-conversion.js?v=2" defer></script>
   <script src="/static/js/nexa-app-shell.js?v=1" defer></script>
-  <script src="/static/js/nexa-office-scanner.js?v=2" defer></script>
   <script src="/static/js/nexa-cinematic.js?v=13" defer></script>
   <script src="/static/js/nexa-intro-shaders.js?v=1" defer></script>
   <script src="/static/js/nexa-intro-fx.js?v=1" defer></script>
