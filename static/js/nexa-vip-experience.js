@@ -9,10 +9,29 @@
   const WA_PHONE = '905324514008';
 
   /* ========================================================================
-     1. 3D GLOBAL ORBIT INTRO v2 — ULTRA-PRO CINEMATIC EARTH ENGINE
-     Real Continent Polygons + Fresnel Atmospheric Rim + 3D Orbital Gyro Rings
-     + Shooting Gold Data Comets + Starfield Parallax + Ankara Target Lock
+     1. 3D GLOBAL ORBIT INTRO v3 — REAL THREE.JS WEBGL + NASA BLACK MARBLE
+     2048x1024 Night Earth Texture + GLSL Fresnel Atmosphere Shader +
+     1600 3D Stars + 3D Geodesic Tube Arcs + Animated Gold Comets + Ankara Lock
      ======================================================================== */
+  function loadThreeOnce() {
+    if (window.THREE) return Promise.resolve(window.THREE);
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-nxa-three="1"]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(window.THREE));
+        existing.addEventListener('error', reject);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/three@0.128.0/build/three.min.js';
+      s.async = true;
+      s.setAttribute('data-nxa-three', '1');
+      s.onload = () => resolve(window.THREE);
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
   function play3DGlobeIntro(forceReplay) {
     const params = new URLSearchParams(window.location.search);
     const hasVipInvite = !!(params.get('vip') || params.get('proje'));
@@ -32,7 +51,10 @@
       overlay.className = 'nxa-globe-overlay';
       overlay.id = 'nxaGlobeIntroOverlay';
       overlay.innerHTML = `
-        <canvas class="nxa-globe-canvas" id="nxaGlobeCanvas"></canvas>
+        <div class="nxa-globe-canvas" id="nxaGlobeWebGLHost"></div>
+        <div id="nxaAnkaraTag" style="position:fixed;z-index:3;pointer-events:none;opacity:0;transform:translate(14px,-50%);display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:rgba(7,12,24,0.82);border:1px solid rgba(243,215,153,0.75);color:#f3d799;font-size:11px;font-weight:800;letter-spacing:0.12em;backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,0.65);transition:opacity 0.35s ease;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#f3d799;box-shadow:0 0 10px #f3d799;"></span> ANKARA · CB VIP
+        </div>
         <div class="nxa-globe-topbrand"><span class="pulse-dot"></span> COLDWELL BANKER VIP · ANKARA</div>
         <div class="nxa-globe-coords" id="nxaGlobeCoords">LAT 41.20°N · LNG 12.40°E</div>
         <div class="nxa-globe-hud">
@@ -48,18 +70,20 @@
       `;
       document.body.appendChild(overlay);
 
-      const canvas = overlay.querySelector('#nxaGlobeCanvas');
-      const ctx = canvas.getContext('2d');
+      const host = overlay.querySelector('#nxaGlobeWebGLHost');
+      const ankaraTag = overlay.querySelector('#nxaAnkaraTag');
       const coordsEl = overlay.querySelector('#nxaGlobeCoords');
       const phaseEl = overlay.querySelector('#nxaGlobePhase');
       const barEl = overlay.querySelector('#nxaGlobeBar');
+
       let rafId = 0;
       let finished = false;
-      let mouseParallaxX = 0, mouseParallaxY = 0;
+      let renderer = null;
+      let mouseX = 0, mouseY = 0;
 
       const onMouseMove = (e) => {
-        mouseParallaxX = ((e.clientX / window.innerWidth) - 0.5) * 0.14;
-        mouseParallaxY = ((e.clientY / window.innerHeight) - 0.5) * 0.10;
+        mouseX = ((e.clientX / window.innerWidth) - 0.5) * 0.16;
+        mouseY = ((e.clientY / window.innerHeight) - 0.5) * 0.10;
       };
       window.addEventListener('mousemove', onMouseMove, { passive: true });
 
@@ -68,10 +92,10 @@
         finished = true;
         cancelAnimationFrame(rafId);
         window.removeEventListener('mousemove', onMouseMove);
-        window.removeEventListener('resize', resize);
         window.removeEventListener('keydown', onEsc);
         overlay.classList.add('is-leaving');
         setTimeout(() => {
+          try { if (renderer) renderer.dispose(); } catch (_) {}
           try { overlay.remove(); } catch (_) {}
           resolve();
         }, 800);
@@ -81,397 +105,280 @@
       const onEsc = (e) => { if (e.key === 'Escape') finish(); };
       window.addEventListener('keydown', onEsc);
 
-      // Real geographic continent outlines [lat, lng] (simplified high-clarity editorial polygons)
-      const CONTINENTS = [
-        // Europe & Iberia & Scandinavia
-        [[36,-9],[43,-9],[48,-4],[51,2],[55,8],[60,5],[69,18],[70,29],[60,29],[55,21],[46,14],[41,19],[38,24],[41,29],[45,30],[47,39],[55,38],[64,42],[60,60],[50,55],[46,48],[41,42],[41,29],[38,26],[37,22],[40,16],[44,9],[42,3],[37,-2],[36,-6]],
-        // Turkey / Anatolia highlighted precision polygon
-        [[41.5,26.5],[42.0,33.0],[41.3,41.5],[39.5,44.2],[37.0,42.5],[36.8,36.2],[36.2,32.8],[36.7,27.5],[39.5,26.2]],
-        // Africa
-        [[35,-6],[37,10],[32,15],[31,32],[22,37],[11,44],[11,51],[2,45],[-10,40],[-26,33],[-34,20],[-34,18],[-20,13],[-5,12],[4,9],[5,-4],[14,-17],[28,-13]],
-        // Middle East & Asia
-        [[37,36],[30,35],[13,44],[16,53],[24,56],[26,50],[30,48],[25,62],[20,73],[8,77],[22,88],[10,105],[22,114],[31,122],[40,124],[52,140],[66,170],[72,110],[68,65],[55,60],[46,48],[41,42]],
-        // North America
-        [[70,-162],[60,-140],[49,-125],[33,-117],[20,-105],[15,-92],[25,-80],[35,-75],[45,-65],[55,-60],[63,-78],[70,-95],[71,-135]],
-        // South America
-        [[11,-74],[10,-62],[0,-50],[-8,-35],[-23,-43],[-35,-57],[-54,-68],[-42,-74],[-18,-71],[-5,-81],[8,-77]],
-        // Australia
-        [[-12,130],[-14,142],[-28,153],[-38,145],[-35,118],[-22,114]],
-        // UK & Ireland
-        [[50,-5],[58,-5],[58,-2],[51,1]],
-      ];
+      loadThreeOnce().then((THREE) => {
+        if (finished || !THREE) { finish(); return; }
 
-      const ANKARA = { name: 'ANKARA', lat: 39.92, lng: 32.85 };
-      const HUBS = [
-        { name: 'NEW YORK', lat: 40.71, lng: -74.0 },
-        { name: 'LONDON', lat: 51.51, lng: -0.12 },
-        { name: 'ZURICH', lat: 47.37, lng: 8.54 },
-        { name: 'DUBAI', lat: 25.2, lng: 55.27 },
-        { name: 'ISTANBUL', lat: 41.01, lng: 28.97 },
-        { name: 'MOSCOW', lat: 55.75, lng: 37.62 },
-      ];
-
-      // Deep space starfield (240 stars with twinkle phase)
-      const STARS = Array.from({ length: 240 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: 0.4 + Math.random() * 1.35,
-        a: 0.25 + Math.random() * 0.65,
-        tw: Math.random() * Math.PI * 2,
-        gold: Math.random() < 0.16,
-      }));
-
-      // Night city glow dots across Europe/MENA/Turkey
-      const NIGHT_CITIES = [
-        [41.0,29.0],[38.4,27.1],[36.9,30.7],[40.2,29.1],[37.0,35.3],[38.7,35.5],
-        [48.8,2.3],[51.5,-0.1],[52.5,13.4],[41.9,12.5],[40.4,-3.7],[48.2,16.4],
-        [37.9,23.7],[30.0,31.2],[24.7,46.7],[25.2,55.3],[33.9,35.5],[32.1,34.8],
-        [44.4,26.1],[42.7,23.3],[40.7,-74.0],[34.0,-118.2],[43.7,-79.4],
-      ];
-
-      function latLngToVec(latDeg, lngDeg) {
-        const lat = (latDeg * Math.PI) / 180;
-        const lng = (lngDeg * Math.PI) / 180;
-        return [
-          Math.cos(lat) * Math.sin(lng),
-          Math.sin(lat),
-          Math.cos(lat) * Math.cos(lng),
-        ];
-      }
-
-      function slerpVec(v1, v2, t, lift) {
-        const dot = Math.max(-1, Math.min(1, v1[0]*v2[0] + v1[1]*v2[1] + v1[2]*v2[2]));
-        const omega = Math.acos(dot);
-        let x, y, z;
-        if (omega < 0.001) {
-          x = v1[0] + (v2[0] - v1[0]) * t;
-          y = v1[1] + (v2[1] - v1[1]) * t;
-          z = v1[2] + (v2[2] - v1[2]) * t;
-        } else {
-          const s = Math.sin(omega);
-          const a = Math.sin((1 - t) * omega) / s;
-          const b = Math.sin(t * omega) / s;
-          x = a * v1[0] + b * v2[0];
-          y = a * v1[1] + b * v2[1];
-          z = a * v1[2] + b * v2[2];
-        }
-        const altitude = 1 + Math.sin(t * Math.PI) * lift;
-        return [x * altitude, y * altitude, z * altitude];
-      }
-
-      function project(vec, rotY, rotX, cx, cy, R) {
-        const cy1 = Math.cos(rotY), sy1 = Math.sin(rotY);
-        const x1 = vec[0] * cy1 - vec[2] * sy1;
-        const z1 = vec[0] * sy1 + vec[2] * cy1;
-        const y1 = vec[1];
-        const cx1 = Math.cos(rotX), sx1 = Math.sin(rotX);
-        const y2 = y1 * cx1 - z1 * sx1;
-        const z2 = y1 * sx1 + z1 * cx1;
-        return { x: cx + x1 * R, y: cy - y2 * R, z: z2 };
-      }
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * dpr);
-        canvas.height = Math.floor(window.innerHeight * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      const startTs = performance.now();
-      const DURATION = 4100;
-      const targetRotY = -(ANKARA.lng * Math.PI) / 180;
-      const targetRotX = (ANKARA.lat * Math.PI) / 180 * 0.72;
-      const ankVec = latLngToVec(ANKARA.lat, ANKARA.lng);
-
-      function drawGraticule(rotY, rotX, cx, cy, R) {
-        ctx.strokeStyle = 'rgba(110, 155, 225, 0.11)';
-        ctx.lineWidth = 0.7;
-        // Latitude lines
-        for (let lat = -60; lat <= 60; lat += 30) {
-          ctx.beginPath();
-          let started = false;
-          for (let lng = -180; lng <= 180; lng += 6) {
-            const p = project(latLngToVec(lat, lng), rotY, rotX, cx, cy, R);
-            if (p.z > 0) {
-              if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-              else ctx.lineTo(p.x, p.y);
-            } else {
-              started = false;
-            }
-          }
-          ctx.stroke();
-        }
-        // Longitude lines
-        for (let lng = -180; lng < 180; lng += 30) {
-          ctx.beginPath();
-          let started = false;
-          for (let lat = -84; lat <= 84; lat += 6) {
-            const p = project(latLngToVec(lat, lng), rotY, rotX, cx, cy, R);
-            if (p.z > 0) {
-              if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-              else ctx.lineTo(p.x, p.y);
-            } else {
-              started = false;
-            }
-          }
-          ctx.stroke();
-        }
-      }
-
-      function drawOrbitalRing(rotY, rotX, cx, cy, R, radiusMul, tiltDeg, spin, color) {
-        const tilt = (tiltDeg * Math.PI) / 180;
-        ctx.beginPath();
-        let first = true;
-        for (let i = 0; i <= 96; i++) {
-          const ang = (i / 96) * Math.PI * 2 + spin;
-          const vx = Math.cos(ang) * radiusMul;
-          const vy = Math.sin(ang) * Math.sin(tilt) * radiusMul;
-          const vz = Math.sin(ang) * Math.cos(tilt) * radiusMul;
-          const p = project([vx, vy, vz], rotY, rotX, cx, cy, R);
-          if (first) { ctx.moveTo(p.x, p.y); first = false; }
-          else ctx.lineTo(p.x, p.y);
-        }
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
-      function frame(now) {
-        const elapsed = now - startTs;
-        const t = Math.min(1, elapsed / DURATION);
-        // Cinematic ease-out quintic for silky deceleration onto Ankara
-        const ease = 1 - Math.pow(1 - t, 4);
         const w = window.innerWidth;
         const h = window.innerHeight;
-        const cx = w / 2;
-        const cy = h * 0.41;
-        const baseR = Math.min(w, h) * 0.255;
-        const dive = t > 0.68 ? Math.pow((t - 0.68) / 0.32, 2.2) : 0;
-        const R = baseR * (1 + dive * 0.72);
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+        camera.position.set(0, 0.25, 3.25);
 
-        const rotY = targetRotY - (1 - ease) * 1.95 + mouseParallaxX;
-        const rotX = targetRotX * ease + 0.14 * (1 - ease) + mouseParallaxY;
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.22;
+        host.appendChild(renderer.domElement);
 
-        // Live telemetry HUD update
-        if (barEl) barEl.style.width = `${Math.round(t * 100)}%`;
-        if (coordsEl) {
-          const curLat = (24 + (ANKARA.lat - 24) * ease).toFixed(2);
-          const curLng = (-48 + (ANKARA.lng + 48) * ease).toFixed(2);
-          coordsEl.textContent = `LAT ${curLat}°N · LNG ${curLng}°E`;
-        }
-        if (phaseEl) {
-          if (t < 0.38) phaseEl.textContent = '01 · GLOBAL COLDWELL BANKER AĞI SENKRONİZE EDİLİYOR';
-          else if (t < 0.75) phaseEl.textContent = '02 · ANKARA PRESTİJ KORİDORU KİLİTLENİYOR (39.92°N · 32.85°E)';
-          else phaseEl.textContent = '03 · NEXA.OS & CB VIP EKOSİSTEMİ HAZIR';
-        }
-
-        ctx.clearRect(0, 0, w, h);
-
-        // 1. Deep Space Starfield
-        for (let i = 0; i < STARS.length; i++) {
-          const st = STARS[i];
-          const tw = 0.55 + 0.45 * Math.sin(now / 650 + st.tw);
-          const sx = st.x * w + mouseParallaxX * 40;
-          const sy = st.y * h + mouseParallaxY * 40;
-          ctx.fillStyle = st.gold
-            ? `rgba(243, 215, 153, ${(st.a * tw).toFixed(2)})`
-            : `rgba(203, 220, 248, ${(st.a * tw).toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
-          ctx.fill();
+        // Helper: lat/lng -> Three.js SphereGeometry UV-aligned 3D Vector3
+        function latLngToV3(lat, lng, radius) {
+          const phi = (90 - lat) * (Math.PI / 180);
+          const theta = (lng + 180) * (Math.PI / 180);
+          const x = -radius * Math.sin(phi) * Math.cos(theta);
+          const z = radius * Math.sin(phi) * Math.sin(theta);
+          const y = radius * Math.cos(phi);
+          return new THREE.Vector3(x, y, z);
         }
 
-        // 2. Atmospheric Outer Fresnel Halo
-        const outerHalo = ctx.createRadialGradient(cx, cy, R * 0.86, cx, cy, R * 1.48);
-        outerHalo.addColorStop(0, 'rgba(56, 130, 246, 0.24)');
-        outerHalo.addColorStop(0.42, 'rgba(212, 175, 106, 0.14)');
-        outerHalo.addColorStop(1, 'rgba(4, 8, 20, 0)');
-        ctx.fillStyle = outerHalo;
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * 1.48, 0, Math.PI * 2);
-        ctx.fill();
+        // Lighting
+        scene.add(new THREE.AmbientLight(0xdbeafe, 1.35));
+        const sunLight = new THREE.DirectionalLight(0xfff1d6, 1.45);
+        sunLight.position.set(4, 2.5, 4);
+        scene.add(sunLight);
+        const rimLight = new THREE.DirectionalLight(0x3b82f6, 0.9);
+        rimLight.position.set(-4, -1.5, -3);
+        scene.add(rimLight);
 
-        // 3. Back Orbital Gyro Rings
-        drawOrbitalRing(rotY, rotX, cx, cy, R, 1.24, 24, now / 5200, 'rgba(212, 175, 106, 0.18)');
-        drawOrbitalRing(rotY, rotX, cx, cy, R, 1.34, -32, -now / 6800, 'rgba(96, 165, 250, 0.12)');
+        // 1. Deep Space 3D Starfield (1600 stars)
+        const starCount = 1600;
+        const starPos = new Float32Array(starCount * 3);
+        const starCol = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          const r = 10 + Math.random() * 24;
+          const u = Math.random(), v = Math.random();
+          const th = 2 * Math.PI * u;
+          const ph = Math.acos(2 * v - 1);
+          starPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+          starPos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+          starPos[i * 3 + 2] = r * Math.cos(ph);
+          const isGold = Math.random() < 0.22;
+          starCol[i * 3] = isGold ? 0.95 : 0.78;
+          starCol[i * 3 + 1] = isGold ? 0.84 : 0.86;
+          starCol[i * 3 + 2] = isGold ? 0.60 : 1.0;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+        const stars = new THREE.Points(
+          starGeo,
+          new THREE.PointsMaterial({ size: 0.065, vertexColors: true, transparent: true, opacity: 0.82 })
+        );
+        scene.add(stars);
 
-        // 4. Globe Ocean Sphere + Realistic 3D Directional Lighting
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, R, 0, Math.PI * 2);
-        ctx.clip();
+        // Globe Group (Earth + Arcs + Ankara Beacon rotate together)
+        const globeGroup = new THREE.Group();
+        globeGroup.position.y = 0.14;
+        scene.add(globeGroup);
 
-        const oceanGrad = ctx.createRadialGradient(cx - R * 0.34, cy - R * 0.34, R * 0.08, cx, cy, R * 1.05);
-        oceanGrad.addColorStop(0, '#1d3768');
-        oceanGrad.addColorStop(0.45, '#0d1b38');
-        oceanGrad.addColorStop(0.85, '#060d1f');
-        oceanGrad.addColorStop(1, '#02050c');
-        ctx.fillStyle = oceanGrad;
-        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+        // 2. Real NASA Black Marble 2048x1024 Earth Sphere
+        const texLoader = new THREE.TextureLoader();
+        const earthTex = texLoader.load('/static/img/nexa_earth_night.jpg');
+        earthTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const earthMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(1, 72, 72),
+          new THREE.MeshPhongMaterial({
+            map: earthTex,
+            emissive: new THREE.Color(0x0b162d),
+            emissiveIntensity: 0.35,
+            specular: new THREE.Color(0x3b6cb7),
+            shininess: 18,
+          })
+        );
+        globeGroup.add(earthMesh);
 
-        // 5. Coordinate Graticule
-        drawGraticule(rotY, rotX, cx, cy, R);
+        // 3. GLSL Fresnel Atmospheric Glow Shader
+        const atmosMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(1.135, 64, 64),
+          new THREE.ShaderMaterial({
+            vertexShader: `
+              varying vec3 vNormal;
+              void main() {
+                vNormal = normalize(normalMatrix * normal);
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              }
+            `,
+            fragmentShader: `
+              varying vec3 vNormal;
+              void main() {
+                float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
+                vec3 blueGlow = vec3(0.22, 0.52, 0.96);
+                vec3 goldGlow = vec3(0.88, 0.72, 0.42);
+                vec3 col = mix(blueGlow, goldGlow, clamp(intensity * 1.15, 0.0, 1.0));
+                gl_FragColor = vec4(col, 1.0) * intensity * 1.35;
+              }
+            `,
+            blending: THREE.AdditiveBlending,
+            side: THREE.BackSide,
+            transparent: true,
+            depthWrite: false,
+          })
+        );
+        globeGroup.add(atmosMesh);
 
-        // 6. Real Continents (with subtle gold-rimmed Anatolian highlight)
-        CONTINENTS.forEach((poly, idx) => {
-          const isTurkey = idx === 1;
-          ctx.beginPath();
-          let started = false;
-          let visiblePts = 0;
-          for (let i = 0; i < poly.length; i++) {
-            const p = project(latLngToVec(poly[i][0], poly[i][1]), rotY, rotX, cx, cy, R);
-            if (p.z > -0.05) {
-              visiblePts++;
-              if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-              else ctx.lineTo(p.x, p.y);
-            } else {
-              started = false;
-            }
-          }
-          if (visiblePts > 2) {
-            ctx.closePath();
-            ctx.fillStyle = isTurkey ? 'rgba(212, 175, 106, 0.34)' : 'rgba(34, 62, 112, 0.56)';
-            ctx.fill();
-            ctx.strokeStyle = isTurkey ? 'rgba(243, 215, 153, 0.92)' : 'rgba(128, 172, 235, 0.32)';
-            ctx.lineWidth = isTurkey ? 1.5 : 0.9;
-            ctx.stroke();
-          }
+        // 4. Dual 3D Orbital Gyro Rings
+        const ring1 = new THREE.Mesh(
+          new THREE.TorusGeometry(1.24, 0.0032, 12, 128),
+          new THREE.MeshBasicMaterial({ color: 0xd4af6a, transparent: true, opacity: 0.32 })
+        );
+        ring1.rotation.x = Math.PI * 0.42;
+        ring1.rotation.y = 0.25;
+        globeGroup.add(ring1);
+
+        const ring2 = new THREE.Mesh(
+          new THREE.TorusGeometry(1.34, 0.0022, 12, 128),
+          new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.20 })
+        );
+        ring2.rotation.x = Math.PI * 0.58;
+        ring2.rotation.y = -0.35;
+        globeGroup.add(ring2);
+
+        // 5. 3D Geodesic Golden Fiber Arcs + Animated Energy Comets -> ANKARA
+        const ANKARA = { lat: 39.92, lng: 32.85 };
+        const ankPos = latLngToV3(ANKARA.lat, ANKARA.lng, 1.005);
+        const HUBS = [
+          { lat: 40.71, lng: -74.0 },  // New York
+          { lat: 51.51, lng: -0.12 },  // London
+          { lat: 47.37, lng: 8.54 },   // Zurich
+          { lat: 25.20, lng: 55.27 },  // Dubai
+          { lat: 41.01, lng: 28.97 },  // Istanbul
+          { lat: 55.75, lng: 37.62 },  // Moscow
+        ];
+
+        const comets = [];
+        HUBS.forEach((hub, idx) => {
+          const start = latLngToV3(hub.lat, hub.lng, 1.005);
+          const mid = start.clone().add(ankPos).multiplyScalar(0.5);
+          const dist = start.distanceTo(ankPos);
+          mid.normalize().multiplyScalar(1.0 + Math.min(0.42, 0.14 + dist * 0.26));
+
+          const curve = new THREE.QuadraticBezierCurve3(start, mid, ankPos);
+          const tube = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, 44, 0.0038, 8, false),
+            new THREE.MeshBasicMaterial({ color: 0xe8c77b, transparent: true, opacity: 0.62 })
+          );
+          globeGroup.add(tube);
+
+          // Traveling bright golden comet along each arc
+          const cometMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.015, 12, 12),
+            new THREE.MeshBasicMaterial({ color: 0xfff8dc })
+          );
+          globeGroup.add(cometMesh);
+          comets.push({ curve, mesh: cometMesh, phase: idx * 0.17 });
         });
 
-        // 7. Glowing Night City Lights
-        NIGHT_CITIES.forEach(([lat, lng]) => {
-          const p = project(latLngToVec(lat, lng), rotY, rotX, cx, cy, R);
-          if (p.z > 0.08) {
-            ctx.fillStyle = `rgba(243, 215, 153, ${(0.28 + p.z * 0.55).toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 1.55, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
+        // 6. Ankara 3D Golden Light Pillar + Expanding Radar Rings
+        const ankDir = ankPos.clone().normalize();
+        const pillarH = 0.16;
+        const pillar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.003, 0.009, pillarH, 12),
+          new THREE.MeshBasicMaterial({ color: 0xf3d799, transparent: true, opacity: 0.92 })
+        );
+        pillar.position.copy(ankDir.clone().multiplyScalar(1.0 + pillarH / 2));
+        pillar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ankDir);
+        globeGroup.add(pillar);
 
-        // Inner Fresnel Rim Glow
-        const rimGrad = ctx.createRadialGradient(cx, cy, R * 0.78, cx, cy, R);
-        rimGrad.addColorStop(0, 'rgba(56, 130, 246, 0)');
-        rimGrad.addColorStop(0.86, 'rgba(96, 165, 250, 0.14)');
-        rimGrad.addColorStop(1, 'rgba(212, 175, 106, 0.45)');
-        ctx.fillStyle = rimGrad;
-        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-        ctx.restore();
+        const pulseRings = [];
+        for (let r = 0; r < 2; r++) {
+          const pr = new THREE.Mesh(
+            new THREE.RingGeometry(0.018, 0.026, 36),
+            new THREE.MeshBasicMaterial({ color: 0xf3d799, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+          );
+          pr.position.copy(ankDir.clone().multiplyScalar(1.012));
+          pr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ankDir);
+          globeGroup.add(pr);
+          pulseRings.push({ mesh: pr, offset: r * 0.5 });
+        }
 
-        // Crisp Outer Rim Border
-        ctx.beginPath();
-        ctx.arc(cx, cy, R, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(212, 175, 106, 0.5)';
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
+        // Compute exact rotation so Ankara faces the camera cleanly!
+        // In Three.js SphereGeometry with latLngToV3, Ankara's longitude azimuth around Y:
+        const targetRotY = -Math.atan2(ankPos.x, ankPos.z);
+        const targetRotX = Math.asin(ankPos.y / ankPos.length()) * 0.82;
 
-        // 8. 3D Geodesic Golden Arcs + Animated Shooting Light Comets -> ANKARA
-        const ankP = project(ankVec, rotY, rotX, cx, cy, R);
-        const arcGrow = Math.min(1, t / 0.65);
+        const onResize = () => {
+          if (!renderer) return;
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        };
+        window.addEventListener('resize', onResize);
 
-        HUBS.forEach((hub, hIdx) => {
-          const hv = latLngToVec(hub.lat, hub.lng);
-          const hp = project(hv, rotY, rotX, cx, cy, R);
-          const steps = 28;
-          ctx.beginPath();
-          let started = false;
-          for (let s = 0; s <= steps; s++) {
-            const u = (s / steps) * arcGrow;
-            const v3 = slerpVec(hv, ankVec, u, 0.22);
-            const pp = project(v3, rotY, rotX, cx, cy, R);
-            if (pp.z > -0.1) {
-              if (!started) { ctx.moveTo(pp.x, pp.y); started = true; }
-              else ctx.lineTo(pp.x, pp.y);
-            } else {
-              started = false;
-            }
-          }
-          ctx.strokeStyle = 'rgba(212, 175, 106, 0.48)';
-          ctx.lineWidth = 1.3;
-          ctx.stroke();
+        const startTs = performance.now();
+        const DURATION = 4500;
 
-          // Animated golden data comet traveling along each arc into Ankara
-          const cometT = ((now / 1550) + hIdx * 0.17) % 1;
-          if (cometT <= arcGrow) {
-            const cv = slerpVec(hv, ankVec, cometT, 0.22);
-            const cp = project(cv, rotY, rotX, cx, cy, R);
-            if (cp.z > 0) {
-              const cg = ctx.createRadialGradient(cp.x, cp.y, 0.5, cp.x, cp.y, 7);
-              cg.addColorStop(0, '#ffffff');
-              cg.addColorStop(0.35, '#f3d799');
-              cg.addColorStop(1, 'rgba(212, 175, 106, 0)');
-              ctx.fillStyle = cg;
-              ctx.beginPath();
-              ctx.arc(cp.x, cp.y, 7, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
+        function animate(now) {
+          if (finished) return;
+          const t = Math.min(1, (now - startTs) / DURATION);
+          const ease = 1 - Math.pow(1 - t, 3.6);
+          const dive = t > 0.65 ? Math.pow((t - 0.65) / 0.35, 2.2) : 0;
 
-          // Hub node + label when facing camera
-          if (hp.z > 0.22) {
-            ctx.fillStyle = '#f3d799';
-            ctx.beginPath();
-            ctx.arc(hp.x, hp.y, 2.3, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.font = '700 9px Inter, system-ui, sans-serif';
-            ctx.fillStyle = `rgba(226, 232, 240, ${(hp.z * 0.78).toFixed(2)})`;
-            ctx.fillText(hub.name, hp.x + 6, hp.y + 3);
-          }
-        });
+          // Smooth orbital rotation into Ankara + subtle mouse parallax
+          globeGroup.rotation.y = targetRotY - (1 - ease) * 2.15 + mouseX;
+          globeGroup.rotation.x = targetRotX * ease + 0.12 * (1 - ease) + mouseY;
 
-        // 9. Ankara Multi-Ring Precision Target Lock + Lens Bloom
-        if (ankP.z > 0.05) {
-          const p1 = (now % 1400) / 1400;
-          const p2 = ((now + 700) % 1400) / 1400;
+          // Camera 3D zoom-in dive toward Ankara
+          camera.position.z = 3.25 - ease * 0.55 - dive * 1.15;
+          camera.position.y = 0.25 * (1 - dive * 0.45);
+          camera.lookAt(0, 0.10, 0);
 
-          [p1, p2].forEach((pr) => {
-            ctx.beginPath();
-            ctx.arc(ankP.x, ankP.y, 6 + pr * 24, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(243, 215, 153, ${(0.75 * (1 - pr)).toFixed(2)})`;
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
+          // Spin rings & stars subtly
+          ring1.rotation.z += 0.003;
+          ring2.rotation.z -= 0.0022;
+          stars.rotation.y += 0.00045;
+
+          // Update golden data comets along 3D arcs
+          comets.forEach((c) => {
+            const ct = ((now / 1450) + c.phase) % 1;
+            c.mesh.position.copy(c.curve.getPoint(ct));
           });
 
-          // Precision Crosshair on Ankara when locked (t > 0.45)
-          if (t > 0.45) {
-            const lockA = Math.min(1, (t - 0.45) / 0.25);
-            ctx.strokeStyle = `rgba(243, 215, 153, ${(lockA * 0.75).toFixed(2)})`;
-            ctx.lineWidth = 1;
-            const arm = 16;
-            ctx.beginPath();
-            ctx.moveTo(ankP.x - arm, ankP.y); ctx.lineTo(ankP.x - 6, ankP.y);
-            ctx.moveTo(ankP.x + 6, ankP.y); ctx.lineTo(ankP.x + arm, ankP.y);
-            ctx.moveTo(ankP.x, ankP.y - arm); ctx.lineTo(ankP.x, ankP.y - 6);
-            ctx.moveTo(ankP.x, ankP.y + 6); ctx.lineTo(ankP.x, ankP.y + arm);
-            ctx.stroke();
+          // Pulse Ankara 3D radar rings
+          pulseRings.forEach((pr) => {
+            const p = ((now / 1400) + pr.offset) % 1;
+            const sc = 1 + p * 3.8;
+            pr.mesh.scale.set(sc, sc, 1);
+            pr.mesh.material.opacity = 0.85 * (1 - p);
+          });
+
+          // Project Ankara 3D world position to 2D screen for crisp HTML badge
+          const worldAnk = ankPos.clone().applyMatrix4(globeGroup.matrixWorld);
+          const projected = worldAnk.clone().project(camera);
+          if (ankaraTag && t > 0.35 && projected.z < 1) {
+            const sx = (projected.x * 0.5 + 0.5) * window.innerWidth;
+            const sy = (-projected.y * 0.5 + 0.5) * window.innerHeight;
+            ankaraTag.style.left = `${sx}px`;
+            ankaraTag.style.top = `${sy}px`;
+            ankaraTag.style.opacity = t > 0.88 ? String(Math.max(0, 1 - (t - 0.88) / 0.12)) : '1';
           }
 
-          // Core Gold Beacon + Bloom
-          const bloom = ctx.createRadialGradient(ankP.x, ankP.y, 1, ankP.x, ankP.y, 22 + dive * 36);
-          bloom.addColorStop(0, '#ffffff');
-          bloom.addColorStop(0.25, '#f3d799');
-          bloom.addColorStop(0.65, 'rgba(212, 175, 106, 0.28)');
-          bloom.addColorStop(1, 'rgba(212, 175, 106, 0)');
-          ctx.fillStyle = bloom;
-          ctx.beginPath();
-          ctx.arc(ankP.x, ankP.y, 22 + dive * 36, 0, Math.PI * 2);
-          ctx.fill();
+          // Telemetry HUD updates
+          if (barEl) barEl.style.width = `${Math.round(t * 100)}%`;
+          if (coordsEl) {
+            const curLat = (20 + (ANKARA.lat - 20) * ease).toFixed(2);
+            const curLng = (-58 + (ANKARA.lng + 58) * ease).toFixed(2);
+            coordsEl.textContent = `LAT ${curLat}°N · LNG ${curLng}°E`;
+          }
+          if (phaseEl) {
+            if (t < 0.38) phaseEl.textContent = '01 · GLOBAL COLDWELL BANKER AĞI SENKRONİZE EDİLİYOR';
+            else if (t < 0.74) phaseEl.textContent = '02 · ANKARA PRESTİJ KORİDORU KİLİTLENİYOR (39.92°N · 32.85°E)';
+            else phaseEl.textContent = '03 · NEXA.OS & CB VIP EKOSİSTEMİ HAZIR';
+          }
 
-          ctx.font = '800 11px Inter, system-ui, sans-serif';
-          ctx.fillStyle = '#f3d799';
-          ctx.fillText('ANKARA · CB VIP', ankP.x + 16, ankP.y + 4);
+          renderer.render(scene, camera);
+
+          if (t < 1) {
+            rafId = requestAnimationFrame(animate);
+          } else {
+            window.removeEventListener('resize', onResize);
+            finish();
+          }
         }
 
-        if (t < 1 && !finished) {
-          rafId = requestAnimationFrame(frame);
-        } else {
-          finish();
-        }
-      }
-
-      rafId = requestAnimationFrame(frame);
+        rafId = requestAnimationFrame(animate);
+      }).catch(() => {
+        finish();
+      });
     });
   }
 
