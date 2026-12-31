@@ -397,6 +397,8 @@
         }
 
         await populate3DMarkers();
+        map3d.on('zoomend', schedule3DClustering);
+        map3d.on('moveend', schedule3DClustering);
       });
     } catch (err) {
       console.warn('[NEXA 3D Map] Fallback to 2D:', err);
@@ -429,9 +431,136 @@
   const all3DMarkerRecords = [];
   const portfolioMarkerRecords = {};
   const projectMarkerRecords = [];
+  let activeClusterMarkers = [];
   let current3DKind = 'all';
   let origSidebarTitleHtml = null;
   let origSidebarCountText = null;
+  let clusterRafPending = false;
+
+  function clearClusterMarkers() {
+    activeClusterMarkers.forEach((m) => { try { m.remove(); } catch (_) {} });
+    activeClusterMarkers = [];
+  }
+
+  function schedule3DClustering() {
+    if (clusterRafPending || !map3d || !is3DActive) return;
+    clusterRafPending = true;
+    requestAnimationFrame(() => {
+      clusterRafPending = false;
+      update3DMarkerClustering();
+    });
+  }
+
+  function update3DMarkerClustering() {
+    if (!map3d || !window.maplibregl) return;
+    clearClusterMarkers();
+
+    const z = map3d.getZoom();
+    // 3-Tier Dynamic LOD:
+    // z < 11.4  -> Geniş görünüm: 74px kümeleme + tekil kartlar mini pill
+    // 11.4..13  -> Orta görünüm:  50px kümeleme + tekil kartlar orta kart
+    // z >= 13.0 -> Yakın görünüm: kümeleme kapalı, tüm kartlar tam boy 3D lüks kart
+    const clusterRadiusPx = z < 11.4 ? 74 : (z < 13.0 ? 50 : 0);
+    const lodClass = z < 11.4 ? 'is-lod-mini' : (z < 13.0 ? 'is-lod-mid' : '');
+
+    const eligible = [];
+    all3DMarkerRecords.forEach((rec) => {
+      rec.el.classList.remove('is-lod-mini', 'is-lod-mid');
+      const matchKind = current3DKind === 'all' || rec.kind === current3DKind;
+      if (!matchKind) {
+        rec.el.style.display = 'none';
+        return;
+      }
+      if (clusterRadiusPx <= 0) {
+        rec.el.style.display = 'inline-flex';
+        return;
+      }
+      const pt = map3d.project([rec.lng, rec.lat]);
+      eligible.push({ rec, x: pt.x, y: pt.y, clustered: false });
+    });
+
+    if (clusterRadiusPx <= 0) return;
+
+    const r2 = clusterRadiusPx * clusterRadiusPx;
+    for (let i = 0; i < eligible.length; i++) {
+      const a = eligible[i];
+      if (a.clustered) continue;
+
+      const group = [a];
+      a.clustered = true;
+
+      for (let j = i + 1; j < eligible.length; j++) {
+        const b = eligible[j];
+        if (b.clustered) continue;
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        if (dx * dx + dy * dy <= r2) {
+          b.clustered = true;
+          group.push(b);
+        }
+      }
+
+      if (group.length === 1) {
+        if (lodClass) a.rec.el.classList.add(lodClass);
+        a.rec.el.style.display = 'inline-flex';
+      } else {
+        // Hide overlapping individual cards and render 1 clean interactive cluster pill
+        let sumLat = 0, sumLng = 0, portCnt = 0, projCnt = 0;
+        const areaFreq = {};
+        group.forEach((g) => {
+          g.rec.el.style.display = 'none';
+          if (g.rec.popup && g.rec.popup.isOpen()) g.rec.popup.remove();
+          sumLat += g.rec.lat;
+          sumLng += g.rec.lng;
+          if (g.rec.kind === 'portfolio') portCnt += 1;
+          else projCnt += 1;
+          const areaRaw = (g.rec.subtitle || 'Ankara').split(/[·,]/)[0].trim();
+          if (areaRaw && areaRaw.length <= 22) {
+            areaFreq[areaRaw] = (areaFreq[areaRaw] || 0) + 1;
+          }
+        });
+
+        const avgLat = sumLat / group.length;
+        const avgLng = sumLng / group.length;
+        const topArea = Object.entries(areaFreq).sort((x, y) => y[1] - x[1])[0]?.[0] || 'Ankara';
+        const isOnlyPortfolio = portCnt > 0 && projCnt === 0;
+        const subTxt = projCnt > 0 && portCnt > 0
+          ? `${projCnt} Proje · ${portCnt} Portföy`
+          : (isOnlyPortfolio ? 'VIP Portföy · Yakınlaş' : 'Prestij Proje · Yakınlaş');
+
+        const cEl = document.createElement('div');
+        cEl.className = `nxa-3d-cluster${isOnlyPortfolio ? ' is-portfolio-cluster' : ''}`;
+        cEl.title = `${topArea} (${group.length} kayıt) — açmak için tıklayın`;
+        cEl.innerHTML = `
+          <span class="nxa-3d-cluster-count">${group.length}</span>
+          <div class="nxa-3d-cluster-info">
+            <span class="nxa-3d-cluster-label">${topArea}</span>
+            <span class="nxa-3d-cluster-sub">${subTxt}</span>
+          </div>
+        `;
+
+        cEl.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const b = new window.maplibregl.LngLatBounds();
+          group.forEach((g) => b.extend([g.rec.lng, g.rec.lat]));
+          const targetZoom = Math.min(15.2, Math.max(z + 2.3, 13.4));
+          const sw = b.getSouthWest();
+          const ne = b.getNorthEast();
+          const span = Math.abs(ne.lng - sw.lng) + Math.abs(ne.lat - sw.lat);
+          if (span < 0.002) {
+            map3d.flyTo({ center: [avgLng, avgLat], zoom: targetZoom, pitch: 52, duration: 900, essential: true });
+          } else {
+            map3d.fitBounds(b, { padding: 95, maxZoom: targetZoom, pitch: 50, duration: 950, essential: true });
+          }
+        });
+
+        const cMarker = new window.maplibregl.Marker({ element: cEl })
+          .setLngLat([avgLng, avgLat])
+          .addTo(map3d);
+        activeClusterMarkers.push(cMarker);
+      }
+    }
+  }
 
   function syncSidebarForKind(kind) {
     const sidebar = document.getElementById('mapSidebar');
@@ -538,8 +667,14 @@
         (b, c) => b.extend(c),
         new window.maplibregl.LngLatBounds(visibleCoords[0], visibleCoords[0])
       );
-      map3d.fitBounds(bounds, { padding: 70, maxZoom: 14.5, pitch: currentPitch, duration: 1100 });
+      map3d.fitBounds(bounds, {
+        padding: { top: 85, bottom: 65, left: 70, right: 70 },
+        maxZoom: 12.6,
+        pitch: currentPitch,
+        duration: 1050,
+      });
     }
+    schedule3DClustering();
   }
 
   async function populate3DMarkers() {
@@ -591,6 +726,13 @@
         .setLngLat([lng, lat])
         .setPopup(popup)
         .addTo(map3d);
+
+      // Tekil karta uzak zoomda tıklanınca akıcı şekilde yaklaşarak 3D binalarla birlikte aç
+      el.addEventListener('click', () => {
+        if (map3d && map3d.getZoom() < 13.0) {
+          map3d.easeTo({ center: [lng, lat], zoom: 13.8, pitch: 52, duration: 850, essential: true });
+        }
+      });
 
       const rec = { kind, idx, lat, lng, el, marker, popup, img, title, subtitle, priceLabel: value };
       all3DMarkerRecords.push(rec);
