@@ -64,9 +64,58 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCraftMotion, { once: true });
-  } else {
+  function applyWebGuidelinesAndHardening() {
+    // 1. WCAG 2.1 AA Skip-to-Content Link (Vercel web-design-guidelines)
+    if (!document.querySelector('.nxa-skip-link')) {
+      const target = document.querySelector('main, #alici-paneli-section, #portfolio, section');
+      if (target) {
+        if (!target.id) target.id = 'nxaMainContent';
+        const skip = document.createElement('a');
+        skip.className = 'nxa-skip-link';
+        skip.href = '#' + target.id;
+        skip.textContent = 'İçeriğe Atla';
+        document.body.insertBefore(skip, document.body.firstChild);
+      }
+    }
+
+    // 2. Core Web Vitals: async decoding & lazy loading for off-screen images
+    document.querySelectorAll('img').forEach((img) => {
+      if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+      const rect = img.getBoundingClientRect();
+      if (!img.hasAttribute('loading') && rect.top > window.innerHeight * 1.15) {
+        img.setAttribute('loading', 'lazy');
+      }
+    });
+
+    // 3. OWASP Security: enforce rel="noopener noreferrer" on all target="_blank" links
+    document.querySelectorAll('a[target="_blank"]').forEach((a) => {
+      const rel = (a.getAttribute('rel') || '').toLowerCase();
+      if (!rel.includes('noopener') || !rel.includes('noreferrer')) {
+        a.setAttribute('rel', 'noopener noreferrer');
+      }
+    });
+
+    // 4. Linear/Vercel power-user shortcut: press '/' to focus primary search input
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable)) return;
+      const searchInput = document.querySelector('#heroAiInput, #heroSearchInput, .hero-ai-search-wrap input, input[type="search"]');
+      if (searchInput) {
+        e.preventDefault();
+        searchInput.focus({ preventScroll: false });
+      }
+    });
+  }
+
+  function boot() {
+    applyWebGuidelinesAndHardening();
     initCraftMotion();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
   }
 })();

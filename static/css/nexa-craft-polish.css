@@ -200,7 +200,47 @@ section + section {
   }
 }
 
-/* ── 6. STRICT REDUCED-MOTION COMPLIANCE ── */
+/* ── 6. WCAG AA SKIP LINK, CORE WEB VITALS & HIGH-CONTRAST SUPPORT ── */
+.nxa-skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 100005;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #D4AF6A;
+  color: #060A13;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: top var(--nxa-dur-fast) var(--nxa-ease-out);
+}
+.nxa-skip-link:focus {
+  top: 16px;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Core Web Vitals: defer off-screen layout/paint for below-the-fold sections */
+#alici-paneli-section,
+#contact,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 680px;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --nxa-hairline-gold: rgba(212, 175, 106, 0.55);
+    --nxa-hairline-gold-strong: rgba(243, 215, 153, 0.9);
+  }
+  a, button {
+    text-underline-offset: 3px;
+  }
+}
+
+/* ── 7. STRICT REDUCED-MOTION COMPLIANCE ── */
 @media (prefers-reduced-motion: reduce) {
   .nxa-craft-reveal {
     opacity: 1 !important;

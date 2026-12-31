@@ -5288,6 +5288,16 @@ def add_security_headers(response):
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
     response.headers['X-XSS-Protection'] = '1; mode=block'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    response.headers.setdefault('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)')
+
+    # ⚡ Edge / Browser Caching for versioned static assets & 3D Earth textures
+    try:
+        req_path = flask_request.path or ''
+        if req_path.startswith('/static/') and response.status_code == 200:
+            if flask_request.args.get('v') or 'nexa_earth_' in req_path or 'nexa_intelligence_cover' in req_path:
+                response.headers['Cache-Control'] = 'public, max-age=604800, immutable'
+    except Exception:
+        pass
     
     # ⚡ Performance: GZIP Dynamic Compression for HTML, JSON, CSS & JS
     try:
@@ -5302,6 +5312,7 @@ def add_security_headers(response):
                     response.set_data(compressed_data)
                     response.headers['Content-Encoding'] = 'gzip'
                     response.headers['Content-Length'] = len(compressed_data)
+                    response.headers.add('Vary', 'Accept-Encoding')
     except Exception:
         pass
     return response
