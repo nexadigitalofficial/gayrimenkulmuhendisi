@@ -380,11 +380,62 @@ def extract_userid_links_from_text(
     advisors: List[Dict[str, Any]] = []
     seen = set()
 
-    # 1) Profil fotoğrafındaki sayısal danışman ID'leri: profile_(\d{6,})_
-    #    (PageSpeed JSON network-requests içinde tüm fotoğraflı danışmanlar buradan çıkar!)
+    # 0) Lighthouse non-composited-animations / DOM snippet'lerinden data-uid + data-phone haritası
+    phone_by_uid: Dict[str, str] = {}
+    ordered_phones: List[Tuple[str, str]] = []
+    for pm in re.finditer(
+        r'data-phone=["\']([^"\']{7,25})["\'][^>]{0,180}?data-uid=["\'](\d{6,})["\']'
+        r'|data-uid=["\'](\d{6,})["\'][^>]{0,180}?data-phone=["\']([^"\']{7,25})["\']',
+        cleaned,
+        re.IGNORECASE,
+    ):
+        ph = (pm.group(1) or pm.group(4) or "").strip()
+        du = (pm.group(2) or pm.group(3) or "").strip()
+        if du and du not in phone_by_uid:
+            phone_by_uid[du] = ph
+            ordered_phones.append((du, ph))
+
+    # 1) Doğrudan href / JSON içindeki şifreli userId= linkleri (tüm fotoğraflı + fotoğrafsız danışmanlar)
+    encoded_uids: List[Dict[str, Any]] = []
+    pattern = re.compile(r"(?:\?|&|&amp;)userId=([A-Za-z0-9_\-]{10,64})")
+    for idx_enc, m in enumerate(pattern.finditer(cleaned)):
+        uid = m.group(1).strip()
+        if not uid or uid in seen:
+            continue
+        seen.add(uid)
+
+        ctx = cleaned[max(0, m.start() - 320): min(len(cleaned), m.end() + 220)]
+        m_cnt = re.search(r"(\d+)\s*[İiIı]lan[ıiIı]?\s*G[öo]ster", ctx)
+        m_ph = re.search(r'data-phone=["\']([^"\']{7,25})["\']', ctx)
+        m_du = re.search(r'data-uid=["\'](\d{6,})["\']', ctx)
+        du_val = m_du.group(1) if m_du else ""
+        ph_val = m_ph.group(1) if m_ph else (phone_by_uid.get(du_val, "") if du_val else "")
+        encoded_uids.append({
+            "user_id": uid,
+            "numeric_uid": du_val,
+            "phone": ph_val,
+            "id_type": "encoded_href",
+            "name": "",
+            "url": f"{origin}/?userId={uid}",
+            "expected_count": int(m_cnt.group(1)) if m_cnt else 0,
+        })
+
+    # Sıra eşleşmesi: PSI non-composited-animations aynı danışman sırasıyla telefon + userId verir
+    if encoded_uids and len(ordered_phones) == len(encoded_uids):
+        for i, adv in enumerate(encoded_uids):
+            if not adv.get("numeric_uid"):
+                adv["numeric_uid"] = ordered_phones[i][0]
+            if not adv.get("phone"):
+                adv["phone"] = ordered_phones[i][1]
+
+    known_numeric = {a["numeric_uid"] for a in encoded_uids if a.get("numeric_uid")}
+    advisors.extend(encoded_uids)
+
+    # 2) Profil fotoğrafındaki sayısal danışman ID'leri: profile_(\d{6,})_
+    #    Yalnızca encoded listede henüz numeric_uid olarak eşleşmemiş olanları ekle (mükerrer önler!)
     for m in re.finditer(r"profile_(\d{6,})_", cleaned):
         num_id = m.group(1).strip()
-        if not num_id or num_id in seen:
+        if not num_id or num_id in seen or num_id in known_numeric:
             continue
         seen.add(num_id)
 
@@ -397,27 +448,11 @@ def extract_userid_links_from_text(
         m_cnt = re.search(r"(\d+)\s*[İiIı]lan[ıiIı]?\s*G[öo]ster", w)
         advisors.append({
             "user_id": num_id,
+            "numeric_uid": num_id,
+            "phone": phone_by_uid.get(num_id, ""),
             "id_type": "numeric_profile",
             "name": names[0] if names else "",
             "url": f"{origin}/?userId={num_id}",
-            "expected_count": int(m_cnt.group(1)) if m_cnt else 0,
-        })
-
-    # 2) Doğrudan href / JSON içindeki şifreli userId= linkleri
-    pattern = re.compile(r"(?:\?|&|&amp;)userId=([A-Za-z0-9_\-]{10,64})")
-    for m in pattern.finditer(cleaned):
-        uid = m.group(1).strip()
-        if not uid or uid in seen:
-            continue
-        seen.add(uid)
-
-        ctx = cleaned[max(0, m.start() - 220): min(len(cleaned), m.end() + 220)]
-        m_cnt = re.search(r"(\d+)\s*[İiIı]lan[ıiIı]?\s*G[öo]ster", ctx)
-        advisors.append({
-            "user_id": uid,
-            "id_type": "encoded_href",
-            "name": "",
-            "url": f"{origin}/?userId={uid}",
             "expected_count": int(m_cnt.group(1)) if m_cnt else 0,
         })
 

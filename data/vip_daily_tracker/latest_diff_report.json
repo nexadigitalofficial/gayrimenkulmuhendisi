@@ -1,0 +1,20 @@
+{
+  "is_baseline": true,
+  "has_changes": false,
+  "compared_at": "2026-12-31T07:46:12+00:00",
+  "prev_captured_at": null,
+  "prev_total_listings": 0,
+  "curr_total_listings": 244,
+  "net_delta": 0,
+  "added_count": 0,
+  "removed_count": 0,
+  "added_listings": [],
+  "removed_listings": [],
+  "prev_total_advisors": 0,
+  "curr_total_advisors": 17,
+  "advisor_deltas": [],
+  "summary_text": "CB VIP ilk baz (baseline) kaydı oluşturuldu: 17 danışman, 244 aktif portföy.",
+  "notifications": {
+    "status": "skipped_no_changes"
+  }
+}

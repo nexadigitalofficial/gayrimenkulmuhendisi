@@ -7027,6 +7027,50 @@ def _route_office_diff_get(office_key):
     return jsonify(report)
 
 
+_VIP_TRACKER_LOCK = threading.Lock()
+_VIP_TRACKER_RUNNING = {"active": False, "started_at": None, "last_error": ""}
+
+
+@app.route("/api/vip-tracker/latest", methods=["GET"])
+def _route_vip_tracker_latest():
+    """Coldwell Banker VIP günlük portföy takip son snapshot, diff raporu ve tarihçesi."""
+    try:
+        import nexa_vip_daily_tracker as _vip_tr
+        data = _vip_tr.get_latest_tracker_status()
+        data["running"] = _VIP_TRACKER_RUNNING["active"]
+        data["last_error"] = _VIP_TRACKER_RUNNING["last_error"]
+        return jsonify(data)
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/api/vip-tracker/run", methods=["POST"])
+def _route_vip_tracker_run():
+    """Coldwell Banker VIP günlük portföy taramasını arka planda manuel tetikler."""
+    with _VIP_TRACKER_LOCK:
+        if _VIP_TRACKER_RUNNING["active"]:
+            return jsonify({"ok": True, "status": "already_running", "started_at": _VIP_TRACKER_RUNNING["started_at"]})
+        _VIP_TRACKER_RUNNING["active"] = True
+        _VIP_TRACKER_RUNNING["started_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        _VIP_TRACKER_RUNNING["last_error"] = ""
+
+    body = request.get_json(force=True, silent=True) or {}
+    always_notify = bool(body.get("always_notify", False))
+
+    def _bg():
+        try:
+            import nexa_vip_daily_tracker as _vip_tr
+            _vip_tr.run_daily_vip_track(max_workers=3, max_pages=8, always_notify=always_notify)
+        except Exception as exc:
+            _VIP_TRACKER_RUNNING["last_error"] = str(exc)[:200]
+        finally:
+            with _VIP_TRACKER_LOCK:
+                _VIP_TRACKER_RUNNING["active"] = False
+
+    threading.Thread(target=_bg, daemon=True).start()
+    return jsonify({"ok": True, "status": "started", "started_at": _VIP_TRACKER_RUNNING["started_at"]})
+
+
 @app.route("/api/start", methods=["POST"])
 def _route_start():
     data = request.get_json(force=True, silent=True) or {}

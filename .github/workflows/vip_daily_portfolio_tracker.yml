@@ -1,0 +1,49 @@
+name: Coldwell Banker VIP Daily Portfolio Tracker
+
+on:
+  schedule:
+    # Her gün Türkiye saatiyle 09:30'da (06:30 UTC) otonom çalışır
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+    inputs:
+      always_notify:
+        description: 'Değişiklik olmasa da bildirim gönder'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  track-cb-vip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run CB VIP Daily Portfolio Tracker (PageSpeed 4-Cat Parallel)
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VIP_ALERT_EMAIL: ${{ secrets.VIP_ALERT_EMAIL }}
+          VIP_ALERT_WHATSAPP: ${{ secrets.VIP_ALERT_WHATSAPP }}
+        run: |
+          EXTRA_FLAG=""
+          if [ "${{ github.event.inputs.always_notify }}" = "true" ]; then
+            EXTRA_FLAG="--always-notify"
+          fi
+          python nexa_vip_daily_tracker.py --workers 3 --max-pages 8 $EXTRA_FLAG
+
+      - name: Commit & Push Updated VIP Snapshot & Diff Report
+        run: |
+          git config --global user.name "NEXA VIP Tracker Bot"
+          git config --global user.email "bot@nexadigital.com"
+          git add data/vip_daily_tracker/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(vip-tracker): daily CB VIP portfolio snapshot & delta report [skip ci]" && git push)
