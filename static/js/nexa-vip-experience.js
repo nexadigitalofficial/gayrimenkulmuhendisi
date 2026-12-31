@@ -140,72 +140,202 @@
         rimLight.position.set(-4, -1.5, -3);
         scene.add(rimLight);
 
-        // 1. Deep Space 3D Starfield (1600 stars)
-        const starCount = 1600;
+        // 1. Deep Space 3D Starfield (3200 realistic stars with natural color temperature)
+        const starCount = 3200;
         const starPos = new Float32Array(starCount * 3);
         const starCol = new Float32Array(starCount * 3);
         for (let i = 0; i < starCount; i++) {
-          const r = 10 + Math.random() * 24;
+          const r = 12 + Math.random() * 34;
           const u = Math.random(), v = Math.random();
           const th = 2 * Math.PI * u;
           const ph = Math.acos(2 * v - 1);
           starPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
           starPos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
           starPos[i * 3 + 2] = r * Math.cos(ph);
-          const isGold = Math.random() < 0.22;
-          starCol[i * 3] = isGold ? 0.95 : 0.78;
-          starCol[i * 3 + 1] = isGold ? 0.84 : 0.86;
-          starCol[i * 3 + 2] = isGold ? 0.60 : 1.0;
+          const pick = Math.random();
+          if (pick < 0.18) { // warm gold star
+            starCol[i * 3] = 1.0; starCol[i * 3 + 1] = 0.87; starCol[i * 3 + 2] = 0.65;
+          } else if (pick < 0.45) { // blue-white giant
+            starCol[i * 3] = 0.72; starCol[i * 3 + 1] = 0.85; starCol[i * 3 + 2] = 1.0;
+          } else { // crisp white
+            starCol[i * 3] = 0.92; starCol[i * 3 + 1] = 0.95; starCol[i * 3 + 2] = 1.0;
+          }
         }
         const starGeo = new THREE.BufferGeometry();
         starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
         starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
         const stars = new THREE.Points(
           starGeo,
-          new THREE.PointsMaterial({ size: 0.065, vertexColors: true, transparent: true, opacity: 0.82 })
+          new THREE.PointsMaterial({ size: 0.055, vertexColors: true, transparent: true, opacity: 0.88 })
         );
         scene.add(stars);
 
-        // Globe Group (Earth + Arcs + Ankara Beacon rotate together)
+        // Soft Radial Optical Glow Sprite Texture (for Sun Corona + Energy Comets)
+        function makeGlowTexture(innerHex, midHex, outerRgba) {
+          const c = document.createElement('canvas');
+          c.width = 128; c.height = 128;
+          const g = c.getContext('2d');
+          const grad = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+          grad.addColorStop(0, innerHex);
+          grad.addColorStop(0.22, midHex);
+          grad.addColorStop(0.55, outerRgba);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 128, 128);
+          return new THREE.CanvasTexture(c);
+        }
+
+        // Distant Sun Corona rising gently behind Earth's upper-left horizon
+        const sunDirWorld = new THREE.Vector3(-1.35, 0.55, 0.45).normalize();
+        const sunSprite = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: makeGlowTexture('#ffffff', '#ffe6b3', 'rgba(212,175,106,0.18)'),
+            blending: THREE.AdditiveBlending,
+            transparent: true,
+            depthWrite: false,
+            opacity: 0.88,
+          })
+        );
+        sunSprite.position.copy(sunDirWorld.clone().multiplyScalar(6.5));
+        sunSprite.scale.set(4.2, 4.2, 1);
+        scene.add(sunSprite);
+
+        // Globe Group (Earth + Clouds + Atmosphere + Arcs + Ankara Beacon)
         const globeGroup = new THREE.Group();
         globeGroup.position.y = 0.14;
         scene.add(globeGroup);
 
-        // 2. Real NASA Black Marble 2048x1024 Earth Sphere
+        // 2. Photorealistic Custom GLSL Day/Night Terminator + Ocean Specular + Twilight Scattering Earth
         const texLoader = new THREE.TextureLoader();
-        const earthTex = texLoader.load('/static/img/nexa_earth_night.jpg');
-        earthTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        const earthMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(1, 72, 72),
-          new THREE.MeshPhongMaterial({
-            map: earthTex,
-            emissive: new THREE.Color(0x0b162d),
-            emissiveIntensity: 0.35,
-            specular: new THREE.Color(0x3b6cb7),
-            shininess: 18,
-          })
-        );
+        const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const dayTex = texLoader.load('/static/img/nexa_earth_day.jpg');
+        const nightTex = texLoader.load('/static/img/nexa_earth_night.jpg');
+        const cloudTex = texLoader.load('/static/img/nexa_earth_clouds.jpg');
+        [dayTex, nightTex, cloudTex].forEach((tx) => { tx.anisotropy = aniso; });
+
+        const earthMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uDayTex: { value: dayTex },
+            uNightTex: { value: nightTex },
+            uSunDir: { value: sunDirWorld.clone() },
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            varying vec3 vWorldNormal;
+            varying vec3 vWorldPos;
+            void main() {
+              vUv = uv;
+              vec4 wp = modelMatrix * vec4(position, 1.0);
+              vWorldPos = wp.xyz;
+              vWorldNormal = normalize(mat3(modelMatrix) * normal);
+              gl_Position = projectionMatrix * viewMatrix * wp;
+            }
+          `,
+          fragmentShader: `
+            uniform sampler2D uDayTex;
+            uniform sampler2D uNightTex;
+            uniform vec3 uSunDir;
+            varying vec2 vUv;
+            varying vec3 vWorldNormal;
+            varying vec3 vWorldPos;
+            void main() {
+              vec3 N = normalize(vWorldNormal);
+              vec3 L = normalize(uSunDir);
+              vec3 V = normalize(cameraPosition - vWorldPos);
+
+              float ndotl = dot(N, L);
+              // Smooth physical day-night terminator
+              float dayFactor = smoothstep(-0.18, 0.24, ndotl);
+              // Warm sunset Rayleigh band along the terminator
+              float twilight = exp(-pow((ndotl + 0.02) * 5.2, 2.0));
+
+              vec3 dayCol = texture2D(uDayTex, vUv).rgb;
+              vec3 nightCol = texture2D(uNightTex, vUv).rgb;
+
+              // Detect ocean pixels (blue dominant & dark) for realistic water specular highlight
+              float isOcean = smoothstep(0.02, 0.16, dayCol.b - max(dayCol.r, dayCol.g));
+              vec3 H = normalize(L + V);
+              float spec = pow(max(dot(N, H), 0.0), 42.0) * isOcean * max(ndotl, 0.0);
+
+              // Subtle earthshine on day side, luminous golden cities on night side
+              vec3 litDay = dayCol * (0.28 + 0.92 * max(ndotl, 0.0)) + vec3(0.95, 0.88, 0.72) * spec * 0.55;
+              vec3 litNight = nightCol * 1.48;
+
+              vec3 color = mix(litNight, litDay, dayFactor);
+              // Sunset orange-gold horizon scatter along terminator
+              color += vec3(0.85, 0.44, 0.16) * twilight * 0.26;
+
+              // Thin sapphire-gold atmospheric Fresnel rim on the Earth surface itself
+              float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.4);
+              vec3 rimTint = mix(vec3(0.18, 0.52, 0.98), vec3(0.92, 0.75, 0.44), clamp(dayFactor * 0.45 + twilight, 0.0, 1.0));
+              color += rimTint * fresnel * 0.62;
+
+              gl_FragColor = vec4(color, 1.0);
+            }
+          `,
+        });
+        const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMat);
         globeGroup.add(earthMesh);
 
-        // 3. GLSL Fresnel Atmospheric Glow Shader
+        // 3. Independent Rotating 3D Cloud Layer (1.013 radius, lit by the sun!)
+        const cloudMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uCloudTex: { value: cloudTex },
+            uSunDir: { value: sunDirWorld.clone() },
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            varying vec3 vWorldNormal;
+            void main() {
+              vUv = uv;
+              vWorldNormal = normalize(mat3(modelMatrix) * normal);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform sampler2D uCloudTex;
+            uniform vec3 uSunDir;
+            varying vec2 vUv;
+            varying vec3 vWorldNormal;
+            void main() {
+              float c = texture2D(uCloudTex, vUv).r;
+              float ndotl = dot(normalize(vWorldNormal), normalize(uSunDir));
+              float light = 0.18 + 0.88 * smoothstep(-0.22, 0.35, ndotl);
+              float alpha = smoothstep(0.12, 0.85, c) * 0.48;
+              gl_FragColor = vec4(vec3(0.94, 0.97, 1.0) * light, alpha);
+            }
+          `,
+          transparent: true,
+          depthWrite: false,
+        });
+        const cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(1.013, 72, 72), cloudMat);
+        globeGroup.add(cloudMesh);
+
+        // 4. Outer Atmospheric Rayleigh Halo (Realistic NASA Orbit Blue-Gold Glow)
         const atmosMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(1.135, 64, 64),
+          new THREE.SphereGeometry(1.115, 72, 72),
           new THREE.ShaderMaterial({
+            uniforms: { uSunDir: { value: sunDirWorld.clone() } },
             vertexShader: `
               varying vec3 vNormal;
+              varying vec3 vWorldNormal;
               void main() {
                 vNormal = normalize(normalMatrix * normal);
+                vWorldNormal = normalize(mat3(modelMatrix) * normal);
                 gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
               }
             `,
             fragmentShader: `
+              uniform vec3 uSunDir;
               varying vec3 vNormal;
+              varying vec3 vWorldNormal;
               void main() {
-                float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
-                vec3 blueGlow = vec3(0.22, 0.52, 0.96);
-                vec3 goldGlow = vec3(0.88, 0.72, 0.42);
-                vec3 col = mix(blueGlow, goldGlow, clamp(intensity * 1.15, 0.0, 1.0));
-                gl_FragColor = vec4(col, 1.0) * intensity * 1.35;
+                float rim = pow(0.66 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.6);
+                float sunSide = smoothstep(-0.35, 0.65, dot(normalize(vWorldNormal), normalize(uSunDir)));
+                vec3 blueAtmos = vec3(0.20, 0.56, 1.0);
+                vec3 goldAtmos = vec3(0.95, 0.78, 0.45);
+                vec3 col = mix(blueAtmos, goldAtmos, sunSide * 0.38);
+                gl_FragColor = vec4(col, 1.0) * rim * (0.75 + 0.75 * sunSide);
               }
             `,
             blending: THREE.AdditiveBlending,
@@ -216,26 +346,18 @@
         );
         globeGroup.add(atmosMesh);
 
-        // 4. Dual 3D Orbital Gyro Rings
+        // 5. Ultra-Fine Hairline Orbital Gyro Ring (subtle luxury precision)
         const ring1 = new THREE.Mesh(
-          new THREE.TorusGeometry(1.24, 0.0032, 12, 128),
-          new THREE.MeshBasicMaterial({ color: 0xd4af6a, transparent: true, opacity: 0.32 })
+          new THREE.TorusGeometry(1.22, 0.0014, 12, 160),
+          new THREE.MeshBasicMaterial({ color: 0xd4af6a, transparent: true, opacity: 0.24 })
         );
-        ring1.rotation.x = Math.PI * 0.42;
-        ring1.rotation.y = 0.25;
+        ring1.rotation.x = Math.PI * 0.43;
+        ring1.rotation.y = 0.22;
         globeGroup.add(ring1);
 
-        const ring2 = new THREE.Mesh(
-          new THREE.TorusGeometry(1.34, 0.0022, 12, 128),
-          new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.20 })
-        );
-        ring2.rotation.x = Math.PI * 0.58;
-        ring2.rotation.y = -0.35;
-        globeGroup.add(ring2);
-
-        // 5. 3D Geodesic Golden Fiber Arcs + Animated Energy Comets -> ANKARA
+        // 6. Hairline 3D Geodesic Fiber Arcs + Optical Bokeh Energy Comets -> ANKARA
         const ANKARA = { lat: 39.92, lng: 32.85 };
-        const ankPos = latLngToV3(ANKARA.lat, ANKARA.lng, 1.005);
+        const ankPos = latLngToV3(ANKARA.lat, ANKARA.lng, 1.006);
         const HUBS = [
           { lat: 40.71, lng: -74.0 },  // New York
           { lat: 51.51, lng: -0.12 },  // London
@@ -245,56 +367,63 @@
           { lat: 55.75, lng: 37.62 },  // Moscow
         ];
 
+        const cometGlowTex = makeGlowTexture('#ffffff', '#f3d799', 'rgba(212,175,106,0.28)');
         const comets = [];
         HUBS.forEach((hub, idx) => {
-          const start = latLngToV3(hub.lat, hub.lng, 1.005);
+          const start = latLngToV3(hub.lat, hub.lng, 1.006);
           const mid = start.clone().add(ankPos).multiplyScalar(0.5);
           const dist = start.distanceTo(ankPos);
-          mid.normalize().multiplyScalar(1.0 + Math.min(0.42, 0.14 + dist * 0.26));
+          mid.normalize().multiplyScalar(1.0 + Math.min(0.38, 0.12 + dist * 0.24));
 
           const curve = new THREE.QuadraticBezierCurve3(start, mid, ankPos);
           const tube = new THREE.Mesh(
-            new THREE.TubeGeometry(curve, 44, 0.0038, 8, false),
-            new THREE.MeshBasicMaterial({ color: 0xe8c77b, transparent: true, opacity: 0.62 })
+            new THREE.TubeGeometry(curve, 52, 0.0016, 8, false),
+            new THREE.MeshBasicMaterial({ color: 0xf3d799, transparent: true, opacity: 0.48 })
           );
           globeGroup.add(tube);
 
-          // Traveling bright golden comet along each arc
-          const cometMesh = new THREE.Mesh(
-            new THREE.SphereGeometry(0.015, 12, 12),
-            new THREE.MeshBasicMaterial({ color: 0xfff8dc })
+          // Soft optical bokeh comet sprite traveling along each geodesic arc
+          const cometSprite = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+              map: cometGlowTex,
+              blending: THREE.AdditiveBlending,
+              transparent: true,
+              depthWrite: false,
+            })
           );
-          globeGroup.add(cometMesh);
-          comets.push({ curve, mesh: cometMesh, phase: idx * 0.17 });
+          cometSprite.scale.set(0.085, 0.085, 1);
+          globeGroup.add(cometSprite);
+          comets.push({ curve, mesh: cometSprite, phase: idx * 0.17 });
         });
 
-        // 6. Ankara 3D Golden Light Pillar + Expanding Radar Rings
+        // 7. Ankara Optical Beacon + Precision Dual Radar Rings
         const ankDir = ankPos.clone().normalize();
-        const pillarH = 0.16;
-        const pillar = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.003, 0.009, pillarH, 12),
-          new THREE.MeshBasicMaterial({ color: 0xf3d799, transparent: true, opacity: 0.92 })
+        const ankBeacon = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: cometGlowTex,
+            blending: THREE.AdditiveBlending,
+            transparent: true,
+            depthWrite: false,
+          })
         );
-        pillar.position.copy(ankDir.clone().multiplyScalar(1.0 + pillarH / 2));
-        pillar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ankDir);
-        globeGroup.add(pillar);
+        ankBeacon.position.copy(ankDir.clone().multiplyScalar(1.018));
+        ankBeacon.scale.set(0.16, 0.16, 1);
+        globeGroup.add(ankBeacon);
 
         const pulseRings = [];
         for (let r = 0; r < 2; r++) {
           const pr = new THREE.Mesh(
-            new THREE.RingGeometry(0.018, 0.026, 36),
+            new THREE.RingGeometry(0.014, 0.019, 48),
             new THREE.MeshBasicMaterial({ color: 0xf3d799, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
           );
-          pr.position.copy(ankDir.clone().multiplyScalar(1.012));
+          pr.position.copy(ankDir.clone().multiplyScalar(1.016));
           pr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ankDir);
           globeGroup.add(pr);
           pulseRings.push({ mesh: pr, offset: r * 0.5 });
         }
 
-        // Compute exact rotation so Ankara faces the camera cleanly!
-        // In Three.js SphereGeometry with latLngToV3, Ankara's longitude azimuth around Y:
         const targetRotY = -Math.atan2(ankPos.x, ankPos.z);
-        const targetRotX = Math.asin(ankPos.y / ankPos.length()) * 0.82;
+        const targetRotX = Math.asin(ankPos.y / ankPos.length()) * 0.80;
 
         const onResize = () => {
           if (!renderer) return;
@@ -305,38 +434,38 @@
         window.addEventListener('resize', onResize);
 
         const startTs = performance.now();
-        const DURATION = 4500;
+        const DURATION = 5000;
 
         function animate(now) {
           if (finished) return;
           const t = Math.min(1, (now - startTs) / DURATION);
-          const ease = 1 - Math.pow(1 - t, 3.6);
-          const dive = t > 0.65 ? Math.pow((t - 0.65) / 0.35, 2.2) : 0;
+          const ease = 1 - Math.pow(1 - t, 3.8);
+          const dive = t > 0.66 ? Math.pow((t - 0.66) / 0.34, 2.2) : 0;
 
-          // Smooth orbital rotation into Ankara + subtle mouse parallax
-          globeGroup.rotation.y = targetRotY - (1 - ease) * 2.15 + mouseX;
+          // Smooth orbital rotation into Turkey/Ankara + subtle mouse parallax
+          globeGroup.rotation.y = targetRotY - (1 - ease) * 2.05 + mouseX;
           globeGroup.rotation.x = targetRotX * ease + 0.12 * (1 - ease) + mouseY;
 
-          // Camera 3D zoom-in dive toward Ankara
-          camera.position.z = 3.25 - ease * 0.55 - dive * 1.15;
-          camera.position.y = 0.25 * (1 - dive * 0.45);
-          camera.lookAt(0, 0.10, 0);
+          // Independent slow atmospheric cloud drift
+          cloudMesh.rotation.y += 0.00055;
+          ring1.rotation.z += 0.0018;
+          stars.rotation.y += 0.0003;
 
-          // Spin rings & stars subtly
-          ring1.rotation.z += 0.003;
-          ring2.rotation.z -= 0.0022;
-          stars.rotation.y += 0.00045;
+          // Cinematic orbital descent camera push-in
+          camera.position.z = 3.15 - ease * 0.55 - dive * 1.12;
+          camera.position.y = 0.24 * (1 - dive * 0.45);
+          camera.lookAt(0, 0.11, 0);
 
-          // Update golden data comets along 3D arcs
+          // Update optical bokeh comets along 3D arcs
           comets.forEach((c) => {
-            const ct = ((now / 1450) + c.phase) % 1;
+            const ct = ((now / 1550) + c.phase) % 1;
             c.mesh.position.copy(c.curve.getPoint(ct));
           });
 
           // Pulse Ankara 3D radar rings
           pulseRings.forEach((pr) => {
-            const p = ((now / 1400) + pr.offset) % 1;
-            const sc = 1 + p * 3.8;
+            const p = ((now / 1500) + pr.offset) % 1;
+            const sc = 1 + p * 3.6;
             pr.mesh.scale.set(sc, sc, 1);
             pr.mesh.material.opacity = 0.85 * (1 - p);
           });
@@ -344,7 +473,7 @@
           // Project Ankara 3D world position to 2D screen for crisp HTML badge
           const worldAnk = ankPos.clone().applyMatrix4(globeGroup.matrixWorld);
           const projected = worldAnk.clone().project(camera);
-          if (ankaraTag && t > 0.35 && projected.z < 1) {
+          if (ankaraTag && t > 0.34 && projected.z < 1) {
             const sx = (projected.x * 0.5 + 0.5) * window.innerWidth;
             const sy = (-projected.y * 0.5 + 0.5) * window.innerHeight;
             ankaraTag.style.left = `${sx}px`;
@@ -352,7 +481,6 @@
             ankaraTag.style.opacity = t > 0.88 ? String(Math.max(0, 1 - (t - 0.88) / 0.12)) : '1';
           }
 
-          // Telemetry HUD updates
           if (barEl) barEl.style.width = `${Math.round(t * 100)}%`;
           if (coordsEl) {
             const curLat = (20 + (ANKARA.lat - 20) * ease).toFixed(2);
