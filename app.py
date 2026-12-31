@@ -6427,22 +6427,45 @@ def _run_pipeline(job: "Job"):
             is_single_mode = (not is_office_team) and (bool(p.get("is_single")) or bool(single_id))
 
             if is_office_team:
+                import contextlib as _ctxlib
                 from nexa_office_crawler import crawl_office_ekibimiz
                 job.set_step(0)
                 max_pages = p.get("max_pages", 10)
-                _, summaries, office_report = crawl_office_ekibimiz(
-                    office_url=p["url"],
-                    out_dir=job.dir,
-                    psi_fetch_fn=_psi_api_fetch,
-                    extract_psi_summaries_fn=_extract_psi_summaries,
-                    selenium_store_fn=step1_pagespeed_store,
-                    extract_html_summaries_fn=step2_extract_summaries,
-                    wait_sec=p["ps_wait"],
-                    headless=p["headless"],
-                    max_pages_per_advisor=max_pages,
-                    delay_between_requests=min(max(float(p.get("delay", 1.0)), 0.5), 3.0),
-                    stop_event=job.stop_event,
-                )
+
+                class _JobLogTee:
+                    def __init__(self, orig, j):
+                        self._orig = orig
+                        self._job = j
+                    def write(self, s):
+                        if s:
+                            try:
+                                self._orig.write(s)
+                            except Exception:
+                                pass
+                            with self._job.lock:
+                                self._job.logs.append(s)
+                        return len(s) if s else 0
+                    def flush(self):
+                        try:
+                            self._orig.flush()
+                        except Exception:
+                            pass
+
+                tee_out = _JobLogTee(sys.stdout, job)
+                with _ctxlib.redirect_stdout(tee_out):
+                    _, summaries, office_report = crawl_office_ekibimiz(
+                        office_url=p["url"],
+                        out_dir=job.dir,
+                        psi_fetch_fn=_psi_api_fetch,
+                        extract_psi_summaries_fn=_extract_psi_summaries,
+                        selenium_store_fn=step1_pagespeed_store,
+                        extract_html_summaries_fn=step2_extract_summaries,
+                        wait_sec=p["ps_wait"],
+                        headless=p["headless"],
+                        max_pages_per_advisor=max_pages,
+                        delay_between_requests=min(max(float(p.get("delay", 1.0)), 0.5), 3.0),
+                        stop_event=job.stop_event,
+                    )
                 if job.stop_event.is_set():
                     raise _StoppedByUser()
 
@@ -7183,7 +7206,7 @@ def _route_status(job_id):
     if not _is_safe_job_id(job_id):
         return jsonify({"error": "Geçersiz job_id"}), 400
     try:
-        after = max(0, int(request.args.get("after", 0)))
+        after = max(0, int(request.args.get("after", request.args.get("offset", 0))))
     except (TypeError, ValueError):
         after = 0
     job = JOBS.get(job_id)
@@ -11254,6 +11277,12 @@ if _limiter_available:
         default_limits=["200 per hour"],
         storage_uri="memory://",
     )
+    # Read-only status polling & health endpoints must never hit 429 during long office scans
+    for _exempt_fn in (_route_status, _route_vip_tracker_latest, _route_system_health):
+        try:
+            limiter.exempt(_exempt_fn)
+        except Exception:
+            pass
 else:
     limiter = None
 

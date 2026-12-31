@@ -835,6 +835,16 @@ def process_nexa_query(user_query, history=None):
     elif rental_notice:
         lines.append(rental_notice)
 
+    # Karşılaştırma / tablo isteğinde şık Markdown karşılaştırma tablosu üret
+    wants_table = any(w in ql for w in ("karsilastir", "tablo", "fark", "kiyasla", "hangisi daha"))
+    if wants_table and len(cb_matches) >= 2:
+        lines.append("\n| Proje | Bölge | Fiyat Bandı | Oda Tipi | Uyum |")
+        lines.append("| :--- | :--- | :--- | :--- | :---: |")
+        for s, it, _ in cb_matches:
+            lines.append(
+                f"| **{it['title']}** | {item_region_label(it)} | {item_price_label(it)} | {it.get('room_info') or '-'} | %{s} |"
+            )
+
     # Çekirdek proje kartları
     for s, it, parts in cb_matches:
         ip = item_price_label(it)

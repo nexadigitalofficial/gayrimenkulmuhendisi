@@ -955,6 +955,88 @@
     openVipLounge(item, vipGuest);
   }
 
+  /* ========================================================================
+     4. LIVE CB VIP DAILY TRACKER HUD CARD (inside NEXA.OS Telemetry Modal)
+        + MINIMAL FLOATING VIP LOUNGE / 3D INTRO QUICK DOCK
+     ======================================================================== */
+  function injectVipTrackerHud() {
+    const grid = document.querySelector('#nexaDiagnosticsModal .ntm-grid');
+    if (!grid || document.getElementById('ntmVipTrackerCard')) return;
+
+    const card = document.createElement('div');
+    card.className = 'ntm-card';
+    card.id = 'ntmVipTrackerCard';
+    card.style.borderColor = 'rgba(212, 175, 106, 0.45)';
+    card.innerHTML = `
+      <div class="ntm-card-lbl">CB VIP GÜNLÜK PORTFÖY RADARI</div>
+      <div class="ntm-card-val" id="ntmVipVal"><i class="fas fa-satellite-dish" style="color:#d4af6a;"></i> Yükleniyor...</div>
+      <div class="ntm-card-sub" id="ntmVipSub">Günlük artış / azalış takibi</div>
+      <div style="margin-top:8px; display:flex; gap:6px;">
+        <button type="button" id="ntmVipRunBtn" style="background:rgba(212,175,106,0.18);border:1px solid rgba(212,175,106,0.5);color:#f3d799;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer;">
+          <i class="fas fa-sync-alt"></i> Şimdi Tara
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    async function refreshVipCard() {
+      try {
+        const r = await fetch('/api/vip-tracker/latest');
+        if (!r.ok) return;
+        const d = await r.json();
+        const valEl = document.getElementById('ntmVipVal');
+        const subEl = document.getElementById('ntmVipSub');
+        if (valEl) {
+          valEl.innerHTML = `<i class="fas fa-satellite-dish" style="color:#d4af6a;"></i> ${d.total_advisors || 0} Danışman · ${d.total_listings || 0} Portföy`;
+        }
+        if (subEl) {
+          const diffTxt = (d.diff && d.diff.summary_text) ? d.diff.summary_text : 'Günlük otomatik 09:30 TRT takibi aktif';
+          subEl.textContent = d.running ? 'Canlı tarama şu an çalışıyor...' : diffTxt.slice(0, 95);
+        }
+      } catch (_) {}
+    }
+
+    refreshVipCard();
+    const runBtn = card.querySelector('#ntmVipRunBtn');
+    if (runBtn) {
+      runBtn.addEventListener('click', async () => {
+        runBtn.disabled = true;
+        runBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Başlatılıyor...';
+        try {
+          await fetch('/api/vip-tracker/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+          runBtn.innerHTML = '<i class="fas fa-check"></i> Tarama Aktif';
+          setTimeout(refreshVipCard, 2500);
+        } catch (_) {
+          runBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Tekrar Dene';
+          runBtn.disabled = false;
+        }
+      });
+    }
+  }
+
+  function injectQuickVipDock() {
+    if (document.getElementById('nxaQuickVipDock')) return;
+    const dock = document.createElement('div');
+    dock.id = 'nxaQuickVipDock';
+    dock.style.cssText = 'position:fixed;left:18px;bottom:20px;z-index:8500;display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(7,12,24,0.86);border:1px solid rgba(212,175,106,0.42);backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,0.55);';
+    dock.innerHTML = `
+      <button type="button" id="nxaDockVipBtn" title="NEXA VIP Özel Sunum Odası" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#d4af6a,#b38a3d);color:#070b14;border:none;border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:800;cursor:pointer;">
+        <i class="fas fa-crown"></i> VIP Oda
+      </button>
+      <button type="button" id="nxaDockGlobeBtn" title="3D Global Dünya Açılışını İzle" style="display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.06);color:#ead7ad;border:1px solid rgba(212,175,106,0.3);border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:700;cursor:pointer;">
+        <i class="fas fa-globe"></i> 3D
+      </button>
+    `;
+    document.body.appendChild(dock);
+
+    dock.querySelector('#nxaDockVipBtn').addEventListener('click', () => {
+      openVipLounge(null, '');
+    });
+    dock.querySelector('#nxaDockGlobeBtn').addEventListener('click', () => {
+      play3DGlobeIntro(true);
+    });
+  }
+
   // Expose public API for 3D map popups, hero CTA, or manual replay
   window.openNexaVipLounge = openVipLounge;
   window.closeNexaVipLounge = closeVipLounge;
@@ -964,6 +1046,8 @@
     play3DGlobeIntro(false);
     setTimeout(attachVipLoungeButtons, 900);
     setTimeout(attachVipLoungeButtons, 2600);
+    setTimeout(injectVipTrackerHud, 700);
+    setTimeout(injectQuickVipDock, 1100);
     checkVipInviteUrl();
   }
 
