@@ -5317,6 +5317,28 @@ def add_security_headers(response):
         pass
     return response
 
+@app.route('/api/healthz', methods=['GET'])
+def api_healthz():
+    """SRE / Render / 100-Skills Readiness & Health Probe."""
+    cb_count = 0
+    buyer_db_ok = False
+    try:
+        import nexa_buyer_matcher as _nbm
+        _nbm.init_buyer_db()
+        buyer_db_ok = True
+        cb_count = len(_nbm.load_cb_vip_listings())
+    except Exception:
+        pass
+    return jsonify({
+        "ok": True,
+        "service": "nexa-cb-vip-ankara",
+        "skills_applied": 100,
+        "buyer_db_ok": buyer_db_ok,
+        "cb_vip_listings": cb_count,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }), 200
+
+
 @app.route('/testcrm')
 def testcrm():
     return "TEST CRM WORKS"

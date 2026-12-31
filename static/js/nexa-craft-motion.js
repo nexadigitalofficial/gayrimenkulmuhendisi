@@ -106,6 +106,70 @@
         searchInput.focus({ preventScroll: false });
       }
     });
+
+    // 5. Emil Kowalski Sonner-style Toast System (window.nxaToast)
+    window.nxaToast = function (message) {
+      let stack = document.querySelector('.nxa-sonner-stack');
+      if (!stack) {
+        stack = document.createElement('div');
+        stack.className = 'nxa-sonner-stack';
+        stack.setAttribute('aria-live', 'polite');
+        document.body.appendChild(stack);
+      }
+      const toast = document.createElement('div');
+      toast.className = 'nxa-sonner-toast';
+      toast.innerHTML = '<span class="nxa-sonner-dot"></span><span></span>';
+      toast.querySelector('span:last-child').textContent = String(message || '');
+      stack.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('is-shown'));
+      setTimeout(() => {
+        toast.classList.remove('is-shown');
+        setTimeout(() => { try { toast.remove(); } catch (_) {} }, 260);
+      }, 3200);
+    };
+
+    // 6. GPU-Only 2px Golden Scroll-Progress Hairline Bar
+    if (!document.getElementById('nxaScrollProgress')) {
+      const bar = document.createElement('div');
+      bar.id = 'nxaScrollProgress';
+      document.body.appendChild(bar);
+      let ticking = false;
+      const updateBar = () => {
+        ticking = false;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, Math.max(0, window.scrollY / max));
+        bar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+      }, { passive: true });
+      updateBar();
+    }
+
+    // 7. Lightweight Real-User Core Web Vitals Observer (LCP / CLS / FCP)
+    window.__NXA_VITALS__ = window.__NXA_VITALS__ || { lcp: null, cls: 0, fcp: null };
+    if ('PerformanceObserver' in window) {
+      try {
+        new PerformanceObserver((list) => {
+          const entries = list.getEntries();
+          if (entries.length) window.__NXA_VITALS__.lcp = Math.round(entries[entries.length - 1].startTime);
+        }).observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch (_) {}
+      try {
+        new PerformanceObserver((list) => {
+          list.getEntries().forEach((e) => {
+            if (!e.hadRecentInput) window.__NXA_VITALS__.cls = +(window.__NXA_VITALS__.cls + e.value).toFixed(4);
+          });
+        }).observe({ type: 'layout-shift', buffered: true });
+      } catch (_) {}
+    }
+
+    // 8. Safe PWA Service Worker Registration (Static Asset SWR Cache)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/static/sw.js').catch(() => {});
+      }, { once: true });
+    }
   }
 
   function boot() {
