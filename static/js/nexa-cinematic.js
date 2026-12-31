@@ -514,8 +514,10 @@
           sumLng += g.rec.lng;
           if (g.rec.kind === 'portfolio') portCnt += 1;
           else projCnt += 1;
-          const areaRaw = (g.rec.subtitle || 'Ankara').split(/[·,]/)[0].trim();
-          if (areaRaw && areaRaw.length <= 22) {
+          const parts = (g.rec.subtitle || 'Ankara').split(/[·,]/).map((s) => s.trim()).filter(Boolean);
+          // Skip room/area specs like "3+1", "150 m2(brüt)" and pick real neighborhood/district name
+          const areaRaw = parts.find((p) => !/^\d+(\.\d+)?\s*\+\s*\d|m2|m²|brüt|net/i.test(p)) || parts[parts.length - 1] || 'Ankara';
+          if (areaRaw && areaRaw.length <= 24) {
             areaFreq[areaRaw] = (areaFreq[areaRaw] || 0) + 1;
           }
         });
@@ -710,14 +712,18 @@
 
       const waText = encodeURIComponent(`Merhaba Yiğit Bey, 3D Ankara haritasında incelediğim "${title}" (${subtitle}) hakkında detaylı bilgi alabilir miyim?`);
       const metaLine = popupMeta || value;
+      const safePayload = JSON.stringify({
+        title, price: metaLine, location: subtitle, img: img || FALLBACK_IMG, href: detailHref, kind
+      }).replace(/'/g, '&#39;').replace(/"/g, '&quot;');
       const popupHtml = `
         <img class="nxa-3d-pop-img" src="${img || FALLBACK_IMG}" alt="${title.replace(/"/g, '')}" onerror="this.style.display='none'" />
         <div class="nxa-3d-pop-tag">${kind === 'portfolio' ? 'VIP PORTFÖY' : 'PRESTİJ PROJE'} • ${subtitle}</div>
         <div class="nxa-3d-pop-title">${title}</div>
         <div class="nxa-3d-pop-meta">${metaLine}</div>
         <div class="nxa-3d-pop-actions">
-          <a class="nxa-3d-pop-btn" href="${detailHref}" ${detailHref.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>İncele</a>
-          <a class="nxa-3d-pop-btn sec" href="https://wa.me/905324041982?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="nxa-3d-pop-btn" href="javascript:void(0)" onclick="if(window.openNexaVipLounge){window.openNexaVipLounge(JSON.parse(this.dataset.vip));}" data-vip="${safePayload}">VIP Oda</a>
+          <a class="nxa-3d-pop-btn sec" href="${detailHref}" ${detailHref.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>İncele</a>
+          <a class="nxa-3d-pop-btn sec" href="https://wa.me/905324514008?text=${waText}" target="_blank" rel="noopener">WA</a>
         </div>
       `;
 
