@@ -9,11 +9,12 @@
   const WA_PHONE = '905324514008';
 
   /* ========================================================================
-     1. 3D GLOBAL ORBIT INTRO v4 — HOLLYWOOD IMAX CINEMA ARCHITECTURE
+     1. 3D GLOBAL ORBIT INTRO v7 — HOLLYWOOD IMAX ULTRA-PHOTOREALISTIC ENGINE
      Modular Orchestrator wiring:
-       - window.NXA_INTRO_SHADERS  (GLSL Earth, Clouds, Rayleigh Atmo, Aurora, 5k Stars + Nebula)
-       - window.NXA_INTRO_FX       (Anamorphic Sun, 3D Satellites, Capital Network, Ankara Hologram)
-       - window.NXA_INTRO_DIRECTOR (6.2s 4-Stage Choreography, Web Audio Soundscape, HUD Markup)
+       - window.NXA_INTRO_POSTFX   (Multi-Pass HDR Bloom, God-Rays, ACES Filmic Grading)
+       - window.NXA_INTRO_SHADERS  (GLSL Earth + Zoom Detail, Dual Clouds, Atmo, Aurora, 5.5k Stars)
+       - window.NXA_INTRO_FX       (Anamorphic Sun, Micro-Satellites, Capital Arcs, Ankara Lock, Cloud-Break)
+       - window.NXA_INTRO_DIRECTOR (6.8s 4-Act Choreography, Web Audio Soundscape + Riser, HUD Markup)
      Graceful fallback if any specialist module is absent.
      ======================================================================== */
   function loadThreeOnce() {
@@ -79,6 +80,7 @@
       camZ: 3.65 - ease * 1.15 - dive * 0.78,
       camY: 0.32 * (1 - ease * 0.78),
       camX: Math.sin(p * Math.PI) * 0.14 * (1 - dive),
+      camRoll: 0,
       fov: 42 - p * 11,
       rotY: targetRotY - (1 - ease) * 2.35,
       rotX: 0.14 + (targetRotX - 0.14) * ease,
@@ -86,15 +88,17 @@
       lat: Number((26.4 + (39.92 - 26.4) * ease).toFixed(2)),
       lng: Number((-38.5 + (32.85 + 38.5) * ease).toFixed(2)),
       phaseText:
-        p < 0.25
-          ? '01 · KÜRESEL COLDWELL BANKER AĞI TARANIYOR'
-          : p < 0.55
-            ? "02 · KÜRESEL YATIRIM AKIŞI ANKARA'YA YÖNELİYOR"
-            : p < 0.80
+        p < 0.24
+          ? '01 · YÖRÜNGE GÜNDOĞUMU · COLDWELL BANKER KÜRESEL AĞI'
+          : p < 0.56
+            ? "02 · KÜRESEL SERMAYE AKIŞI ANKARA'YA YÖNELİYOR"
+            : p < 0.82
               ? '03 · ANKARA PRESTİJ KORİDORU KİLİTLENDİ (39.92°N · 32.85°E)'
               : '04 · NEXA.OS VIP EKOSİSTEMİ AÇILIYOR',
-      ankaraLocked: p >= 0.72,
-      finaleZoom: p > 0.80 ? (p - 0.80) / 0.20 : 0,
+      ankaraLocked: p >= 0.56,
+      zoomDetail: p > 0.56 ? Math.min(1, (p - 0.56) / 0.26) : 0,
+      bloomStrength: 0.52,
+      finaleZoom: p > 0.82 ? (p - 0.82) / 0.18 : 0,
     };
   }
 
@@ -112,6 +116,7 @@
       } catch (_) {}
     }
 
+    const POSTFX = window.NXA_INTRO_POSTFX || null;
     const SHADERS = window.NXA_INTRO_SHADERS || null;
     const FX = window.NXA_INTRO_FX || null;
     const DIRECTOR = window.NXA_INTRO_DIRECTOR || null;
@@ -138,6 +143,8 @@
       let rafId = 0;
       let finished = false;
       let renderer = null;
+      let composer = null;
+      let cloudBreak = null;
       let sceneRef = null;
       let onResize = null;
       const disposables = [];
@@ -199,6 +206,20 @@
         }
         texturesToDispose.length = 0;
 
+        if (composer) {
+          try {
+            if (typeof composer.dispose === 'function') composer.dispose();
+          } catch (_) {}
+          composer = null;
+        }
+
+        if (cloudBreak) {
+          try {
+            if (typeof cloudBreak.dispose === 'function') cloudBreak.dispose();
+          } catch (_) {}
+          cloudBreak = null;
+        }
+
         if (sceneRef) {
           try {
             sceneRef.traverse((obj) => {
@@ -256,7 +277,7 @@
             overlay.remove();
           } catch (_) {}
           resolve();
-        }, 900);
+        }, 950);
       }
 
       if (skipBtn) skipBtn.addEventListener('click', finish);
@@ -287,6 +308,15 @@
           renderer.toneMappingExposure = 1.18;
           host.appendChild(renderer.domElement);
 
+          // Multi-Pass HDR IMAX Cinema Post-Processing Composer (with safe fallback)
+          if (POSTFX && typeof POSTFX.createCinemaComposer === 'function') {
+            try {
+              composer = POSTFX.createCinemaComposer(THREE, renderer, viewW, viewH);
+            } catch (_) {
+              composer = null;
+            }
+          }
+
           // Cinema Sun Vector & Physical Scene Lighting (for articulated 3D satellites & fallback)
           const sunDirWorld = new THREE.Vector3(-1.32, 0.56, 0.42).normalize();
           scene.add(new THREE.AmbientLight(0xdbeafe, 1.15));
@@ -297,7 +327,7 @@
           rimLight.position.set(4, -1.5, -3);
           scene.add(rimLight);
 
-          // 1. Deep-Space 5,000-Star Milky Way + Volumetric Nebula Backdrop
+          // 1. Deep-Space 5,500-Star Milky Way + Volumetric Nebula Backdrop + Shooting Stars
           let starfield = null;
           if (SHADERS && typeof SHADERS.createStarfieldAndNebula === 'function') {
             starfield = SHADERS.createStarfieldAndNebula(THREE);
@@ -312,7 +342,7 @@
             if (sunSystem) disposables.push(sunSystem);
           }
 
-          // Globe Group (Earth + Clouds + Atmosphere/Aurora + Satellites + Capital Arcs + Ankara Hologram)
+          // Globe Group (Earth + Dual Clouds + Atmosphere/Aurora + Satellites + Capital Arcs + Ankara Hologram)
           const globeGroup = new THREE.Group();
           globeGroup.position.y = 0.13;
           scene.add(globeGroup);
@@ -328,7 +358,7 @@
             texturesToDispose.push(tx);
           });
 
-          // 3. Photorealistic GLSL Earth Surface
+          // 3. Photorealistic GLSL Earth Surface (with uZoomDetail micro-relief & urban grid synthesis)
           const earthMat =
             SHADERS && typeof SHADERS.createEarthMaterial === 'function'
               ? SHADERS.createEarthMaterial(THREE, {
@@ -341,18 +371,28 @@
           const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 96), earthMat);
           globeGroup.add(earthMesh);
 
-          // 4. Independent Rotating 3D Cloud Sphere (radius 1.014)
-          const cloudMat =
-            SHADERS && typeof SHADERS.createCloudMaterial === 'function'
-              ? SHADERS.createCloudMaterial(THREE, { cloudTex: cloudTex, sunDir: sunDirWorld })
-              : new THREE.MeshBasicMaterial({
-                  map: cloudTex,
-                  transparent: true,
-                  opacity: 0.42,
-                  depthWrite: false,
-                });
-          const cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(1.014, 72, 72), cloudMat);
-          globeGroup.add(cloudMesh);
+          // 4. Dual-Layer 3D Parallax Cloud Spheres (cumulus + wispy cirrus) with single-sphere fallback
+          let cloudLayers = null;
+          let fallbackCloudMesh = null;
+          if (SHADERS && typeof SHADERS.createCloudLayers === 'function') {
+            cloudLayers = SHADERS.createCloudLayers(THREE, {
+              cloudTex: cloudTex,
+              sunDir: sunDirWorld,
+            });
+            if (cloudLayers && cloudLayers.group) globeGroup.add(cloudLayers.group);
+          } else {
+            const cloudMat =
+              SHADERS && typeof SHADERS.createCloudMaterial === 'function'
+                ? SHADERS.createCloudMaterial(THREE, { cloudTex: cloudTex, sunDir: sunDirWorld })
+                : new THREE.MeshBasicMaterial({
+                    map: cloudTex,
+                    transparent: true,
+                    opacity: 0.42,
+                    depthWrite: false,
+                  });
+            fallbackCloudMesh = new THREE.Mesh(new THREE.SphereGeometry(1.014, 72, 72), cloudMat);
+            globeGroup.add(fallbackCloudMesh);
+          }
 
           // 5. Dual-Layer Rayleigh Atmosphere + Polar Aurora Borealis
           let atmoLayers = null;
@@ -361,7 +401,7 @@
             if (atmoLayers && atmoLayers.group) globeGroup.add(atmoLayers.group);
           }
 
-          // 6. 3-Orbit Articulated 3D Satellite Constellation
+          // 6. 3-Orbit Micro-Orbital Articulated Satellite Constellation (with proximity fade)
           let satellites = null;
           if (FX && typeof FX.createSatelliteConstellation === 'function') {
             satellites = FX.createSatelliteConstellation(THREE);
@@ -376,11 +416,17 @@
             if (capitalNetwork) disposables.push(capitalNetwork);
           }
 
-          // 8. Ankara Holographic Target Lock (Light Pillar, 3 Reticles, 5 Prestige Corridor Nodes)
+          // 8. Ankara Holographic Target Lock (Spire, Hex Scan, Reticles, 5 Prestige Corridor Needles & Pins)
           let ankaraLock = null;
           if (FX && typeof FX.createAnkaraHologramLock === 'function') {
-            ankaraLock = FX.createAnkaraHologramLock(THREE, globeGroup);
+            ankaraLock = FX.createAnkaraHologramLock(THREE, globeGroup, overlay);
             if (ankaraLock) disposables.push(ankaraLock);
+          }
+
+          // 9. Stratospheric Cloud-Break Finale Overlay (camera-synced volumetric wisps)
+          if (FX && typeof FX.createCloudBreakOverlay === 'function') {
+            cloudBreak = FX.createCloudBreakOverlay(THREE);
+            if (cloudBreak && cloudBreak.group) scene.add(cloudBreak.group);
           }
 
           const latLngFn =
@@ -401,11 +447,14 @@
             camera.aspect = viewW / viewH;
             camera.updateProjectionMatrix();
             renderer.setSize(viewW, viewH);
+            if (composer && typeof composer.resize === 'function') {
+              composer.resize(viewW, viewH);
+            }
           };
           window.addEventListener('resize', onResize);
 
           const DURATION =
-            DIRECTOR && typeof DIRECTOR.DURATION_MS === 'number' ? DIRECTOR.DURATION_MS : 6200;
+            DIRECTOR && typeof DIRECTOR.DURATION_MS === 'number' ? DIRECTOR.DURATION_MS : 6800;
           const startTs = performance.now();
           let lastPhaseText = '';
 
@@ -421,25 +470,32 @@
 
             const px = parallax ? parallax.update() : { x: fallbackMouseX, y: fallbackMouseY };
 
-            // Update GLSL Earth & Cloud uniforms
+            // Update GLSL Earth & Dual-Layer Cloud uniforms
             if (earthMat.uniforms) {
               if (earthMat.uniforms.uTime) earthMat.uniforms.uTime.value = elapsedSec;
               if (earthMat.uniforms.uCloudOffset) {
                 earthMat.uniforms.uCloudOffset.value = -(elapsedSec * 0.0085);
               }
-            }
-            if (cloudMat.uniforms && cloudMat.uniforms.uTime) {
-              cloudMat.uniforms.uTime.value = elapsedSec;
+              if (earthMat.uniforms.uZoomDetail) {
+                earthMat.uniforms.uZoomDetail.value =
+                  typeof choreo.zoomDetail === 'number' ? choreo.zoomDetail : 0;
+              }
             }
 
-            // Independent atmospheric cloud drift
-            cloudMesh.rotation.y += 0.00055;
+            if (cloudLayers && typeof cloudLayers.update === 'function') {
+              cloudLayers.update(elapsedSec, sunDirWorld);
+            } else if (fallbackCloudMesh) {
+              if (fallbackCloudMesh.material && fallbackCloudMesh.material.uniforms && fallbackCloudMesh.material.uniforms.uTime) {
+                fallbackCloudMesh.material.uniforms.uTime.value = elapsedSec;
+              }
+              fallbackCloudMesh.rotation.y += 0.00055;
+            }
 
             // Smooth multi-stage orbital globe rotation + damped mouse parallax
             globeGroup.rotation.y = choreo.rotY + px.x;
             globeGroup.rotation.x = choreo.rotX + px.y;
 
-            // Multi-stage Hollywood camera descent + dynamic telephoto FOV
+            // Multi-stage Hollywood camera descent + dynamic telephoto FOV + cinema banking roll
             const mobileZoomPad = viewW < 640 ? 0.55 : 0;
             camera.position.set(choreo.camX || 0, choreo.camY, choreo.camZ + mobileZoomPad);
             if (Math.abs(camera.fov - choreo.fov) > 0.01) {
@@ -447,26 +503,42 @@
               camera.updateProjectionMatrix();
             }
             camera.lookAt(0, 0.11, 0);
+            if (typeof choreo.camRoll === 'number' && isFinite(choreo.camRoll)) {
+              camera.rotation.z = choreo.camRoll;
+            }
+            camera.updateMatrixWorld();
 
-            // Update deep-space, atmosphere aurora, sun optics, satellites, capital arcs & Ankara lock
+            // Update deep-space, atmosphere aurora, sun optics, satellites, capital arcs, Ankara lock & cloud-break
             if (starfield && typeof starfield.update === 'function') starfield.update(elapsedSec);
-            if (atmoLayers && typeof atmoLayers.update === 'function') atmoLayers.update(elapsedSec);
+            if (atmoLayers && typeof atmoLayers.update === 'function') {
+              atmoLayers.update(elapsedSec, sunDirWorld);
+            }
             if (sunSystem && typeof sunSystem.update === 'function') {
               sunSystem.update(elapsedSec, camera, px.x, px.y);
             }
-            if (satellites && typeof satellites.update === 'function') satellites.update(elapsedSec);
 
             globeGroup.updateMatrixWorld(true);
+            if (satellites && typeof satellites.update === 'function') {
+              satellites.update(elapsedSec, camera);
+            }
             if (capitalNetwork && typeof capitalNetwork.update === 'function') {
               capitalNetwork.update(elapsedSec, camera, viewW, viewH);
             }
             if (ankaraLock && typeof ankaraLock.update === 'function') {
-              ankaraLock.update(elapsedSec, progress);
+              ankaraLock.update(elapsedSec, progress, camera, viewW, viewH);
+            }
+            if (cloudBreak && typeof cloudBreak.update === 'function') {
+              cloudBreak.update(elapsedSec, choreo.finaleZoom || 0, camera);
             }
 
-            // Trigger radar lock double-ping once Ankara locks (if user enabled soundscape)
-            if (choreo.ankaraLocked && soundscape && typeof soundscape.playLockChime === 'function') {
-              soundscape.playLockChime();
+            // Sync soundscape filter sweep + Act 3->4 sub-bass riser & radar lock chime
+            if (soundscape) {
+              if (typeof soundscape.updateProgress === 'function') {
+                soundscape.updateProgress(progress);
+              }
+              if (choreo.ankaraLocked && typeof soundscape.playLockChime === 'function') {
+                soundscape.playLockChime();
+              }
             }
 
             // Project Ankara 3D anchor to 2D screen for crisp HTML CB VIP lock badge
@@ -506,7 +578,22 @@
               phaseEl.textContent = choreo.phaseText;
             }
 
-            renderer.render(scene, camera);
+            // Multi-Pass HDR IMAX Post-Processing Render (with safe direct-render fallback)
+            if (composer && typeof composer.render === 'function') {
+              const sunScreen =
+                sunSystem && typeof sunSystem.getSunScreenPos === 'function'
+                  ? sunSystem.getSunScreenPos(camera)
+                  : null;
+              composer.render(scene, camera, {
+                time: elapsedSec,
+                sunScreenPos: sunScreen ? { x: sunScreen.x, y: sunScreen.y } : { x: 0.18, y: 0.72 },
+                sunVisible: sunScreen && typeof sunScreen.visible === 'number' ? sunScreen.visible : 0,
+                finaleFlash: typeof choreo.finaleZoom === 'number' ? choreo.finaleZoom : 0,
+                bloomStrength: typeof choreo.bloomStrength === 'number' ? choreo.bloomStrength : 0.52,
+              });
+            } else {
+              renderer.render(scene, camera);
+            }
 
             if (progress < 1) {
               rafId = requestAnimationFrame(animate);
