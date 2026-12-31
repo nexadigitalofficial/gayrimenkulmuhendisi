@@ -162,12 +162,15 @@
     var zoomDetail = sampleKeyframes(ZOOM_DETAIL_TRACK, p, smootherstep);
     var bloomStrength = sampleKeyframes(BLOOM_STRENGTH_TRACK, p, smootherstep);
 
-    // Smooth quintic ease-out rotation that locks cleanly onto Ankara by 0.82
+    // Emil Kowalski exponential-blend orbital sweep (215 deg / 3.75 rad):
+    // Brisk full-hemisphere spin through glowing night & sunrise terminator,
+    // decelerating silk-smoothly onto Ankara (39.92N, 32.85E) by p = 0.82.
     var rotT = clamp(p / 0.82, 0, 1);
-    var rotEase = 1 - Math.pow(1 - rotT, 3.4);
-    var postDrift = p > 0.82 ? smootherstep((p - 0.82) / 0.18) * 0.014 : 0;
-    var rotY = TARGET_ROT_Y - (1 - rotEase) * 2.35 + postDrift;
-    var rotX = lerp(0.14, TARGET_ROT_X, rotEase);
+    var expEase = rotT >= 1 ? 1 : (1 - Math.pow(2, -7.2 * rotT)) / (1 - Math.pow(2, -7.2));
+    var rotEase = lerp(1 - Math.pow(1 - rotT, 3.6), expEase, 0.55);
+    var postDrift = p > 0.82 ? smootherstep((p - 0.82) / 0.18) * 0.016 : 0;
+    var rotY = TARGET_ROT_Y - (1 - rotEase) * 3.75 + postDrift;
+    var rotX = lerp(-0.18, TARGET_ROT_X, smootherstep(rotT));
 
     // Telemetry altitude & coordinates
     var altitudeKm = Math.max(12, Math.round(sampleKeyframes(ALT_TRACK, p, smoothstep)));
