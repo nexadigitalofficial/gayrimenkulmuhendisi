@@ -227,10 +227,16 @@
         }
 
         .navbar.scrolled {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
             padding: 0.85rem 5%;
             padding-top: calc(0.85rem + env(safe-area-inset-top, 0px));
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(8, 13, 24, 0.94);
+            border-bottom: 1px solid rgba(201, 164, 92, 0.28);
+        }
+        html[data-theme="light"] .navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
         }
 
         .logo {
@@ -352,25 +358,40 @@
         }
 
         .btn-outline {
-            background-color: rgba(255, 255, 255, 0.85);
+            background-color: rgba(255, 255, 255, 0.06);
             color: var(--text-primary);
-            border: 1px solid var(--border);
+            border: 1px solid rgba(201, 164, 92, 0.34);
             backdrop-filter: blur(10px);
         }
 
         .btn-outline:hover {
-            background-color: var(--white);
-            color: var(--accent);
+            background-color: rgba(201, 164, 92, 0.16);
+            color: #F3D799;
             border-color: var(--accent);
             transform: translateY(-2px);
+        }
+
+        html[data-theme="light"] .btn-outline {
+            background-color: rgba(255, 255, 255, 0.92);
+            color: #0F172A;
+            border: 1px solid rgba(15, 23, 42, 0.16);
+        }
+
+        html[data-theme="light"] .btn-outline:hover {
+            background-color: #FFFFFF;
+            color: var(--accent);
+            border-color: var(--accent);
         }
 
         /* Hero & Hakkımda Area (Top Section) */
         .hero-about-wrapper {
             padding-top: 130px;
             padding-bottom: 5rem;
-            background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F7 100%);
+            background: linear-gradient(180deg, #09101E 0%, #060A13 100%);
             border-bottom: 1px solid var(--border);
+        }
+        html[data-theme="light"] .hero-about-wrapper {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F7 100%);
         }
 
         .hero-about-grid {
@@ -2802,10 +2823,17 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.98) 20%, #FFFFFF 100%);
+            background: linear-gradient(180deg, rgba(6,10,19,0) 0%, rgba(8,13,24,0.96) 24%, #060A13 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             padding: 0.75rem 1rem;
             z-index: 1000;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid rgba(201, 164, 92, 0.24);
+            box-shadow: 0 -8px 28px rgba(0,0,0,0.48);
+        }
+        html[data-theme="light"] .hero-sticky-cta {
+            background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.98) 20%, #FFFFFF 100%);
+            border-top: 1px solid rgba(0,0,0,0.08);
             box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
         }
         .hero-sticky-cta.visible {
@@ -2823,6 +2851,15 @@
             font-weight: 600;
             border-radius: 24px;
         }
+        html:not([data-theme="light"]) .hero-sticky-cta .btn-outline {
+            background: rgba(17, 26, 46, 0.92) !important;
+            color: #F8FAFC !important;
+            border: 1px solid rgba(201, 164, 92, 0.38) !important;
+        }
+        html:not([data-theme="light"]) .hero-sticky-cta .btn-outline:hover {
+            background: rgba(201, 164, 92, 0.2) !important;
+            color: #F3D799 !important;
+        }
 
         /* Sticky Filter Summary - Active filters always visible */
         .filter-sticky-summary {
@@ -2830,11 +2867,17 @@
             position: sticky;
             top: 70px;
             z-index: 200;
-            background: rgba(255,255,255,0.95);
+            background: rgba(10, 16, 29, 0.94);
+            color: #F8FAFC;
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             padding: 0.5rem 1rem;
             border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+        }
+        html[data-theme="light"] .filter-sticky-summary {
+            background: rgba(255,255,255,0.95);
+            color: #1D1D1F;
             box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
         .filter-sticky-summary.visible {
