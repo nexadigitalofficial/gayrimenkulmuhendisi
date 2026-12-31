@@ -1,0 +1,214 @@
+/* ==========================================================================
+   NEXA CRAFT POLISH v1
+   Synthesized from:
+   1. Emil Kowalski Motion Engineering (Vercel/Linear curves, <250ms tactile UI,
+      compositor-only transform/opacity, never scale(0))
+   2. Impeccable 63-Rule Anti-AI-Slop (8px rhythm, text-wrap: balance/pretty,
+      tabular-nums, hairline structural dividers, zero neon/indigo slop)
+   3. Taste Skill Editorial Art Direction (optical contrast & 44px touch targets)
+   ========================================================================== */
+
+:root {
+  --nxa-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --nxa-ease-inout: cubic-bezier(0.77, 0, 0.175, 1);
+  --nxa-dur-fast: 160ms;
+  --nxa-dur-base: 220ms;
+  --nxa-dur-reveal: 420ms;
+  --nxa-sp-1: 4px;
+  --nxa-sp-2: 8px;
+  --nxa-sp-3: 16px;
+  --nxa-sp-4: 24px;
+  --nxa-sp-5: 32px;
+  --nxa-sp-6: 48px;
+  --nxa-sp-7: 64px;
+  --nxa-sp-8: 96px;
+  --nxa-hairline-gold: rgba(212, 175, 106, 0.16);
+  --nxa-hairline-gold-strong: rgba(212, 175, 106, 0.38);
+}
+
+/* ── 1. IMPECCABLE TYPOGRAPHY: Optical Tracking, Balance & Tabular Numerals ── */
+h1, h2, h3,
+.section-title,
+.hero-title,
+.nxa-section-title {
+  text-wrap: balance;
+  letter-spacing: -0.022em;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+p, .section-subtitle, .hero-sub, .lead-text {
+  text-wrap: pretty;
+}
+
+/* Crisp tabular alignment for every price, m², coordinate, and KPI metric */
+[class*="price"],
+[class*="stat"],
+[class*="kpi"],
+[class*="metric"],
+[class*="count"],
+[class*="badge"],
+.nxa-globe-coords,
+.nxa-telemetry-strip {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ── 2. EMIL KOWALSKI MOTION PHYSICS: Fast, Purposeful, Compositor-Only ── */
+a,
+button,
+.btn,
+.btn-primary,
+.btn-outline,
+.nav-link,
+.chip,
+.filter-btn,
+.nxa-vip-trigger-btn {
+  transition-timing-function: var(--nxa-ease-out);
+  transition-duration: var(--nxa-dur-fast);
+}
+
+/* Tactile Linear/Vercel micro-press feedback (never scale(0), subtle 0.975) */
+button:not(:disabled):active,
+.btn:active,
+.btn-primary:active,
+.btn-outline:active,
+.nxa-vip-trigger-btn:active {
+  transform: scale(0.975);
+}
+
+/* Refined card elevation — calm architectural lift, zero heavy neon glow */
+.card,
+.project-card,
+.portfolio-card,
+.listing-card,
+.nxa-card {
+  transition:
+    transform var(--nxa-dur-base) var(--nxa-ease-out),
+    border-color var(--nxa-dur-base) var(--nxa-ease-out),
+    box-shadow var(--nxa-dur-base) var(--nxa-ease-out);
+  will-change: transform;
+}
+
+.card:hover,
+.project-card:hover,
+.portfolio-card:hover,
+.listing-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--nxa-hairline-gold-strong);
+}
+
+/* Subtle media zoom inside cards — compositor-only transform */
+.card img,
+.project-card img,
+.portfolio-card img {
+  transition: transform 380ms var(--nxa-ease-out);
+}
+.card:hover img,
+.project-card:hover img,
+.portfolio-card:hover img {
+  transform: scale(1.03);
+}
+
+/* ── 3. EDITORIAL SECTION REVEAL (Driven by nexa-craft-motion.js) ── */
+.nxa-craft-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.988);
+  transition:
+    opacity var(--nxa-dur-reveal) var(--nxa-ease-out),
+    transform var(--nxa-dur-reveal) var(--nxa-ease-out);
+  will-change: opacity, transform;
+}
+.nxa-craft-reveal.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ── 4. IMPECCABLE ANTI-AI-SLOP: Structural Rhythm & Quiet Luxury Surfaces ── */
+/* Crisp 1px hairline separation between major sections instead of muddy shadows */
+section + section {
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+/* Accessible, refined focus rings (Vercel/Linear style) */
+:focus-visible {
+  outline: 2px solid #D4AF6A;
+  outline-offset: 2px;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060A13;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 106, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 106, 0.52);
+}
+
+/* ── 5. TASTE SKILL: Browser-Audited Layout & Collision Fixes ── */
+/* Keep #nxaQuickVipDock clear of the bottom-left back-to-top button on desktop */
+#nxaQuickVipDock {
+  left: 78px !important;
+  bottom: 20px !important;
+}
+
+/* Give hero showcase card enough horizontal room on desktop so GÜNÜN VİTRİNİ never clips */
+@media (min-width: 900px) {
+  .hero-showcase-widget,
+  #heroShowcaseWidget {
+    min-width: 348px;
+  }
+  .hero-showcase-nav {
+    gap: 4px !important;
+    flex-shrink: 0;
+  }
+  .hero-showcase-pill {
+    font-size: 9.5px !important;
+    letter-spacing: 0.08em !important;
+  }
+}
+
+/* Prevent hero AI search placeholder from touching the Enter hint badge */
+.hero-ai-search-wrap input,
+#heroAiInput,
+#heroSearchInput {
+  padding-right: 84px !important;
+}
+
+@media (max-width: 768px) {
+  /* Keep #nxaQuickVipDock cleanly above the fixed mobile bottom nav bar */
+  #nxaQuickVipDock {
+    left: 14px !important;
+    bottom: 84px !important;
+  }
+  button,
+  .btn,
+  .btn-primary,
+  .btn-outline,
+  .chip {
+    min-height: 42px;
+  }
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* ── 6. STRICT REDUCED-MOTION COMPLIANCE ── */
+@media (prefers-reduced-motion: reduce) {
+  .nxa-craft-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
