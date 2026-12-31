@@ -382,7 +382,7 @@
 /* Pane 2 & 3: Cards & Calc */
 .nxa-lounge-two-col {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px;
 }
 .nxa-lounge-card {
@@ -390,6 +390,8 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   padding: 16px;
+  min-width: 0;
+  overflow: hidden;
 }
 .nxa-lounge-card h4 {
   margin: 0 0 12px;

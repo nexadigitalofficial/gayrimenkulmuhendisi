@@ -1142,7 +1142,7 @@
         title: "Ankara Güneybatı Aksında Yeni Ulaşım ve Altyapı Yatırımları Değerleri Artırıyor",
         summary: "İncek, Beytepe ve Çayyolu aksındaki bulvar genişletmeleri ve toplu taşıma bağlantıları bölge arsa ve lüks konut birim fiyatlarını yukarı taşıyor.",
         content: "Ankara Büyükşehir Belediyesi ve kamu altyapı yatırımları kapsamında güneybatı aksında hayata geçirilen bağlantı yolları ve çevre düzenlemeleri, bölgedeki prestijli konut ve ticari gayrimenkul projelerinin cazibesini artırmaktadır. Uzmanlar, altyapısı tamamlanan lokasyonlarda amortisman sürelerinin kısaldığını ve gayrimenkul likiditesinin hızla yükseldiğini ifade etmektedir.",
-        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+        image: "/static/img/nexa_intelligence_cover.jpg",
         category: "Altyapı & Değer",
         readTime: "3 dk",
         quality_score: 91,
