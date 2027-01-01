@@ -38,8 +38,8 @@
     "category": "Kentsel Dönüşüm",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.803508+00:00",
-    "updatedAt": "2026-12-31T14:07:29.803510+00:00",
+    "createdAt": "2027-01-01T14:44:39.244611+00:00",
+    "updatedAt": "2027-01-01T14:44:39.244613+00:00",
     "slug": "kentsel-donusum-ve-guvenli-konut-hamlesinde-yeni-kredi-hibe-destekleri",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Bakanlık ve kamu bankaları iş birliğiyle kentsel dönüşüm kira yardımları ve uygun maliyetli güçlendirme/yenileme finansman paketleri güncellendi.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -76,10 +76,200 @@
     "category": "Konut",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.802931+00:00",
-    "updatedAt": "2026-12-31T14:07:29.802933+00:00",
+    "createdAt": "2027-01-01T14:44:39.244032+00:00",
+    "updatedAt": "2027-01-01T14:44:39.244034+00:00",
     "slug": "ankara-guneybati-aksinda-yeni-ulasim-ve-altyapi-yatirimlari-degerleri-artiriyor",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: İncek, Beytepe ve Çayyolu aksındaki bulvar genişletmeleri ve toplu taşıma bağlantıları bölge arsa ve lüks konut birim fiyatlarını yukarı taşıyor.",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_82d4d198ca0b",
+    "title": "Yaşlanan nüfus ve azalan iş gücü Yunanistan ekonomisini tehdit ediyor",
+    "summary": "Yunanistan Merkez Bankası'nın 2026 Ara Para Politikası Raporu'na göre, 20-64 yaş grubundaki nüfusun 2050'ye kadar 2,2 milyondan fazla azalması bekleniyor.",
+    "content": "Yaşlanan nüfus ve azalan iş gücü Yunanistan ekonomisini tehdit ediyor Yunanistan Merkez Bankası'nın 2026 Ara Para Politikası Raporu'na göre, 20-64 yaş grubundaki nüfusun 2050'ye kadar 2,2 milyondan fazla azalması bekleniyor. Piyasa İstihbarat Kapsamı: Küresel Makro Piyasa • Kaynak: Euronews Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.243488+00:00",
+    "updatedAt": "2027-01-01T14:44:39.243490+00:00",
+    "slug": "yaslanan-nufus-ve-azalan-is-gucu-yunanistan-ekonomisini-tehdit-ediyor",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Yunanistan Merkez Bankası'nın 2026 Ara Para Politikası Raporu'na göre, 20-64 yaş grubundaki nüfusun 2050'ye kadar 2,2 milyondan fazla azalması bekleniyor.",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_68d0bb5b586a",
+    "title": "Altman'ın yapay zeka denetim çağrısı: ABD'de federal ajans isteği, AB'de benzer düzenleme yürürlükte",
+    "summary": "Şirketin CEO’su, güvenliğe odaklanmak için yetenek geliştirme hızını yavaşlattıklarını söylüyor.",
+    "content": "Altman'ın yapay zeka denetim çağrısı: ABD'de federal ajans isteği, AB'de benzer düzenleme yürürlükte Şirketin CEO’su, güvenliğe odaklanmak için yetenek geliştirme hızını yavaşlattıklarını söylüyor. Piyasa İstihbarat Kapsamı: Küresel Makro Piyasa • Kaynak: Euronews Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.242829+00:00",
+    "updatedAt": "2027-01-01T14:44:39.242831+00:00",
+    "slug": "altmanin-yapay-zeka-denetim-cagrisi-abdde-federal-ajans-istegi-abde-benzer-duzenleme-yururlukte",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Şirketin CEO’su, güvenliğe odaklanmak için yetenek geliştirme hızını yavaşlattıklarını söylüyor.",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_f8bf9505f585",
+    "title": "İspanyol havayolu şirketi Iberia'ya siber saldırı: Kişisel veriler açığa çıktı",
+    "summary": "Iberia'ya yönelik siber saldırıda bazı yolcuların telefon numaraları, bilet numaraları ve bagaj teslimat adresleri ifşa oldu. Havayolu şirketi, şifrelerin veya ödeme kartı bilgilerinin ele geçirilmediğini açıkladı.",
+    "content": "İspanyol havayolu şirketi Iberia'ya siber saldırı: Kişisel veriler açığa çıktı Iberia'ya yönelik siber saldırıda bazı yolcuların telefon numaraları, bilet numaraları ve bagaj teslimat adresleri ifşa oldu. Havayolu şirketi, şifrelerin veya ödeme kartı bilgilerinin ele geçirilmediğini açıkladı. Piyasa İstihbarat Kapsamı: Küresel Makro Piyasa • Kaynak: Euronews Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.242167+00:00",
+    "updatedAt": "2027-01-01T14:44:39.242169+00:00",
+    "slug": "ispanyol-havayolu-sirketi-iberiaya-siber-saldiri-kisisel-veriler-aciga-cikti",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Iberia'ya yönelik siber saldırıda bazı yolcuların telefon numaraları, bilet numaraları ve bagaj teslimat adresleri ifşa oldu. Havayolu şirketi, şifrelerin veya ödeme kartı bilgilerinin ele geçirilmediğini açıkladı.",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_3afab87815a0",
+    "title": "Küresel konut fiyatları düşüşte: İtalya, son 15 yılda AB'den ayrıştı",
+    "summary": "Dünya genelinde reel konut fiyatları 16 çeyrektir aralıksız düşüyor; bu, 2008'den beri bir rekor. 2010-2025 dönemine bakıldığında İtalya'da nominal fiyatlar da %2 gerileyerek AB'deki %61'lik artışın tersine indi.",
+    "content": "Küresel konut fiyatları düşüşte: İtalya, son 15 yılda AB'den ayrıştı Dünya genelinde reel konut fiyatları 16 çeyrektir aralıksız düşüyor; bu, 2008'den beri bir rekor. 2010-2025 dönemine bakıldığında İtalya'da nominal fiyatlar da %2 gerileyerek AB'deki %61'lik artışın tersine indi. Piyasa İstihbarat Kapsamı: Küresel Makro Piyasa • Kaynak: Euronews Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Konut",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.241447+00:00",
+    "updatedAt": "2027-01-01T14:44:39.241449+00:00",
+    "slug": "kuresel-konut-fiyatlari-dususte-italya-son-15-yilda-abden-ayristi",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Dünya genelinde reel konut fiyatları 16 çeyrektir aralıksız düşüyor; bu, 2008'den beri bir rekor. 2010-2025 dönemine bakıldığında İtalya'da nominal fiyatlar da %2 gerileyerek AB'deki %61'lik artışın tersine indi.",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_4d65013a487d",
+    "title": "VodafoneThree siber saldırıya uğradı: İngiltere siber ihlallerde rekor yıla gidiyor",
+    "summary": "Saldırı, Britanya’nın siber şefinin yapay zekânın önümüzdeki iki yıl içinde suçluların ve düşman devletlerin kritik altyapıyı hedef almasına yardım edebileceği konusunda uyardığı döneme denk geliyor.",
+    "content": "VodafoneThree siber saldırıya uğradı: İngiltere siber ihlallerde rekor yıla gidiyor Saldırı, Britanya’nın siber şefinin yapay zekânın önümüzdeki iki yıl içinde suçluların ve düşman devletlerin kritik altyapıyı hedef almasına yardım edebileceği konusunda uyardığı döneme denk geliyor. Piyasa İstihbarat Kapsamı: Küresel Makro Piyasa • Kaynak: Euronews Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.240716+00:00",
+    "updatedAt": "2027-01-01T14:44:39.240718+00:00",
+    "slug": "vodafonethree-siber-saldiriya-ugradi-ingiltere-siber-ihlallerde-rekor-yila-gidiyor",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Saldırı, Britanya’nın siber şefinin yapay zekânın önümüzdeki iki yıl içinde suçluların ve düşman devletlerin kritik altyapıyı hedef almasına yardım edebileceği konusunda uyardığı döneme denk geliyor.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -114,8 +304,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.802355+00:00",
-    "updatedAt": "2026-12-31T14:07:29.802357+00:00",
+    "createdAt": "2027-01-01T14:44:39.240004+00:00",
+    "updatedAt": "2027-01-01T14:44:39.240005+00:00",
     "slug": "now-wanted-in-silicon-valley-ho-hum-businesses-with-thin-profit-margins",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Venture-capital firms are bringing AI and dealmaking to accounting, property management and other unglamorous fields.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -152,8 +342,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.801710+00:00",
-    "updatedAt": "2026-12-31T14:07:29.801712+00:00",
+    "createdAt": "2027-01-01T14:44:39.239377+00:00",
+    "updatedAt": "2027-01-01T14:44:39.239379+00:00",
     "slug": "building-products-distributor-qxo-launches-hostile-bid-for-beacon",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: QXO is taking its offer directly to shareholders after being rebuffed on several occasions.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -190,8 +380,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.801109+00:00",
-    "updatedAt": "2026-12-31T14:07:29.801111+00:00",
+    "createdAt": "2027-01-01T14:44:39.238784+00:00",
+    "updatedAt": "2027-01-01T14:44:39.238786+00:00",
     "slug": "here-is-what-changed-in-the-new-fed-statement",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: This is a comparison of Wednesday's Federal Open Market Committee statement with the one issued after the Fed's previous policymaking meeting in October.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -228,8 +418,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.800491+00:00",
-    "updatedAt": "2026-12-31T14:07:29.800492+00:00",
+    "createdAt": "2027-01-01T14:44:39.238157+00:00",
+    "updatedAt": "2027-01-01T14:44:39.238160+00:00",
     "slug": "the-closely-watched-cpi-inflation-report-will-be-released-thursday-heres-what-to-expect",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: The monthly look at the consumer price index is expected to show a headline decline of 0.1%.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -266,8 +456,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.799856+00:00",
-    "updatedAt": "2026-12-31T14:07:29.799858+00:00",
+    "createdAt": "2027-01-01T14:44:39.237520+00:00",
+    "updatedAt": "2027-01-01T14:44:39.237522+00:00",
     "slug": "peterson-kevin-warsh-isnt-riding-to-wall-streets-rescue-or-doing-trump-any-favors",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: The Federal Reserve chairman defended another interest rate increase despite stock market wobbles and President Donald Trump's demands for lower rates.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -304,8 +494,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.799166+00:00",
-    "updatedAt": "2026-12-31T14:07:29.799168+00:00",
+    "createdAt": "2027-01-01T14:44:39.236828+00:00",
+    "updatedAt": "2027-01-01T14:44:39.236830+00:00",
     "slug": "us-consumer-prices-dip-in-november-but-annual-rate-still-37",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: The CPI was expected to show an annual inflation rate in November of 3.7% on a monthly decrease of 0.1%, according to the Dow Jones consensus forecast.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -342,8 +532,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.798497+00:00",
-    "updatedAt": "2026-12-31T14:07:29.798498+00:00",
+    "createdAt": "2027-01-01T14:44:39.236163+00:00",
+    "updatedAt": "2027-01-01T14:44:39.236165+00:00",
     "slug": "feds-warsh-may-not-be-able-to-avoid-the-cook-case-much-longer",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: The Lisa Cook case tested Jerome Powell. It's about to be Kevin Warsh's turn.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -380,8 +570,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.797929+00:00",
-    "updatedAt": "2026-12-31T14:07:29.797932+00:00",
+    "createdAt": "2027-01-01T14:44:39.235590+00:00",
+    "updatedAt": "2027-01-01T14:44:39.235592+00:00",
     "slug": "indias-retail-inflation-jumps-to-617-in-november-undershooting-forecasts",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: India's retail inflation is expected to remain above the central bank's threshold of 6% for three consecutive quarters, and could lead to two more rate hikes.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -418,8 +608,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.797237+00:00",
-    "updatedAt": "2026-12-31T14:07:29.797239+00:00",
+    "createdAt": "2027-01-01T14:44:39.234914+00:00",
+    "updatedAt": "2027-01-01T14:44:39.234916+00:00",
     "slug": "chinas-economy-shows-continued-weakness-in-november-as-key-economic-indicators-disappoint",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: China's investment slump continued in November, with key economic indicators faring worse than expected in the world's second largest economy.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -456,8 +646,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.796558+00:00",
-    "updatedAt": "2026-12-31T14:07:29.796560+00:00",
+    "createdAt": "2027-01-01T14:44:39.234244+00:00",
+    "updatedAt": "2027-01-01T14:44:39.234247+00:00",
     "slug": "wholesale-prices-fell-01-in-november-but-core-excluding-food-and-energy-rose-04",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Wholesale inflation eased slightly in November, providing some potential relief for consumers, though underlying pressures remained.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -494,8 +684,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.795897+00:00",
-    "updatedAt": "2026-12-31T14:07:29.795900+00:00",
+    "createdAt": "2027-01-01T14:44:39.233558+00:00",
+    "updatedAt": "2027-01-01T14:44:39.233560+00:00",
     "slug": "europes-major-central-banks-poised-to-follow-the-fed-with-year-end-rate-hikes",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Markets expect quarter-point hikes from the Bank of England and ECB on Thursday, taking their key rates to 4.25% and 2.75%, respectively.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -532,8 +722,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.795220+00:00",
-    "updatedAt": "2026-12-31T14:07:29.795223+00:00",
+    "createdAt": "2027-01-01T14:44:39.232886+00:00",
+    "updatedAt": "2027-01-01T14:44:39.232888+00:00",
     "slug": "european-central-bank-follows-fed-with-rate-hike-after-surprise-uk-hold",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: In new staff macroeconomic projections, the ECB forecast inflation would average 3.1% in 2026 and 2027, not returning to its 2% target until 2029.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -570,8 +760,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.794545+00:00",
-    "updatedAt": "2026-12-31T14:07:29.794546+00:00",
+    "createdAt": "2027-01-01T14:44:39.232236+00:00",
+    "updatedAt": "2027-01-01T14:44:39.232239+00:00",
     "slug": "japan-raises-rates-to-fresh-31-year-high-as-core-inflation-surges-to-highest-in-a-year",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -608,8 +798,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.793827+00:00",
-    "updatedAt": "2026-12-31T14:07:29.793837+00:00",
+    "createdAt": "2027-01-01T14:44:39.231525+00:00",
+    "updatedAt": "2027-01-01T14:44:39.231527+00:00",
     "slug": "core-inflation-accelerated-to-a-three-year-high-feds-preferred-measure-shows",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -646,8 +836,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.793172+00:00",
-    "updatedAt": "2026-12-31T14:07:29.793174+00:00",
+    "createdAt": "2027-01-01T14:44:39.230875+00:00",
+    "updatedAt": "2027-01-01T14:44:39.230877+00:00",
     "slug": "bee-coin-nedir-hangi-borsalardan-alinir-bee-token-ne-zaman-cikti-ne-is-yapar",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Bee coin, sadece davetiye kodu ile giriş yapabileceğiniz bir kapalı sisteme sahiptir. Aynı zamanda Bee Network'ün ne olduğu ve nasıl alınabileceği pek çok kişi tarafından sorgulanıyor. Bee Network esasında cep telefonunuzdan kripto para madenciliği y",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -684,8 +874,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.792251+00:00",
-    "updatedAt": "2026-12-31T14:07:29.792253+00:00",
+    "createdAt": "2027-01-01T14:44:39.229943+00:00",
+    "updatedAt": "2027-01-01T14:44:39.229945+00:00",
     "slug": "spk-nedir-spknin-gorevleri-nelerdir-ne-is-yapar-spk-acilimi",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Devletin birçok organı bulunmaktadır. Devletin bir organı da SPK organıdır. SPK organının denetlemiş olduğu kurumlar ve sahip olduğu görevler vardır. SPK'nın açılımı ve ne iş yaptığı pek çok insan tarafından merak edilmektedir. Durum böyle olunca ara",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -714,322 +904,18 @@
     "confidence_score": 0.9
   },
   {
-    "id": "art_8afa948b45c7",
-    "title": "Gençlere evlilik kredisi desteği artırıldı",
-    "summary": "Aile ve Sosyal Hizmetler Bakanlığı, Ocak 2027 itibarıyla 2 yıl geri ödemesiz ve faizsiz evlilik kredisi desteklerini 18- 25 yaş için 300 bin liraya, 26- 29 yaş aralığındakiler için de 250 bin liraya yükselttiklerini açıkladı",
-    "content": "Gençlere evlilik kredisi desteği artırıldı Aile ve Sosyal Hizmetler Bakanlığı, Ocak 2027 itibarıyla 2 yıl geri ödemesiz ve faizsiz evlilik kredisi desteklerini 18- 25 yaş için 300 bin liraya, 26- 29 yaş aralığındakiler için de 250 bin liraya yükselttiklerini açıkladı Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Yatırım",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.791299+00:00",
-    "updatedAt": "2026-12-31T14:07:29.791301+00:00",
-    "slug": "genclere-evlilik-kredisi-destegi-artirildi",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Aile ve Sosyal Hizmetler Bakanlığı, Ocak 2027 itibarıyla 2 yıl geri ödemesiz ve faizsiz evlilik kredisi desteklerini 18- 25 yaş için 300 bin liraya, 26- 29 yaş aralığındakiler için de 250 bin liraya yükselttiklerini açıkladı",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_ad90a28432e6",
-    "title": "2027'de ekonomide neler bekleniyor?",
-    "summary": "ABD ve İsrail seçimlerinin ardından İran'a saldırılarda yumuşama bekleniyor. Bu ise petrolü 2027 fiyatlarının altına çekecek ancak 2025 fiyatları zor. ABD başta küresel faiz oranlarında yükseliş sürecek. İçeride petrol fiyatındaki düşüş ve tüketimdek",
-    "content": "2027'de ekonomide neler bekleniyor? ABD ve İsrail seçimlerinin ardından İran'a saldırılarda yumuşama bekleniyor. Bu ise petrolü 2027 fiyatlarının altına çekecek ancak 2025 fiyatları zor. ABD başta küresel faiz oranlarında yükseliş sürecek. İçeride petrol fiyatındaki düşüş ve tüketimdeki azalma nedeniyle enflasyonda olumlu bir beklenti var ancak küresel faiz oranlarındaki artış ve Merkez Bankası rezervlerindeki düşüş olumlu beklentileri sınırlıyor. Borsada umutlar yılın ikinci yarısına ötelenmiş durumda. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Faiz",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.790642+00:00",
-    "updatedAt": "2026-12-31T14:07:29.790644+00:00",
-    "slug": "2027de-ekonomide-neler-bekleniyor",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: ABD ve İsrail seçimlerinin ardından İran'a saldırılarda yumuşama bekleniyor. Bu ise petrolü 2027 fiyatlarının altına çekecek ancak 2025 fiyatları zor. ABD başta küresel faiz oranlarında yükseliş sürecek. İçeride petrol fiyatındaki düşüş ve tüketimdek",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_94d1efe5caef",
-    "title": "BDDK'dan bankacılık işlemlerinde parasal sınır artışı",
-    "summary": "DDK, bankaların gayrimenkul değerleme hizmetleri ve kredi işlemlerinde uygulanan parasal sınırları ve oranları 1 Ocak 2027'den itibaren geçerli olmak üzere artırdı. Kurum, gayrimenkuller için iki ayrı değerleme raporu alınmasını zorunlu kılan sınırı",
-    "content": "BDDK'dan bankacılık işlemlerinde parasal sınır artışı DDK, bankaların gayrimenkul değerleme hizmetleri ve kredi işlemlerinde uygulanan parasal sınırları ve oranları 1 Ocak 2027'den itibaren geçerli olmak üzere artırdı. Kurum, gayrimenkuller için iki ayrı değerleme raporu alınmasını zorunlu kılan sınırı 10 milyon liradan 30 milyon liraya, kredi derecelendirme notu alma yükümlülüğüne ilişkin sınırı ise 750 milyon liradan 2 milyar liraya çıkardı Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Kredi",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.789784+00:00",
-    "updatedAt": "2026-12-31T14:07:29.789786+00:00",
-    "slug": "bddkdan-bankacilik-islemlerinde-parasal-sinir-artisi",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: DDK, bankaların gayrimenkul değerleme hizmetleri ve kredi işlemlerinde uygulanan parasal sınırları ve oranları 1 Ocak 2027'den itibaren geçerli olmak üzere artırdı. Kurum, gayrimenkuller için iki ayrı değerleme raporu alınmasını zorunlu kılan sınırı",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_9154142229b4",
-    "title": "Devlet tahvili ve kira sertifikalarında yüzde sıfır stopaj uzatıldı",
-    "summary": "Resmi Gazete'de yayımlanan düzenleme ile devlet tahvili ve kira sertifikalarında yüzde 0 stopaj 1 yıl uzatıldı",
-    "content": "Devlet tahvili ve kira sertifikalarında yüzde sıfır stopaj uzatıldı Resmi Gazete'de yayımlanan düzenleme ile devlet tahvili ve kira sertifikalarında yüzde 0 stopaj 1 yıl uzatıldı Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Kira",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.788947+00:00",
-    "updatedAt": "2026-12-31T14:07:29.788948+00:00",
-    "slug": "devlet-tahvili-ve-kira-sertifikalarinda-yuzde-sifir-stopaj-uzatildi",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Resmi Gazete'de yayımlanan düzenleme ile devlet tahvili ve kira sertifikalarında yüzde 0 stopaj 1 yıl uzatıldı",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_3c9916448fb8",
-    "title": "Ev ve arsa alıp satacaklar dikkat",
-    "summary": "Taşınmaz satışlarında dolandırıcılık ve hırsızlık risklerini önlemek, kayıt dışılığı azaltmak amacıyla geliştirilen Güvenli Ödeme Sistemi, 1 Ocak 2027 itibarıyla zorunlu hale geliyor. Yeni uygulamayla alıcının gönderdiği satış bedeli, tapu devri tama",
-    "content": "Ev ve arsa alıp satacaklar dikkat Taşınmaz satışlarında dolandırıcılık ve hırsızlık risklerini önlemek, kayıt dışılığı azaltmak amacıyla geliştirilen Güvenli Ödeme Sistemi, 1 Ocak 2027 itibarıyla zorunlu hale geliyor. Yeni uygulamayla alıcının gönderdiği satış bedeli, tapu devri tamamlanana kadar banka havuz hesabında bloke edilecek, devir işleminin gerçekleşmesinin ardından satıcının hesabına aktarılacak Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Konut",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.788359+00:00",
-    "updatedAt": "2026-12-31T14:07:29.788361+00:00",
-    "slug": "ev-ve-arsa-alip-satacaklar-dikkat",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Taşınmaz satışlarında dolandırıcılık ve hırsızlık risklerini önlemek, kayıt dışılığı azaltmak amacıyla geliştirilen Güvenli Ödeme Sistemi, 1 Ocak 2027 itibarıyla zorunlu hale geliyor. Yeni uygulamayla alıcının gönderdiği satış bedeli, tapu devri tama",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_de51b94b6685",
-    "title": "Piyasalarda yılın son gününde yön arayışı",
-    "summary": "Küresel piyasalarda, ABD Merkez Bankasının (Fed) faiz artırımlarına devam edeceğine ilişkin endişeler, jeopolitik ve ticari gerilimler ve siber saldırı endişeleriyle yılın son işlem gününde yön arayışı öne çıkıyor",
-    "content": "Piyasalarda yılın son gününde yön arayışı Küresel piyasalarda, ABD Merkez Bankasının (Fed) faiz artırımlarına devam edeceğine ilişkin endişeler, jeopolitik ve ticari gerilimler ve siber saldırı endişeleriyle yılın son işlem gününde yön arayışı öne çıkıyor Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Yatırım",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.787585+00:00",
-    "updatedAt": "2026-12-31T14:07:29.787586+00:00",
-    "slug": "piyasalarda-yilin-son-gununde-yon-arayisi",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Küresel piyasalarda, ABD Merkez Bankasının (Fed) faiz artırımlarına devam edeceğine ilişkin endişeler, jeopolitik ve ticari gerilimler ve siber saldırı endişeleriyle yılın son işlem gününde yön arayışı öne çıkıyor",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_3b70d3d05581",
-    "title": "Oteller 2027'ye dolu girecek",
-    "summary": "Türkiye Otelciler Federasyonu Başkanı Erkan Yağcı, yılbaşı tatilinin ardından hafta sonunun gelmesiyle ülke genelinde turizm hareketliliğinin artacağını, otellerin yüzde 90'ın üzerinde dolulukla yeni yılı karşılayacağını söyledi",
-    "content": "Oteller 2027'ye dolu girecek Türkiye Otelciler Federasyonu Başkanı Erkan Yağcı, yılbaşı tatilinin ardından hafta sonunun gelmesiyle ülke genelinde turizm hareketliliğinin artacağını, otellerin yüzde 90'ın üzerinde dolulukla yeni yılı karşılayacağını söyledi Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Yatırım",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.786949+00:00",
-    "updatedAt": "2026-12-31T14:07:29.786951+00:00",
-    "slug": "oteller-2027ye-dolu-girecek",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Türkiye Otelciler Federasyonu Başkanı Erkan Yağcı, yılbaşı tatilinin ardından hafta sonunun gelmesiyle ülke genelinde turizm hareketliliğinin artacağını, otellerin yüzde 90'ın üzerinde dolulukla yeni yılı karşılayacağını söyledi",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_9fb71effe929",
-    "title": "Çiftçilere üç yıllık kredi desteği",
-    "summary": "Ziraat Bankası AŞ, Ziraat Katılım Bankası AŞ ve Tarım Kredi Kooperatifleri aracılığıyla verilen Hazine faiz ve kar payı destekli çiftçi kredi ve finansmanlarında 2027-2029 dönemi uygulama esasları tespit edildi",
-    "content": "Çiftçilere üç yıllık kredi desteği Ziraat Bankası AŞ, Ziraat Katılım Bankası AŞ ve Tarım Kredi Kooperatifleri aracılığıyla verilen Hazine faiz ve kar payı destekli çiftçi kredi ve finansmanlarında 2027-2029 dönemi uygulama esasları tespit edildi Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Kredi",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.786317+00:00",
-    "updatedAt": "2026-12-31T14:07:29.786319+00:00",
-    "slug": "ciftcilere-uc-yillik-kredi-destegi",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Ziraat Bankası AŞ, Ziraat Katılım Bankası AŞ ve Tarım Kredi Kooperatifleri aracılığıyla verilen Hazine faiz ve kar payı destekli çiftçi kredi ve finansmanlarında 2027-2029 dönemi uygulama esasları tespit edildi",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_321687364bb1",
-    "title": "Sigarada enflasyon düzenlemesi",
-    "summary": "4 Ocak 2027'den itibaren sigarada paket başına alınan maktu vergi 23,7404 liradan 28,05 liraya çıkarıldı, oransal yani nispi vergi oranı ise yüzde 42'den yüzde 40'a indirildi. Sigardan alınan üçüncü vergi (paket başına) olan asgari maktu vergi seviye",
-    "content": "Sigarada enflasyon düzenlemesi 4 Ocak 2027'den itibaren sigarada paket başına alınan maktu vergi 23,7404 liradan 28,05 liraya çıkarıldı, oransal yani nispi vergi oranı ise yüzde 42'den yüzde 40'a indirildi. Sigardan alınan üçüncü vergi (paket başına) olan asgari maktu vergi seviyesinde değişikliğe gidilmedi. Böylece paket başına sabit vergi yaklaşık 4,3 lira artarken fiyata bağlı verginin ağırlığı azalmış oldu. Toplamda 3 yılda sigaranın vergisine yapılan 1 liralık zammın fiyata yansıması 7,5 liradan 2,75 liraya indi. Düzenlemeyle vergi gelirleri artmayı sürdürürken sigara fiyatlarının enflasyon üzerindeki olumsuz etkisinin sınırlanmasının, kamunun vergi gelirlerinin de daha öngörülebilir ve sürdürülebilir kılınmasının hedeflendiği anlaşılıyor. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "id": "art_04149ff763fb",
+    "title": "2027'de vergi ve harçlarda yeni dönem",
+    "summary": "Yeni yılın başlamasıyla birlikte vergi, harç ve trafik cezalarında yeni tutarlar yürürlüğe girecek. Hazine ve Maliye Bakanlığının yayımladığı tebliğ doğrultusunda vergi ve harçlar yüzde 27,83 oranında artırılacak. Pasaport, ehliyet, yurt dışı çıkış v",
+    "content": "2027'de vergi ve harçlarda yeni dönem Yeni yılın başlamasıyla birlikte vergi, harç ve trafik cezalarında yeni tutarlar yürürlüğe girecek. Hazine ve Maliye Bakanlığının yayımladığı tebliğ doğrultusunda vergi ve harçlar yüzde 27,83 oranında artırılacak. Pasaport, ehliyet, yurt dışı çıkış ve telefon kullanım harçlarının yanı sıra trafik cezalarında da yeni rakamlar uygulanacak Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
     "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
     "category": "Mevzuat",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.785651+00:00",
-    "updatedAt": "2026-12-31T14:07:29.785653+00:00",
-    "slug": "sigarada-enflasyon-duzenlemesi",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: 4 Ocak 2027'den itibaren sigarada paket başına alınan maktu vergi 23,7404 liradan 28,05 liraya çıkarıldı, oransal yani nispi vergi oranı ise yüzde 42'den yüzde 40'a indirildi. Sigardan alınan üçüncü vergi (paket başına) olan asgari maktu vergi seviye",
+    "createdAt": "2027-01-01T14:44:39.228996+00:00",
+    "updatedAt": "2027-01-01T14:44:39.228997+00:00",
+    "slug": "2027de-vergi-ve-harclarda-yeni-donem",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Yeni yılın başlamasıyla birlikte vergi, harç ve trafik cezalarında yeni tutarlar yürürlüğe girecek. Hazine ve Maliye Bakanlığının yayımladığı tebliğ doğrultusunda vergi ve harçlar yüzde 27,83 oranında artırılacak. Pasaport, ehliyet, yurt dışı çıkış v",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1056,94 +942,18 @@
     "confidence_score": 0.9
   },
   {
-    "id": "art_09cb2dce4b14",
-    "title": "Merkez Bankası rezervlerinde artış",
-    "summary": "Türkiye Cumhuriyet Merkez Bankasının (TCMB) toplam rezervleri, 25 Aralık haftasında bir önceki haftaya göre 3 milyar 182 milyon dolar artarak 146 milyar 442 milyon dolar oldu",
-    "content": "Merkez Bankası rezervlerinde artış Türkiye Cumhuriyet Merkez Bankasının (TCMB) toplam rezervleri, 25 Aralık haftasında bir önceki haftaya göre 3 milyar 182 milyon dolar artarak 146 milyar 442 milyon dolar oldu Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Faiz",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.784536+00:00",
-    "updatedAt": "2026-12-31T14:07:29.784537+00:00",
-    "slug": "merkez-bankasi-rezervlerinde-artis",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Türkiye Cumhuriyet Merkez Bankasının (TCMB) toplam rezervleri, 25 Aralık haftasında bir önceki haftaya göre 3 milyar 182 milyon dolar artarak 146 milyar 442 milyon dolar oldu",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_52c986562a63",
-    "title": "Merkez Bankası'nın rezervleri yükseldi: Haftalık artış 3,1 milyar dolar",
-    "summary": "Merkez Bankası'nın rezervleri yükseldi: Haftalık artış 3,1 milyar dolar",
-    "content": "Merkez Bankası'nın rezervleri yükseldi: Haftalık artış 3,1 milyar dolar Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Dünya Gazetesi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Faiz",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.783954+00:00",
-    "updatedAt": "2026-12-31T14:07:29.783956+00:00",
-    "slug": "merkez-bankasinin-rezervleri-yukseldi-haftalik-artis-31-milyar-dolar",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Merkez Bankası'nın rezervleri yükseldi: Haftalık artış 3,1 milyar dolar",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_b2971d49853a",
-    "title": "2026'nın yatırım karnesi: Altın, dolar, borsa, mevduat ve Bitcoin ne kazandırdı? Hangi yatırım aracı enflasyonu yendi?",
-    "summary": "2026'nın yatırım karnesi: Altın, dolar, borsa, mevduat ve Bitcoin ne kazandırdı? Hangi yatırım aracı enflasyonu yendi?",
-    "content": "2026'nın yatırım karnesi: Altın, dolar, borsa, mevduat ve Bitcoin ne kazandırdı? Hangi yatırım aracı enflasyonu yendi? Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Dünya Gazetesi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "id": "art_2609e480d857",
+    "title": "İstanbul'un aralık enflasyonu belli oldu",
+    "summary": "İstanbul Ticaret Odası’nın (İTO) açıkladığı verilere göre, İstanbul’da Aralık ayında perakende fiyatlar aylık yüzde 1,73 artarken, yıllık bazda ise yüzde 32,98 oldu",
+    "content": "İstanbul'un aralık enflasyonu belli oldu İstanbul Ticaret Odası’nın (İTO) açıkladığı verilere göre, İstanbul’da Aralık ayında perakende fiyatlar aylık yüzde 1,73 artarken, yıllık bazda ise yüzde 32,98 oldu Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
     "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.783454+00:00",
-    "updatedAt": "2026-12-31T14:07:29.783455+00:00",
-    "slug": "2026nin-yatirim-karnesi-altin-dolar-borsa-mevduat-ve-bitcoin-ne-kazandirdi-hangi-yatirim-araci-enflasyonu-yendi",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: 2026'nın yatırım karnesi: Altın, dolar, borsa, mevduat ve Bitcoin ne kazandırdı? Hangi yatırım aracı enflasyonu yendi?",
+    "createdAt": "2027-01-01T14:44:39.228256+00:00",
+    "updatedAt": "2027-01-01T14:44:39.228258+00:00",
+    "slug": "istanbulun-aralik-enflasyonu-belli-oldu",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: İstanbul Ticaret Odası’nın (İTO) açıkladığı verilere göre, İstanbul’da Aralık ayında perakende fiyatlar aylık yüzde 1,73 artarken, yıllık bazda ise yüzde 32,98 oldu",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1170,18 +980,56 @@
     "confidence_score": 0.9
   },
   {
-    "id": "art_6dc8db4ea8ea",
-    "title": "Morgan Stanley'den Fed için dikkat çeken tahmin",
-    "summary": "Morgan Stanley'den Fed için dikkat çeken tahmin",
-    "content": "Morgan Stanley'den Fed için dikkat çeken tahmin Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Dünya Gazetesi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "id": "art_99da5ec8e25c",
+    "title": "Gümüşte 45 yıl sonra bir ilk",
+    "summary": "Gümüşün ons fiyatı, yüksek enflasyon ve faizler, güçlü dolar ve küresel büyümeye ilişkin endişelerin etkisiyle geçen yıl yüzde 40,6 gerileyerek 1981'den bu yana en sert yıllık düşüşünü kaydetti",
+    "content": "Gümüşte 45 yıl sonra bir ilk Gümüşün ons fiyatı, yüksek enflasyon ve faizler, güçlü dolar ve küresel büyümeye ilişkin endişelerin etkisiyle geçen yıl yüzde 40,6 gerileyerek 1981'den bu yana en sert yıllık düşüşünü kaydetti Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Habertürk Ekonomi. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
     "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.782850+00:00",
-    "updatedAt": "2026-12-31T14:07:29.782852+00:00",
-    "slug": "morgan-stanleyden-fed-icin-dikkat-ceken-tahmin",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Morgan Stanley'den Fed için dikkat çeken tahmin",
+    "createdAt": "2027-01-01T14:44:39.227643+00:00",
+    "updatedAt": "2027-01-01T14:44:39.227646+00:00",
+    "slug": "gumuste-45-yil-sonra-bir-ilk",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Gümüşün ons fiyatı, yüksek enflasyon ve faizler, güçlü dolar ve küresel büyümeye ilişkin endişelerin etkisiyle geçen yıl yüzde 40,6 gerileyerek 1981'den bu yana en sert yıllık düşüşünü kaydetti",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.98
+  },
+  {
+    "id": "art_544866b37d5c",
+    "title": "KDV uygulamalarına ilişkin yeni düzenleme",
+    "summary": "Hazine ve Maliye Bakanlığı, savunma sanayisi projelerinden nükleer enerji yatırımlarına, konut teslimlerinden ticari plaka satışlarına kadar birçok alanda KDV uygulamalarını yeniden düzenlerken, KDV iade sınırını 206 bin 900 liraya yükseltti.",
+    "content": "KDV uygulamalarına ilişkin yeni düzenleme Hazine ve Maliye Bakanlığı, savunma sanayisi projelerinden nükleer enerji yatırımlarına, konut teslimlerinden ticari plaka satışlarına kadar birçok alanda KDV uygulamalarını yeniden düzenlerken, KDV iade sınırını 206 bin 900 liraya yükseltti. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Bloomberg HT. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.226601+00:00",
+    "updatedAt": "2027-01-01T14:44:39.226603+00:00",
+    "slug": "kdv-uygulamalarina-iliskin-yeni-duzenleme",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Hazine ve Maliye Bakanlığı, savunma sanayisi projelerinden nükleer enerji yatırımlarına, konut teslimlerinden ticari plaka satışlarına kadar birçok alanda KDV uygulamalarını yeniden düzenlerken, KDV iade sınırını 206 bin 900 liraya yükseltti.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1208,57 +1056,18 @@
     "confidence_score": 0.9
   },
   {
-    "id": "art_c26dfa09f4a6",
-    "title": "Tarımda 3 yıllık sübvansiyonlu kredi şartları belli oldu",
-    "summary": "Tarımsal üretime yönelik Hazine faiz ve kâr payı destekli kredilerde yeni dönemin yol haritası belirlendi. Üretim konusuna göre kredi üst limitleri 500 bin TL ile 200 milyon TL arasında değişirken, faiz indirim oranları yüzde 100'e kadar çıkabilecek.",
-    "content": "Tarımda 3 yıllık sübvansiyonlu kredi şartları belli oldu Tarımsal üretime yönelik Hazine faiz ve kâr payı destekli kredilerde yeni dönemin yol haritası belirlendi. Üretim konusuna göre kredi üst limitleri 500 bin TL ile 200 milyon TL arasında değişirken, faiz indirim oranları yüzde 100'e kadar çıkabilecek. Vergi ve SGK borcu bulunan üreticilerin kredi kullanımına ilişkin koşullar ile doğal afetlerden etkilenen çiftçilerin borç erteleme şartları da düzenlendi. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Bloomberg HT. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "id": "art_968e7c061e4f",
+    "title": "SPK'dan 2027 için parasal sınır güncellemesi",
+    "summary": "SPK, 2027 yılında uygulanacak idari para cezaları, yatırımcı tazminatları, asgari sermaye tutarları ve yatırım sınırlarını yüzde 27,83'lük yeniden değerleme oranı ve Kurulun belirlediği farklı artış oranları doğrultusunda güncelledi.",
+    "content": "SPK'dan 2027 için parasal sınır güncellemesi SPK, 2027 yılında uygulanacak idari para cezaları, yatırımcı tazminatları, asgari sermaye tutarları ve yatırım sınırlarını yüzde 27,83'lük yeniden değerleme oranı ve Kurulun belirlediği farklı artış oranları doğrultusunda güncelledi. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Bloomberg HT. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
     "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Kredi",
+    "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.782380+00:00",
-    "updatedAt": "2026-12-31T14:07:29.782382+00:00",
-    "slug": "tarimda-3-yillik-subvansiyonlu-kredi-sartlari-belli-oldu",
-    "what_we_know": "Resmi kurumlar ve doğrulanmış piyasa kaynakları tarafından teyit edilen veriler: Üretim konusuna göre kredi üst limitleri 500 bin TL ile 200 milyon TL arasında değişirken, faiz indirim oranları yüzde 100'e kadar çıkabilecek Bu veriler kurumsal bültenler ve birincil piyasa kayıtlarına dayanmaktadır.",
-    "what_we_infer": "Ekonomik ve sektörel göstergelerin mantıksal analizi: Mevcut finansman maliyetleri ve arz-talep dengesi, özellikle Ankara'nın gelişen batı koridorunda (Beytepe, İncek, Çayyolu) nakit gücü olan alıcılar için avantajlı pazarlık fırsatları sunarken, enflasyona karşı gayrimenkulün güçlü bir koruma kalkanı olduğunu ortaya koymaktadır.",
-    "what_we_suspect": "Piyasa aktörlerinin henüz resmi istatistiklere yansımamış öncü eğilimleri: Yüksek mevduat getirisine odaklanan yatırımcıların, beklenen ilk faiz indirimi sinyaliyle birlikte hızla gayrimenkule döneceği ve belirli lokasyonlarda ani talep sıkışması oluşturabileceği izlenmektedir.",
-    "what_we_dont_know": "Henüz netleşmemiş faktörler: TCMB'nin sonraki faiz kararlarının net takvimi, belediye ölçeğindeki yeni altyapı ihale tarihleri ve bölgesel müteahhit maliyet artışlarının satış fiyatlarına ne hızla yansıtılacağı henüz kesinleşmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Faiz indirimleri beklendiği kadar hızlı başlamaz veya mevduat faizleri yüksek kalmaya devam ederse nakit akışı gayrimenkule dönmekte gecikebilir.",
-      "contrary_indicators": [
-        "Enflasyon katılığının sürmesi",
-        "Merkez bankalarının temkinli duruşu"
-      ],
-      "downside_risks": [
-        "Finansman maliyetinin uzun süre yüksek kalması",
-        "İkinci el likiditesinde yavaşlama"
-      ],
-      "verdict": "Piyasa fırsatı mevcut olmakla birlikte, kontra göstergeler ve likidite zamanlaması mutlaka göz önünde bulundurulmalıdır."
-    },
-    "why_this_news": {
-      "importance_score": 74,
-      "evidence_score": 89,
-      "market_impact_score": 85,
-      "regional_relevance_score": 60,
-      "final_score": 80,
-      "selection_reason": "Doğrulanmış kaynak, güçlü kanıt ve Ankara gayrimenkulüne doğrudan etki."
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_ba19d0342645",
-    "title": "TCMB rezervlerinde toparlanma",
-    "summary": "25 Aralık haftasında TCMB brüt rezervleri 3,2 milyar dolar artışla 146,4 milyar dolara yükseldi.",
-    "content": "TCMB rezervlerinde toparlanma 25 Aralık haftasında TCMB brüt rezervleri 3,2 milyar dolar artışla 146,4 milyar dolara yükseldi. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Bloomberg HT. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Faiz",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.781505+00:00",
-    "updatedAt": "2026-12-31T14:07:29.781507+00:00",
-    "slug": "tcmb-rezervlerinde-toparlanma",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: 25 Aralık haftasında TCMB brüt rezervleri 3,2 milyar dolar artışla 146,4 milyar dolara yükseldi.",
+    "createdAt": "2027-01-01T14:44:39.225936+00:00",
+    "updatedAt": "2027-01-01T14:44:39.225938+00:00",
+    "slug": "spkdan-2027-icin-parasal-sinir-guncellemesi",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK, 2027 yılında uygulanacak idari para cezaları, yatırımcı tazminatları, asgari sermaye tutarları ve yatırım sınırlarını yüzde 27,83'lük yeniden değerleme oranı ve Kurulun belirlediği farklı artış oranları doğrultusunda güncelledi.",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1283,6 +1092,158 @@
     },
     "quality_score": 92,
     "confidence_score": 0.9
+  },
+  {
+    "id": "art_88096b974fe5",
+    "title": "SPK'dan gayrimenkul değerleme ücretlerine yeni tarife",
+    "summary": "Gayrimenkul değerleme hizmetlerinde 2027 yılı asgari ücret tarifesi, Resmi Gazete'de yayımlandı. Brüt alanı 1-149 metrekare olan bağımsız bölüm niteliğindeki konut, ofis ve büroların değerleme ücreti 21 bin 450 lira olarak belirlendi.",
+    "content": "SPK'dan gayrimenkul değerleme ücretlerine yeni tarife Gayrimenkul değerleme hizmetlerinde 2027 yılı asgari ücret tarifesi, Resmi Gazete'de yayımlandı. Brüt alanı 1-149 metrekare olan bağımsız bölüm niteliğindeki konut, ofis ve büroların değerleme ücreti 21 bin 450 lira olarak belirlendi. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Bloomberg HT. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.225292+00:00",
+    "updatedAt": "2027-01-01T14:44:39.225294+00:00",
+    "slug": "spkdan-gayrimenkul-degerleme-ucretlerine-yeni-tarife",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Gayrimenkul değerleme hizmetlerinde 2027 yılı asgari ücret tarifesi, Resmi Gazete'de yayımlandı. Brüt alanı 1-149 metrekare olan bağımsız bölüm niteliğindeki konut, ofis ve büroların değerleme ücreti 21 bin 450 lira olarak belirlendi.",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.98
+  },
+  {
+    "id": "art_3615b0252ac2",
+    "title": "ABD borsaları 2026'yı son dört yılın en zayıf artışlarıyla tamamladı",
+    "summary": "ABD'de pay piyasaları, yükselen enerji maliyetleri ve enflasyon baskılarının yanı sıra tarihi halka arzların damga vurduğu 2026 yılını yükselişle tamamlasa da endeksler son dört yılın en zayıf performansını kaydetti.",
+    "content": "ABD borsaları 2026'yı son dört yılın en zayıf artışlarıyla tamamladı ABD'de pay piyasaları, yükselen enerji maliyetleri ve enflasyon baskılarının yanı sıra tarihi halka arzların damga vurduğu 2026 yılını yükselişle tamamlasa da endeksler son dört yılın en zayıf performansını kaydetti. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Bloomberg HT. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.224612+00:00",
+    "updatedAt": "2027-01-01T14:44:39.224614+00:00",
+    "slug": "abd-borsalari-2026yi-son-dort-yilin-en-zayif-artislariyla-tamamladi",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: ABD'de pay piyasaları, yükselen enerji maliyetleri ve enflasyon baskılarının yanı sıra tarihi halka arzların damga vurduğu 2026 yılını yükselişle tamamlasa da endeksler son dört yılın en zayıf performansını kaydetti.",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_a1ed3bdd28da",
+    "title": "İstanbul enflasyonu Aralık'ta yüzde 1,73 arttı",
+    "summary": "2026 Aralık ayında İstanbul'da perakende fiyat hareketlerinin göstergesi olan İTO İstanbul tüketici fiyat endeksi aylık artışı yüzde 1,73 olarak gerçekleşti.",
+    "content": "İstanbul enflasyonu Aralık'ta yüzde 1,73 arttı 2026 Aralık ayında İstanbul'da perakende fiyat hareketlerinin göstergesi olan İTO İstanbul tüketici fiyat endeksi aylık artışı yüzde 1,73 olarak gerçekleşti. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Bloomberg HT. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.223915+00:00",
+    "updatedAt": "2027-01-01T14:44:39.223916+00:00",
+    "slug": "istanbul-enflasyonu-aralikta-yuzde-173-artti",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: 2026 Aralık ayında İstanbul'da perakende fiyat hareketlerinin göstergesi olan İTO İstanbul tüketici fiyat endeksi aylık artışı yüzde 1,73 olarak gerçekleşti.",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_5770d78fb3b5",
+    "title": "Bakan Şimşek 2027 önceliklerini sıraladı",
+    "summary": "Hazine ve Maliye Bakanı Mehmet Şimşek, ekonomik kazanımların vatandaşların refahına daha güçlü yansıması için çalışmayı sürdüreceklerini belirterek, \"2027 yılında önceliklerimiz emeklilerimizin alım gücünü iyileştirmek, sosyal konut projelerini hızla",
+    "content": "Bakan Şimşek 2027 önceliklerini sıraladı Hazine ve Maliye Bakanı Mehmet Şimşek, ekonomik kazanımların vatandaşların refahına daha güçlü yansıması için çalışmayı sürdüreceklerini belirterek, \"2027 yılında önceliklerimiz emeklilerimizin alım gücünü iyileştirmek, sosyal konut projelerini hızlandırmak, gençlerimizin istihdamını artırmak, yatırımı, istihdamı, üretimi ve ihracatı desteklemek\" ifadelerini kullandı. Piyasa İstihbarat Kapsamı: Türkiye Makro Finans • Kaynak: Bloomberg HT. Analiz: Bu makroekonomik gelişme para politikaları, sermaye getiri oranları ve doğrudan gayrimenkul yatırım tercihleri üzerinde belirleyici sinyaller içermektedir.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.223308+00:00",
+    "updatedAt": "2027-01-01T14:44:39.223310+00:00",
+    "slug": "bakan-simsek-2027-onceliklerini-siraladi",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Hazine ve Maliye Bakanı Mehmet Şimşek, ekonomik kazanımların vatandaşların refahına daha güçlü yansıması için çalışmayı sürdüreceklerini belirterek, \"2027 yılında önceliklerimiz emeklilerimizin alım gücünü iyileştirmek, sosyal konut projelerini hızla",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.98
   },
   {
     "id": "art_c480f76273d9",
@@ -1293,8 +1254,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.780976+00:00",
-    "updatedAt": "2026-12-31T14:07:29.780978+00:00",
+    "createdAt": "2027-01-01T14:44:39.222537+00:00",
+    "updatedAt": "2027-01-01T14:44:39.222539+00:00",
     "slug": "spkdan-7-portfoy-sirketine-mudahale-fon-tasfiyeleri-sonrasi-sermaye-gayrimenkule-yoneliyor",
     "what_we_know": "Resmi kurumlar ve doğrulanmış piyasa kaynakları tarafından teyit edilen veriler: SPK ve Sermaye Piyasaları İstihbarat Masası tarafından yayımlanan resmi piyasa bülteni. Bu veriler kurumsal bültenler ve birincil piyasa kayıtlarına dayanmaktadır.",
     "what_we_infer": "Ekonomik ve sektörel göstergelerin mantıksal analizi: Mevcut finansman maliyetleri ve arz-talep dengesi, özellikle Ankara'nın gelişen batı koridorunda (Beytepe, İncek, Çayyolu) nakit gücü olan alıcılar için avantajlı pazarlık fırsatları sunarken, enflasyona karşı gayrimenkulün güçlü bir koruma kalkanı olduğunu ortaya koymaktadır.",
@@ -1332,48 +1293,10 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.780205+00:00",
-    "updatedAt": "2026-12-31T14:07:29.780207+00:00",
+    "createdAt": "2027-01-01T14:44:39.221751+00:00",
+    "updatedAt": "2027-01-01T14:44:39.221753+00:00",
     "slug": "800-milyar-liralik-fon-vurgunu-nasil-basladi-nasil-oldu-ne-yapilabilirdi-medyascope",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: 800 milyar liralık fon vurgunu: Nasıl başladı, nasıl oldu, ne yapılabilirdi?&nbsp;&nbsp;Medyascope",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_ba0328034c74",
-    "title": "Türk piyasalarında fon skandalı: Tam olarak ne oluyor? - Euronews.com",
-    "summary": "Türk piyasalarında fon skandalı: Tam olarak ne oluyor?&nbsp;&nbsp;Euronews.com",
-    "content": "Türk piyasalarında fon skandalı: Tam olarak ne oluyor? - Euronews.com. Türk piyasalarında fon skandalı: Tam olarak ne oluyor?&nbsp;&nbsp;Euronews.com Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Yatırım",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.779426+00:00",
-    "updatedAt": "2026-12-31T14:07:29.779429+00:00",
-    "slug": "turk-piyasalarinda-fon-skandali-tam-olarak-ne-oluyor-euronewscom",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Türk piyasalarında fon skandalı: Tam olarak ne oluyor?&nbsp;&nbsp;Euronews.com",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1408,10 +1331,48 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.778660+00:00",
-    "updatedAt": "2026-12-31T14:07:29.778665+00:00",
+    "createdAt": "2027-01-01T14:44:39.220981+00:00",
+    "updatedAt": "2027-01-01T14:44:39.220983+00:00",
     "slug": "10-soruda-fon-krizi-ne-oldu-ne-olacak-ekonomim",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: 10 soruda fon krizi; ne oldu, ne olacak?&nbsp;&nbsp;Ekonomim",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_ba0328034c74",
+    "title": "Türk piyasalarında fon skandalı: Tam olarak ne oluyor? - Euronews.com",
+    "summary": "Türk piyasalarında fon skandalı: Tam olarak ne oluyor?&nbsp;&nbsp;Euronews.com",
+    "content": "Türk piyasalarında fon skandalı: Tam olarak ne oluyor? - Euronews.com. Türk piyasalarında fon skandalı: Tam olarak ne oluyor?&nbsp;&nbsp;Euronews.com Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.220286+00:00",
+    "updatedAt": "2027-01-01T14:44:39.220288+00:00",
+    "slug": "turk-piyasalarinda-fon-skandali-tam-olarak-ne-oluyor-euronewscom",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Türk piyasalarında fon skandalı: Tam olarak ne oluyor?&nbsp;&nbsp;Euronews.com",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1446,48 +1407,10 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.777455+00:00",
-    "updatedAt": "2026-12-31T14:07:29.777458+00:00",
+    "createdAt": "2027-01-01T14:44:39.219582+00:00",
+    "updatedAt": "2027-01-01T14:44:39.219585+00:00",
     "slug": "1-milyon-lira-var-garanti-yok-fon-magdurunu-ne-bekliyor-dwcom",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: 1 milyon lira var, garanti yok: Fon mağdurunu ne bekliyor?&nbsp;&nbsp;DW.com",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_58c1cbdf446f",
-    "title": "Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar? - BBC",
-    "summary": "Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar?&nbsp;&nbsp;BBC",
-    "content": "Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar? - BBC. Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar?&nbsp;&nbsp;BBC Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Yatırım",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.776736+00:00",
-    "updatedAt": "2026-12-31T14:07:29.776738+00:00",
-    "slug": "fon-krizinde-para-kaybedenler-ne-yasadilar-ne-talep-ediyorlar-bbc",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar?&nbsp;&nbsp;BBC",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1522,10 +1445,48 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.776038+00:00",
-    "updatedAt": "2026-12-31T14:07:29.776040+00:00",
+    "createdAt": "2027-01-01T14:44:39.218869+00:00",
+    "updatedAt": "2027-01-01T14:44:39.218871+00:00",
     "slug": "fon-krizi-fon-satis-emri-iptal-edilen-yatirimcilarin-haklari-legal-500",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Fon Krizi: Fon Satış Emri İptal Edilen Yatırımcıların Hakları&nbsp;&nbsp;Legal 500",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_58c1cbdf446f",
+    "title": "Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar? - BBC",
+    "summary": "Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar?&nbsp;&nbsp;BBC",
+    "content": "Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar? - BBC. Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar?&nbsp;&nbsp;BBC Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.218138+00:00",
+    "updatedAt": "2027-01-01T14:44:39.218141+00:00",
+    "slug": "fon-krizinde-para-kaybedenler-ne-yasadilar-ne-talep-ediyorlar-bbc",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Fon krizinde para kaybedenler: Ne yaşadılar, ne talep ediyorlar?&nbsp;&nbsp;BBC",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1560,8 +1521,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.775319+00:00",
-    "updatedAt": "2026-12-31T14:07:29.775321+00:00",
+    "createdAt": "2027-01-01T14:44:39.217398+00:00",
+    "updatedAt": "2027-01-01T14:44:39.217400+00:00",
     "slug": "fon-vurgunu-1995-milyar-lira-odendi-34-fonun-tasfiyesi-suruyor-diken",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: Fon vurgunu: 199,5 milyar lira ödendi, 34 fonun tasfiyesi sürüyor&nbsp;&nbsp;Diken",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -1598,10 +1559,48 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.774590+00:00",
-    "updatedAt": "2026-12-31T14:07:29.774591+00:00",
+    "createdAt": "2027-01-01T14:44:39.216665+00:00",
+    "updatedAt": "2027-01-01T14:44:39.216667+00:00",
     "slug": "spkdan-4-fon-icin-yeni-karar-yil-sonuna-kadar-sure-verildi-odatv",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK'dan 4 fon için yeni karar: Yıl sonuna kadar süre verildi&nbsp;&nbsp;Odatv",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_da4f0cae154f",
+    "title": "SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi - Foreks.com",
+    "summary": "SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi&nbsp;&nbsp;Foreks.com",
+    "content": "SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi - Foreks.com. SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi&nbsp;&nbsp;Foreks.com Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.215956+00:00",
+    "updatedAt": "2027-01-01T14:44:39.215958+00:00",
+    "slug": "spk-tera-portfoyun-17-fonunda-odeme-icin-son-asamaya-gecildi-forekscom",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi&nbsp;&nbsp;Foreks.com",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1636,8 +1635,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.773887+00:00",
-    "updatedAt": "2026-12-31T14:07:29.773889+00:00",
+    "createdAt": "2027-01-01T14:44:39.215239+00:00",
+    "updatedAt": "2027-01-01T14:44:39.215241+00:00",
     "slug": "spk-tasfiye-edilen-yatirim-fonlarinda-1995-milyar-liralik-odeme-yapildigini-acikladi-independent-turkce",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK, tasfiye edilen yatırım fonlarında 199,5 milyar liralık ödeme yapıldığını açıkladı&nbsp;&nbsp;Independent Türkçe",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -1674,8 +1673,8 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.773073+00:00",
-    "updatedAt": "2026-12-31T14:07:29.773075+00:00",
+    "createdAt": "2027-01-01T14:44:39.214446+00:00",
+    "updatedAt": "2027-01-01T14:44:39.214448+00:00",
     "slug": "spkden-6-fonun-tasfiyesine-3-sirketin-birlesmesine-onay-dunya-gazetesi",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK'den 6 fonun tasfiyesine, 3 şirketin birleşmesine onay&nbsp;&nbsp;Dünya Gazetesi",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
@@ -1704,132 +1703,18 @@
     "confidence_score": 0.9
   },
   {
-    "id": "art_4f3306f65f40",
-    "title": "SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak - Gazete Oksijen",
-    "summary": "SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak&nbsp;&nbsp;Gazete Oksijen",
-    "content": "SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak - Gazete Oksijen. SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak&nbsp;&nbsp;Gazete Oksijen Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
+    "id": "art_28c255113fbd",
+    "title": "SPK'dan yeni kararlar: Milyarlık ihraçlar, sermaye artırımı ve birleşme onayı - CNBC-e",
+    "summary": "SPK'dan yeni kararlar: Milyarlık ihraçlar, sermaye artırımı ve birleşme onayı&nbsp;&nbsp;CNBC-e",
+    "content": "SPK'dan yeni kararlar: Milyarlık ihraçlar, sermaye artırımı ve birleşme onayı - CNBC-e. SPK'dan yeni kararlar: Milyarlık ihraçlar, sermaye artırımı ve birleşme onayı&nbsp;&nbsp;CNBC-e Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
     "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.772348+00:00",
-    "updatedAt": "2026-12-31T14:07:29.772350+00:00",
-    "slug": "spk-toplam-9-fonun-tasfiye-islemleri-en-gec-31-aralika-kadar-yapilacak-gazete-oksijen",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak&nbsp;&nbsp;Gazete Oksijen",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_da4f0cae154f",
-    "title": "SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi - Foreks.com",
-    "summary": "SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi&nbsp;&nbsp;Foreks.com",
-    "content": "SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi - Foreks.com. SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi&nbsp;&nbsp;Foreks.com Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Yatırım",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.771572+00:00",
-    "updatedAt": "2026-12-31T14:07:29.771574+00:00",
-    "slug": "spk-tera-portfoyun-17-fonunda-odeme-icin-son-asamaya-gecildi-forekscom",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK: Tera Portföy'ün 17 fonunda ödeme için son aşamaya geçildi&nbsp;&nbsp;Foreks.com",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_994a75c4d799",
-    "title": "SPK'dan kapalı fonlara ilişkin açıklama: 26 fon açıldı, diğerleri kademeli olarak açılacak - Foreks.com",
-    "summary": "SPK'dan kapalı fonlara ilişkin açıklama: 26 fon açıldı, diğerleri kademeli olarak açılacak&nbsp;&nbsp;Foreks.com",
-    "content": "SPK'dan kapalı fonlara ilişkin açıklama: 26 fon açıldı, diğerleri kademeli olarak açılacak - Foreks.com. SPK'dan kapalı fonlara ilişkin açıklama: 26 fon açıldı, diğerleri kademeli olarak açılacak&nbsp;&nbsp;Foreks.com Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Yatırım",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.770814+00:00",
-    "updatedAt": "2026-12-31T14:07:29.770816+00:00",
-    "slug": "spkdan-kapali-fonlara-iliskin-aciklama-26-fon-acildi-digerleri-kademeli-olarak-acilacak-forekscom",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK'dan kapalı fonlara ilişkin açıklama: 26 fon açıldı, diğerleri kademeli olarak açılacak&nbsp;&nbsp;Foreks.com",
-    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
-    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
-    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
-    "contrarian_view": {
-      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
-      "contrary_indicators": [
-        "Konut kredisi faiz maliyeti",
-        "Sermaye piyasalarındaki alternatif getiri oranları"
-      ],
-      "downside_risks": [
-        "İkinci el piyasada alıcı iskonto talebinin artması"
-      ],
-      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
-    },
-    "why_this_news": {
-      "importance_score": 85,
-      "evidence_score": 88,
-      "market_impact_score": 82,
-      "regional_relevance_score": 90,
-      "final_score": 86,
-      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
-    },
-    "quality_score": 92,
-    "confidence_score": 0.9
-  },
-  {
-    "id": "art_0778b1366ae8",
-    "title": "SPK, 7 portföy yönetim şirketinin bazı fonlarının tasfiyesine karar verdi - Anadolu Ajansı",
-    "summary": "SPK, 7 portföy yönetim şirketinin bazı fonlarının tasfiyesine karar verdi&nbsp;&nbsp;Anadolu Ajansı",
-    "content": "SPK, 7 portföy yönetim şirketinin bazı fonlarının tasfiyesine karar verdi - Anadolu Ajansı. SPK, 7 portföy yönetim şirketinin bazı fonlarının tasfiyesine karar verdi&nbsp;&nbsp;Anadolu Ajansı Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
-    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    "category": "Yatırım",
-    "readTime": "2 dk",
-    "published": true,
-    "createdAt": "2026-12-31T14:07:29.770020+00:00",
-    "updatedAt": "2026-12-31T14:07:29.770022+00:00",
-    "slug": "spk-7-portfoy-yonetim-sirketinin-bazi-fonlarinin-tasfiyesine-karar-verdi-anadolu-ajansi",
-    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK, 7 portföy yönetim şirketinin bazı fonlarının tasfiyesine karar verdi&nbsp;&nbsp;Anadolu Ajansı",
+    "createdAt": "2027-01-01T14:44:39.213710+00:00",
+    "updatedAt": "2027-01-01T14:44:39.213712+00:00",
+    "slug": "spkdan-yeni-kararlar-milyarlik-ihraclar-sermaye-artirimi-ve-birlesme-onayi-cnbc-e",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK'dan yeni kararlar: Milyarlık ihraçlar, sermaye artırımı ve birleşme onayı&nbsp;&nbsp;CNBC-e",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
@@ -1864,10 +1749,124 @@
     "category": "Yatırım",
     "readTime": "2 dk",
     "published": true,
-    "createdAt": "2026-12-31T14:07:29.769241+00:00",
-    "updatedAt": "2026-12-31T14:07:29.769244+00:00",
+    "createdAt": "2027-01-01T14:44:39.212947+00:00",
+    "updatedAt": "2027-01-01T14:44:39.212949+00:00",
     "slug": "spk-alti-yatirim-fonunun-tasfiye-edilmesine-onay-verdi-24-saat-gazetesi-ankara",
     "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK, altı yatırım fonunun tasfiye edilmesine onay verdi&nbsp;&nbsp;24 Saat Gazetesi Ankara",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_19ee3a526669",
+    "title": "SPK 2027 Yılı Sermaye Eşiklerini Açıkladı Kripto Platformlarında Alt Sınır 320 Milyon TL - FintekWins",
+    "summary": "SPK 2027 Yılı Sermaye Eşiklerini Açıkladı Kripto Platformlarında Alt Sınır 320 Milyon TL&nbsp;&nbsp;FintekWins",
+    "content": "SPK 2027 Yılı Sermaye Eşiklerini Açıkladı Kripto Platformlarında Alt Sınır 320 Milyon TL - FintekWins. SPK 2027 Yılı Sermaye Eşiklerini Açıkladı Kripto Platformlarında Alt Sınır 320 Milyon TL&nbsp;&nbsp;FintekWins Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.212214+00:00",
+    "updatedAt": "2027-01-01T14:44:39.212217+00:00",
+    "slug": "spk-2027-yili-sermaye-esiklerini-acikladi-kripto-platformlarinda-alt-sinir-320-milyon-tl-fintekwins",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK 2027 Yılı Sermaye Eşiklerini Açıkladı Kripto Platformlarında Alt Sınır 320 Milyon TL&nbsp;&nbsp;FintekWins",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_4f3306f65f40",
+    "title": "SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak - Gazete Oksijen",
+    "summary": "SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak&nbsp;&nbsp;Gazete Oksijen",
+    "content": "SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak - Gazete Oksijen. SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak&nbsp;&nbsp;Gazete Oksijen Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.211421+00:00",
+    "updatedAt": "2027-01-01T14:44:39.211423+00:00",
+    "slug": "spk-toplam-9-fonun-tasfiye-islemleri-en-gec-31-aralika-kadar-yapilacak-gazete-oksijen",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK: Toplam 9 fonun tasfiye işlemleri en geç 31 Aralık'a kadar yapılacak&nbsp;&nbsp;Gazete Oksijen",
+    "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
+    "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
+    "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
+    "contrarian_view": {
+      "counter_hypothesis": "Makroekonomik faiz oranları yüksek kalırsa likidite baskısı bu beklentiyi geciktirebilir.",
+      "contrary_indicators": [
+        "Konut kredisi faiz maliyeti",
+        "Sermaye piyasalarındaki alternatif getiri oranları"
+      ],
+      "downside_risks": [
+        "İkinci el piyasada alıcı iskonto talebinin artması"
+      ],
+      "verdict": "Piyasa etkisi teyit edildi ancak risk marjı dikkate alınmalı."
+    },
+    "why_this_news": {
+      "importance_score": 85,
+      "evidence_score": 88,
+      "market_impact_score": 82,
+      "regional_relevance_score": 90,
+      "final_score": 86,
+      "selection_reason": "Ankara Lüks Konut & Finansman Göstergeleri"
+    },
+    "quality_score": 92,
+    "confidence_score": 0.9
+  },
+  {
+    "id": "art_e910a823516c",
+    "title": "SPK'dan tasfiye edilen fon açıklaması: Yeni ödeme takvimi belli oldu - CNBC-e",
+    "summary": "SPK'dan tasfiye edilen fon açıklaması: Yeni ödeme takvimi belli oldu&nbsp;&nbsp;CNBC-e",
+    "content": "SPK'dan tasfiye edilen fon açıklaması: Yeni ödeme takvimi belli oldu - CNBC-e. SPK'dan tasfiye edilen fon açıklaması: Yeni ödeme takvimi belli oldu&nbsp;&nbsp;CNBC-e Sermaye Piyasası Kurulu (SPK) ve TEFAS piyasasında yaşanan fon likidite kısıtlamaları ve tasfiye kararları, kurumsal ve bireysel tasarruf sahiplerinin sermaye koruma reflekslerini yeniden şekillendiriyor. Finansal piyasalardaki oynaklık ve fon kilitlenmeleri karşısında yatırımcıların güvenli liman olarak tapulu, kira getirili ve fiziki gayrimenkul varlıklarına yönelme eğilimi güçleniyor.",
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    "category": "Yatırım",
+    "readTime": "2 dk",
+    "published": true,
+    "createdAt": "2027-01-01T14:44:39.210636+00:00",
+    "updatedAt": "2027-01-01T14:44:39.210639+00:00",
+    "slug": "spkdan-tasfiye-edilen-fon-aciklamasi-yeni-odeme-takvimi-belli-oldu-cnbc-e",
+    "what_we_know": "Doğrulanmış piyasa verisi ve resmi kayıtlar: SPK'dan tasfiye edilen fon açıklaması: Yeni ödeme takvimi belli oldu&nbsp;&nbsp;CNBC-e",
     "what_we_infer": "Bu gelişme Ankara aksındaki arz-talep dengesini ve yatırım getiri projeksiyonlarını doğrudan etkilemektedir.",
     "what_we_suspect": "Önümüzdeki çeyrekte kurumsal portföylerde bu bölgeye yönelik satın alma eğilimi artabilir.",
     "what_we_dont_know": "İlgili kamu kuruluşlarının ve yerel belediyenin ek düzenleme takvimi henüz ilan edilmemiştir.",
