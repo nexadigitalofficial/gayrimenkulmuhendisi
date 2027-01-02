@@ -1,0 +1,27 @@
+name: NEXA Radar — Daily Region Expert Monitor
+
+on:
+  schedule:
+    # Every morning at 08:30 TRT (05:30 UTC)
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  radar-sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run NEXA Radar Daily Region Sweep & Telegram Alerts
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python nexa_radar_engine.py --run-all --max-pages 2

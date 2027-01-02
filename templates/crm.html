@@ -1764,6 +1764,10 @@
                     <i class="fas fa-compass" style="width:16px; color:#d4af6a;"></i> NEXA.OS &amp; Ofis Tara
                     <span class="sidebar-item-badge" style="background:#d4af6a; color:#0b0f17; font-size:10px;">OS</span>
                 </button>
+                <button id="navBtnCrmRadar" @click="activeView = 'nexa_radar'" onclick="if(window.NexaCrmRadar)window.NexaCrmRadar.mountRadar()" :class="{ active: activeView === 'nexa_radar' }" class="sidebar-item" style="color: #38bdf8; background: linear-gradient(135deg, rgba(56,189,248,0.14) 0%, rgba(212,175,106,0.10) 100%); border: 1px solid rgba(56,189,248,0.38); margin-top: 4px;">
+                    <i class="fas fa-satellite-dish" style="width:16px; color:#38bdf8;"></i> NEXA Radar · Bölge Uzmanı
+                    <span class="sidebar-item-badge" style="background:#38bdf8; color:#0b0f17; font-size:10px;">RDR</span>
+                </button>
                 <button @click="activeView = 'my_listings'; loadMyListings();" :class="{ active: activeView === 'my_listings' }" class="sidebar-item" style="color: var(--gold);">
                     <i class="fas fa-crown" style="width:16px"></i> İlanlarım
                 </button>
@@ -1837,6 +1841,7 @@
                     <span v-else-if="activeView === 'buyer'">Alıcı Paneli</span>
                     <span v-else-if="activeView === 'buyer_portal'">🎯 Alıcı Paneli, WhatsApp &amp; Telegram Eşleştirme Merkezi</span>
                     <span v-else-if="activeView === 'nexa_os'">🧭 NEXA.OS Komuta Merkezi &amp; Ofis Tara</span>
+                    <span v-else-if="activeView === 'nexa_radar'">📡 NEXA Radar · Bölge Uzmanı &amp; Günlük Telegram Takip</span>
                     <span v-else-if="activeView === 'tasks_notes'">📝 İş Takip, Görevler & Notlar (Gemini AI Ses)</span>
                 </span>
                 <div class="header-metric-strip">
@@ -1924,6 +1929,9 @@
                         <button @click="activeView = 'nexa_os'; showMenu=false" onclick="if(window.NexaCrmHub)window.NexaCrmHub.mountNexaOs()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 flex items-center gap-3 text-sm" style="color: #f3dc9b; font-weight:700;">
                             <i class="fas fa-compass" style="color: #d4af6a"></i><span>NEXA.OS &amp; Ofis Tara</span>
                         </button>
+                        <button @click="activeView = 'nexa_radar'; showMenu=false" onclick="if(window.NexaCrmRadar)window.NexaCrmRadar.mountRadar()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 flex items-center gap-3 text-sm" style="color: #38bdf8; font-weight:700;">
+                            <i class="fas fa-satellite-dish" style="color: #38bdf8"></i><span>NEXA Radar · Bölge Uzmanı</span>
+                        </button>
                         <button onclick="window.location.href='/dashboard'" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 flex items-center gap-3 text-sm" style="color: var(--brand)">
                             <i class="fas fa-globe" style="color: var(--brand)"></i><span>NEXA OS'e Dön</span>
                         </button>
@@ -1953,6 +1961,9 @@
 
             <!-- ── ALICI PANELİ, WHATSAPP & TELEGRAM MERKEZİ (nexa-crm-hub.js) ── -->
             <div v-show="activeView === 'buyer_portal'" id="crmBuyerPortalView" class="nxh-root space-y-6 fade-in"></div>
+
+            <!-- ── NEXA RADAR · BÖLGE UZMANI (nexa-crm-radar.js) ── -->
+            <div v-show="activeView === 'nexa_radar'" id="crmRadarView" class="nxh-root space-y-6 fade-in"></div>
 
             <!-- ── İLANLARIM (MY LISTINGS) ── -->
             <div v-if="activeView === 'my_listings'" class="space-y-6">
@@ -15471,5 +15482,6 @@ ${comments}`;
   })();
 </script>
 <script src="/static/js/nexa-crm-hub.js?v=1" defer></script>
+<script src="/static/js/nexa-crm-radar.js?v=1" defer></script>
 </body>
 </html>

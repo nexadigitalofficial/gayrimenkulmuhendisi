@@ -5339,6 +5339,90 @@ def api_healthz():
     }), 200
 
 
+# ================================================================
+# NEXA RADAR — BÖLGE UZMANI (Regional Market Delta & Telegram Bot)
+# ================================================================
+
+@app.route('/api/radar/presets', methods=['GET'])
+def api_radar_presets():
+    import nexa_radar_engine as _nre
+    return jsonify({"ok": True, "presets": _nre.ANKARA_PRESET_ZONES})
+
+
+@app.route('/api/radar/zones', methods=['GET'])
+def api_radar_zones_list():
+    import nexa_radar_engine as _nre
+    import nexa_buyer_matcher as _nbm
+    return jsonify({
+        "ok": True,
+        "zones": _nre.list_zones(),
+        "telegram_status": _nbm.get_telegram_config(),
+    })
+
+
+@app.route('/api/radar/zones', methods=['POST'])
+def api_radar_zones_create():
+    import nexa_radar_engine as _nre
+    payload = flask_request.get_json(silent=True) or {}
+    return jsonify(_nre.create_zone(payload)), 201
+
+
+@app.route('/api/radar/zones/<zone_id>', methods=['PATCH', 'POST'])
+def api_radar_zones_update(zone_id):
+    import nexa_radar_engine as _nre
+    patch = flask_request.get_json(silent=True) or {}
+    return jsonify(_nre.update_zone(zone_id, patch))
+
+
+@app.route('/api/radar/zones/<zone_id>', methods=['DELETE'])
+def api_radar_zones_delete(zone_id):
+    import nexa_radar_engine as _nre
+    return jsonify(_nre.delete_zone(zone_id))
+
+
+@app.route('/api/radar/events', methods=['GET'])
+def api_radar_events():
+    import nexa_radar_engine as _nre
+    zone_id = flask_request.args.get('zone_id') or None
+    event_type = flask_request.args.get('event_type') or None
+    limit = int(flask_request.args.get('limit', 100))
+    return jsonify({"ok": True, "events": _nre.list_events(zone_id=zone_id, event_type=event_type, limit=limit)})
+
+
+@app.route('/api/radar/scan/<zone_id>', methods=['POST'])
+def api_radar_scan_one(zone_id):
+    import nexa_radar_engine as _nre
+    body = flask_request.get_json(silent=True) or {}
+    max_pages = int(body.get('max_pages', 2))
+    notify = bool(body.get('notify_telegram', True))
+    return jsonify(_nre.scan_zone(zone_id, max_pages=max_pages, notify_telegram=notify))
+
+
+@app.route('/api/radar/scan-all', methods=['POST'])
+def api_radar_scan_all():
+    import nexa_radar_engine as _nre
+    body = flask_request.get_json(silent=True) or {}
+    max_pages = int(body.get('max_pages', 2))
+    notify = bool(body.get('notify_telegram', True))
+    return jsonify(_nre.scan_all_active_zones(max_pages=max_pages, notify_telegram=notify))
+
+
+@app.route('/api/radar/zones/<zone_id>/ingest', methods=['POST'])
+def api_radar_ingest(zone_id):
+    import nexa_radar_engine as _nre
+    body = flask_request.get_json(silent=True) or {}
+    listings = body.get('listings') or []
+    notify = bool(body.get('notify_telegram', True))
+    note = str(body.get('source_note') or 'api_ingest')
+    return jsonify(_nre.ingest_zone_listings(zone_id, listings, notify_telegram=notify, source_note=note))
+
+
+@app.route('/api/radar/zones/<zone_id>/telegram-summary', methods=['POST'])
+def api_radar_tg_summary(zone_id):
+    import nexa_radar_engine as _nre
+    return jsonify(_nre.send_zone_summary_telegram(zone_id))
+
+
 @app.route('/testcrm')
 def testcrm():
     return "TEST CRM WORKS"
